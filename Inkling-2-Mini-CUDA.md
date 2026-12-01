@@ -3,7 +3,7 @@
 # <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Inkling-2-Mini Q4_K_M en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Resultados medidos en la rama `Windows_Testing` el 30 de noviembre de 2026 con **15,93 GiB de RAM física** (~7,24 GiB libres antes de cargar), Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos), NVIDIA RTX 3060 de 12 GB (driver `621.40`) y `llama.cpp` build `b12621` (`e50c254a2`).
+> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Resultados medidos en la rama `Windows_Testing` el 30 de noviembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~7,24 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060, driver `621.40`)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`).
 
 `Inkling-2-Mini-Q4_K_M.gguf` (`16,28 GiB` en disco, arquitectura `inkling2_loop`) es un modelo MoE híbrido con bucle de capas (`128` expertos por bloque, `8` activos por token, `24` bloques físicos que se ejecutan como `48` capas virtuales). Con los parámetros estándar de otros modelos (`--fit on --flash-attn auto --ubatch-size 512`), `llama.cpp` desborda el buffer de cómputo a `14 349 MiB` y cae a `-ngl 0`. Al fijar `--flash-attn on`, controlar `--ubatch-size` y anclar en VRAM los **12 bloques del bucle (`blk.6..17`, ejecutados 3 veces por token)** mediante `--override-tensor`, se logra correr de forma estable y coherente tanto a **64 000 tokens** como a **256 000 tokens** en la RTX 3060 de 12 GB.
 
@@ -16,7 +16,9 @@
 - **Pesos densos y estado recurrente:** Todos los pesos densos de los 24 bloques (`494,17 MiB`), `output.weight` (`362,33 MiB`) y el estado recurrente ShortConv (`3,66 MiB`) caben por completo en VRAM (`856,57 MiB` en `CUDA0`), mientras `token_embd.weight` (`248,46 MiB`) y los expertos no en bucle permanecen en host vía `mmap`.
 - **Buffer `compute` sensible a `--ubatch-size` y `--flash-attn on`:** En `inkling2_loop`, el buffer de cómputo escala linealmente con `--ubatch-size` y con `--ctx-size`. Con `--flash-attn auto` y `-ub 512`, `llama-fit-params` proyectó `6 375 MiB` (subiendo a `14 349 MiB` al mover MoE a CPU), colapsando a `-ngl 0`. Con `--flash-attn on` y `-ub 64` a `64K`, `compute` baja a `1 121,74 MiB`.
 
-## Comandos recomendados (`llama-server.exe`)
+## Comandos recomendados (`llama-server.exe` con acceso LAN)
+
+<img src="assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [configuración de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)).
 
 ### 1. Perfil 64K Calidad (KV `q8_0`, 12 bloques del bucle en GPU)
 
@@ -27,7 +29,7 @@ cd /d C:\IA\llama.cpp\build-cuda\bin\Release
 
 llama-server.exe ^
   -m "C:\IA\Modelos\Inkling-2-Mini-Q4_K_M.gguf" ^
-  --host 127.0.0.1 ^
+  --host 0.0.0.0 ^
   --port 8080 ^
   --threads 6 ^
   --threads-batch 6 ^
@@ -54,7 +56,7 @@ cd /d C:\IA\llama.cpp\build-cuda\bin\Release
 
 llama-server.exe ^
   -m "C:\IA\Modelos\Inkling-2-Mini-Q4_K_M.gguf" ^
-  --host 127.0.0.1 ^
+  --host 0.0.0.0 ^
   --port 8080 ^
   --threads 6 ^
   --threads-batch 6 ^
@@ -81,7 +83,7 @@ cd /d C:\IA\llama.cpp\build-cuda\bin\Release
 
 llama-server.exe ^
   -m "C:\IA\Modelos\Inkling-2-Mini-Q4_K_M.gguf" ^
-  --host 127.0.0.1 ^
+  --host 0.0.0.0 ^
   --port 8080 ^
   --threads 6 ^
   --threads-batch 6 ^

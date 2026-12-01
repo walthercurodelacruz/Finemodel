@@ -5,9 +5,9 @@
 > [!NOTE]
 > <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Estos apuntes reflejan el estado actual de las pruebas y pueden cambiar en cualquier momento conforme avancen los ajustes y mediciones.
 
-El perfil CUDA F ejecuta `Qwen3.5-35B-A3B-Q4_K_M.gguf` en `llama-server` para chat local, con los pesos repartidos entre la RTX 3060 y el equipo anfitrión. El 29 de noviembre de 2026 completó una respuesta de **7 780 tokens a 24,63 tokens/s** tras procesar **1 364 tokens de entrada a 46,31 tokens/s**. La corrida se hizo en Windows 11 con CUDA, Ryzen 5 5600XT, RTX 3060 de 12 GB, **32 GB de RAM** y `llama.cpp` build `b12621` (`e50c254a2`).
+El perfil CUDA ejecuta `Qwen3.5-35B-A3B-Q4_K_M.gguf` en `llama-server` con disponibilidad LAN (`--host 0.0.0.0`) y pesos repartidos entre la RTX 3060 y el equipo anfitrión. El 29 de noviembre de 2026 completó una respuesta de **7 780 tokens a 24,63 tokens/s** tras procesar **1 364 tokens de entrada a 46,31 tokens/s**. La corrida inicial se hizo en Windows 11 con CUDA, Ryzen 5 5600XT, **12 GB de VRAM (RTX 3060)**, **32 GB de RAM** y `llama.cpp` build `b12621` (`e50c254a2`).
 
-El mismo perfil también funcionó con **16 GB de RAM**, llegando al límite de la memoria disponible.
+El mismo perfil también funcionó en la configuración actual de pruebas con **16 GB de RAM y 12 GB de VRAM**, llegando al límite de la memoria disponible (`mmap` desde disco). Ver [configuración de acceso LAN](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan).
 
 ## Archivos y shell
 
@@ -15,14 +15,14 @@ El mismo perfil también funcionó con **16 GB de RAM**, llegando al límite de 
 
 Pega el comando de arranque en CMD con `llama-server.exe` ya compilado para CUDA. Ajusta las rutas de binarios y modelo a tu instalación. [Requisitos comunes](README.md#antes-de-pegar-un-comando)
 
-## Comando del perfil CUDA F
+## Comando del perfil CUDA (con acceso LAN)
 
 ```cmd
 cd /d C:\IA\llama.cpp\build-cuda\bin\Release
 
 llama-server.exe ^
   -m "C:\IA\Modelos\Qwen3.5-35B-A3B-Q4_K_M.gguf" ^
-  --host 127.0.0.1 ^
+  --host 0.0.0.0 ^
   --port 8080 ^
   --threads 6 ^
   --threads-batch 6 ^

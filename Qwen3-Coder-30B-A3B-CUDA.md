@@ -3,7 +3,7 @@
 # <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3-Coder-30B-A3B-Instruct Q4_K_M en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la corrida inicial del 30 de noviembre de 2026 e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **15,93 GiB de RAM física** (~8,20 GiB libres antes de cargar), Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos), NVIDIA RTX 3060 de 12 GB y `llama.cpp` build `b12621` (`e50c254a2`). [Ficha del modelo base](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
+> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la corrida inicial del 30 de noviembre de 2026 e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~8,20 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Ficha del modelo base](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
 
 `Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` (`16,75 GiB` en disco, arquitectura `qwen3moe`) tiene **48 bloques uniformes sin bucle** (`20,14 MiB` densos y `324,00 MiB` de expertos MoE por bloque; `128` expertos, `8` activos, contexto nativo de `262 144` tokens). A diferencia de arquitecturas híbridas SWA, sus 48 capas usan atención completa GQA (`32` cabezas Q / `4` KV), por lo que la caché KV crece de forma lineal con `--ctx-size` (`3 191 MiB` en `q8_0` a `64K` y `6 753 MiB` en `q4_0` a `256K`). Gracias a que FlashAttention (`--flash-attn on`) opera con un buffer `compute` compacto (`375–810 MiB`), es posible escalar `--ubatch-size` a `1024` en `64K` y correr **`256 000` tokens** íntegramente con la caché KV y todas las capas de atención en VRAM.
 
@@ -19,7 +19,7 @@
 
 ## Comandos recomendados (`llama-server.exe`)
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Ajusta `--host 127.0.0.1` (uso local) o `--host 0.0.0.0` (LAN privada, ver [acceso desde la LAN](Qwen3.6-35B-A3B-CUDA-F-LAN.md#acceso-desde-la-lan)).
+<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [acceso desde la LAN](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)).
 
 ### 1. Perfil 64K Rápido (KV `q4_0`, `--ubatch-size 1024`, `--fit-target 384`)
 
