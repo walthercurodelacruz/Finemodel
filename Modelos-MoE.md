@@ -72,7 +72,7 @@
 
 | Modelo base (MoE) | Repositorio GGUF de referencia | Técnica / Variante | Total / Activos | Contexto nativo | Encaje en `16 GB RAM / 12 GB VRAM` (`64K–256K`) | Uso recomendado |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Qwen3.6-35B-A3B** | `huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF` | Abliterated + MTP (`qwen35moe`) | ~35B / ~3B | 256K | Mismo ajuste que [Qwen3.6-35B-A3B-CUDA.md](Qwen3.6-35B-A3B-CUDA.md) (`Q4_K_M` / `UD-Q4_K_XL`; usar `--spec-type none` en código) | Razonamiento, agentes y visión sin rechazos |
+| **Qwen3.6-35B-A3B** | `huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF` | Abliterated + MTP (`qwen35moe`) | ~35B / ~3B | 256K | [Afinado `64K` y `256K`](Huihui-Qwen3.6-35B-A3B-abliterated-CUDA.md) (`Q4_K` `20,22 GiB`; `--spec-type none` recomendado frente a `draft-mtp`) | Razonamiento, agentes y visión sin rechazos |
 | **Qwen3.5-35B-A3B** | `mradermacher/Huihui-Qwen3.5-35B-A3B-abliterated-GGUF`<br>`HeYujie/Qwen3.5-35B-A3B-abliterated-GGUF`<br>`HauhauCS/Qwen3.5-35B-A3B-Uncensored-HauhauCS-Aggressive`<br>`jiaojjjjje/Qwen3.5-35B-A3B-abliterated-GGUF` | Abliterated (`huihui-ai`, `HauhauCS` agresivo o *tapering* asimétrico) | ~35B / ~3B | 256K | Mismo ajuste que [Qwen3.5-35B-A3B-CUDA.md](Qwen3.5-35B-A3B-CUDA.md) (`Q4_K_M` ~20,5 GiB; admite `64K` y `256K` con offloading híbrido) | Uso general y multimodal sin rechazos |
 | **Qwen3-Coder-30B-A3B** | `mradermacher/Huihui-Qwen3-Coder-30B-A3B-Instruct-abliterated-GGUF` (y `i1-GGUF`) | Abliterated sobre `Instruct` (`qwen3moe`) | 30B / ~3B | 256K | Mismo ajuste que [Qwen3-Coder-30B-A3B-CUDA.md](Qwen3-Coder-30B-A3B-CUDA.md) (`Q4_K_M` / `i1-Q4_K_M` ~16,8 GiB) | Programación, auditoría defensiva y scripts |
 | **Qwen3-30B-A3B** (`2507` / base) | `mradermacher/Huihui-Qwen3-30B-A3B-Instruct-2507-abliterated-GGUF` (y `i1-GGUF`)<br>`mradermacher/Huihui-Qwen3-30B-A3B-Thinking-2507-abliterated-GGUF` (y `i1-GGUF`)<br>`mradermacher/Qwen3-30B-A3B-Gemini-Pro-High-Reasoning-2507-ABLITERATED-UNCENSORED-GGUF`<br>`mradermacher/Qwen3-30B-A3B-abliterated-GGUF` | Abliterated (`Instruct-2507`, `Thinking-2507`, *High Reasoning* y base) | 30B / 3B | 256K (`2507`) / 32K–128K (`base`) | Muy buen encaje en `12 GB VRAM + 16 GB RAM` con `Q4_K_M` / `i1-Q4_K_M` y KV cuantizado (`q8_0`) para `64K–256K` | Instrucciones directas y razonamiento largo sin censura |
@@ -99,6 +99,7 @@
 | `Qwen3-Coder-30B-A3B/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` | MoE GQA (`qwen3moe`) | 16,75 GiB | [Afinado `64K` y `256K`](Qwen3-Coder-30B-A3B-CUDA.md) |
 | `Inkling-2-Mini-Q4_K_M.gguf` | MoE bucle (`inkling2_loop`) | 16,28 GiB | [Afinado `64K` y `256K`](Inkling-2-Mini-CUDA.md) |
 | `Nemotron-3-Nano-30B-A3B/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` | MoE híbrido Mamba-2 + GQA (`nemotron_h_moe`) | 21,27 GiB | [Afinado `64K` y `256K`](Nemotron-3-Nano-30B-A3B-CUDA.md) |
+| `Huihui-Qwen3.6-35B-A3B-abliterated-MTP/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf` (`+ mmproj-model-f16.gguf`) | MoE híbrido multimodal *uncensored* (`qwen35moe`) | 20,22 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Huihui-Qwen3.6-35B-A3B-abliterated-CUDA.md) |
 | `Qwen3-0.6B-Q4_K_M.gguf` | Modelo denso auxiliar (no MoE) | ~378 MiB | Auxiliar de pruebas rápidas / borrador |
 
 ## Siguientes candidatos recomendados para probar (`64K–256K`)
