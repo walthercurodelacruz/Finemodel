@@ -50,7 +50,7 @@
 | **Qwen3-VL-30B-A3B** *(Agregado)* | ~30–31B | ~3B | MoE Visión-Lenguaje (`Instruct`/`Thinking`) | 256K | Multimodal · Visión y documentos | Requiere `--no-mmproj-offload` en 12 GB VRAM | Candidato multimodal |
 | **Qwen3-Omni-30B-A3B** | ~30B | ~3B* | Thinker-Talker multimodal | 128K | Audio/Visión/Texto · Interacción omni | Soporte parcial en `llama.cpp` (revisar proyector audio) | Verificar soporte GGUF |
 | **GLM-4.7-Flash** *(Agregado)* | 30B | ~3B | **MLA** (`Glm4MoeLite`) | ~200K | Texto · Código, agentes y razonamiento | ~17 GiB Q4; KV comprimido MLA ideal para 12 GB VRAM | Candidato prioritario |
-| **Nemotron 3 Nano 30B-A3B** | ~30–31,6B | ~3–3,5B | Híbrida Mamba-2 + GQA (128 exp, top-6) | Hasta 1M | Texto · Agentes, código y contexto largo | ~17–18 GiB Q4; Mamba-2 favorece `64K–256K` | Candidato prioritario |
+| **Nemotron 3 Nano 30B-A3B** | ~30–31,6B | ~3–3,5B | Híbrida Mamba-2 + 6 GQA (`nemotron_h_moe`, 128 exp, top-6) | 1M | Texto · Agentes, código y contexto largo | `21,27 GiB` UD-Q4_K_XL; KV mínimo (`844 MiB` a `256K q8_0`), **verificado `64K` y `256K`** | **[Probado](Nemotron-3-Nano-30B-A3B-CUDA.md)** |
 | **Granite 4 Small-H** | 32B | 9B | Híbrida Mamba-2 + Atención | 128K | Texto · Empresarial, RAG y tool-calling | `9B` activos exigirán más CPU en `mmap` que los `3B` | Candidato a medir `tg` |
 | **Qwen3.5-35B-A3B** | ~35B | ~3B | Híbrida 30 SSM + 10 GQA (40 bloques) | 256K | Multimodal/Texto · Uso general | `20,50 GiB` Q4_K_M; **verificado `64K` y `256K`** | **[Probado](Qwen3.5-35B-A3B-CUDA.md)** |
 | **Qwen3.6-35B-A3B** | ~35B | ~3B | Híbrida 30 SSM + 10 GQA + MTP + Visión | 256K | Multimodal · Razonamiento y visión | `21,28 GiB` UD-Q4_K_XL; **verificado `64K` y `256K`** | **[Probado](Qwen3.6-35B-A3B-CUDA.md)** |
@@ -71,11 +71,11 @@
 | `qwen36-UD-Q4_K_XL/` (`Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`) | MoE híbrido multimodal | 21,28 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Qwen3.6-35B-A3B-CUDA.md) |
 | `Qwen3-Coder-30B-A3B/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` | MoE GQA (`qwen3moe`) | 16,75 GiB | [Afinado `64K` y `256K`](Qwen3-Coder-30B-A3B-CUDA.md) |
 | `Inkling-2-Mini-Q4_K_M.gguf` | MoE bucle (`inkling2_loop`) | 16,28 GiB | [Afinado `64K` y `256K`](Inkling-2-Mini-CUDA.md) |
+| `Nemotron-3-Nano-30B-A3B/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` | MoE híbrido Mamba-2 + GQA (`nemotron_h_moe`) | 21,27 GiB | [Afinado `64K` y `256K`](Nemotron-3-Nano-30B-A3B-CUDA.md) |
 | `Qwen3-0.6B-Q4_K_M.gguf` | Modelo denso auxiliar (no MoE) | ~378 MiB | Auxiliar de pruebas rápidas / borrador |
 
 ## Siguientes candidatos recomendados para probar (`64K–256K`)
 
-1. **`GLM-4.7-Flash` (`Q4_K_M`):** Para comparar MLA frente a GQA completo (`Qwen3-Coder`) e híbrido SSM (`Qwen3.5/3.6`) en `64K–200K`.
+1. **`GLM-4.7-Flash` (`Q4_K_M`):** Para comparar MLA frente a GQA completo (`Qwen3-Coder`), híbrido Mamba-2 (`Nemotron-3-Nano`) e híbrido SSM (`Qwen3.5/3.6`) en `64K–200K`.
 2. **`Gemma 4 26B-A4B` (`Q4_K_M`):** Arquitectura SWA+Global de 256K y menor huella total (~26B) para ganar más capas MoE residentes en VRAM.
-3. **`Nemotron 3 Nano 30B-A3B` (`Q4_K_M`):** Híbrida Mamba-2 + GQA diseñada para agentes, código y contextos de hasta 1M.
-4. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite 4 Tiny-H`:** Para medir velocidad pura cuando la mayor parte (o el 100 %) del modelo cabe dentro de la RTX 3060 de 12 GB manteniendo `64K–128K` de contexto.
+3. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite 4 Tiny-H`:** Para medir velocidad pura cuando la mayor parte (o el 100 %) del modelo cabe dentro de la RTX 3060 de 12 GB manteniendo `64K–128K` de contexto.
