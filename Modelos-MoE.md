@@ -1,9 +1,9 @@
 <img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md) · [Mejores MoE Programación (3B–30B)](Modelos-MoE-Programacion.md) · [Catálogo MoE Sin Censura](Modelos-MoE-Uncensored.md)
 
-# <img src="assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Catálogo oficial de modelos MoE (3.8B–35B)
+# <img src="assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Catálogo oficial de modelos MoE (3.8B–35B + Qwen4 PLE)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Registro técnico oficial actualizado (`2 de diciembre de 2026`):** Reúne únicamente los lanzamientos **MoE oficiales** entre `3,8B` y `35B` evaluados para `llama.cpp` CUDA bajo **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`** y acceso LAN (`--host 0.0.0.0`).
+> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Registro técnico oficial actualizado (`4 de diciembre de 2026`):** Reúne únicamente los lanzamientos **MoE oficiales** entre `3,8B` y `35B` de backbone (incluyendo `Qwen4-35B-A3B` con tabla n-gram PLE de ~20B) evaluados para `llama.cpp` CUDA bajo **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`** y acceso LAN (`--host 0.0.0.0`).
 > - Para variantes **uncensored / abliterated**, consulta el catálogo dedicado en [Modelos-MoE-Uncensored.md](Modelos-MoE-Uncensored.md).
 > - Para comparativa detallada enfocada en **programación (`3B–30B`)**, consulta [Modelos-MoE-Programacion.md](Modelos-MoE-Programacion.md).
 
@@ -13,6 +13,7 @@
 
 | Familia / Patrón de atención | Modelos representativos | Crecimiento de caché KV (`64K–256K`) | Viabilidad en `16 GB RAM + 12 GB VRAM` |
 | --- | --- | --- | --- |
+| **Híbrida Gated DeltaNet + QSA + PLE (`Qwen4`)** | `Qwen4-35B-A3B` (`qwen4exp`) | Caché KV mínima en `10` capas QSA (`1M` nativo) + tabla n-gram PLE de `20B` leída bajo demanda (`--lazy-mode`) desde SSD. | Viable en `UD-IQ4_XS` / `UD-IQ4_NL` (~19–20 GiB residentes) **solo desde SSD NVMe (`C:`)**; no usar en HDD SATA. |
 | **Híbrida Mamba-2 / ShortConv + GQA** | `Qwen3.5-35B-A3B`, `Qwen3.6-35B-A3B`, `Nemotron-3-Nano`, `Granite 4.0 H`, `LFM2 / 2.5` | Muy bajo (`~247–729 MiB` a `64K` y `~844–2 721 MiB` a `256K` en `q8_0`). | **Óptima para `256K`** incluso con KV `q8_0`; los `7B–8,3B` entran 100 % en VRAM. |
 | **Híbrida SWA + Global (o Looped)** | `Inkling-2-Mini`, `Gemma 4 26B-A4B` | Bajo–medio; solo unas pocas capas globales escalan con `--ctx-size`. | Viable hasta `256K–1M` fijando capas clave en VRAM y controlando `-ub`. |
 | **MLA (*Multi-Head Latent Attention*)** | `DeepSeek-V2-Lite`, `DeepSeek-Coder-V2-Lite`, `GLM-4.7-Flash` | Comprimido en espacio latente (~4–8× menos KV que MHA estándar). | Muy favorable en `64K–200K`; los `16B` caben casi completos en 12 GB VRAM. |
@@ -57,10 +58,30 @@
 | **Granite-4.0-H-Small** | IBM | 32B / 9B | MoE híbrido | **Mamba-2 + Atención** | 128K | Texto · Empresarial, RAG y *tool-calling* (`9B` activos exigen más CPU) | `ibm-granite/granite-4.0-h-small-GGUF` / `unsloth` | Candidato a medir `tg` |
 | **Qwen3.5-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA** (`qwen35moe`, 40 blks) | 256K | Multimodal · Uso general y multimodal equilibrado | `unsloth/Qwen3.5-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.5-35B-A3B-CUDA.md)** |
 | **Qwen3.6-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA + MTP + Visión** (`41` blks) | 256K | Multimodal · Razonamiento, agentes y visión (`--spec-type none`) | `unsloth/Qwen3.6-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.6-35B-A3B-CUDA.md)** |
+| **Qwen4-35B-A3B** *(Nuevo)* | Alibaba Qwen | ~35B backbone + 20B PLE + 2B MTP (~56B tot.) / ~3–3,8B | 256 exp + 1 comp., top-8 | **30 Gated DeltaNet + 10 QSA (`qwen4exp`, 40 blks)** + Engram PLE | 1M (`1 048 576`) | Multimodal (texto/imagen/vídeo) · Agentes largos, frontend, 3D y `reasoning_effort` | `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org/Qwen4-35B-A3B-GGUF` | Candidato prioritario (`UD-IQ4_XS` en NVMe) |
 | **MiniCPM-V 4.7 35B-A3B** | OpenBMB | ~35B / ~3B* | 256 exp, top-8 | Híbrida familia Qwen3.5 + Visión HD | 256K | Multimodal · OCR y visión de alta resolución (`--no-mmproj-offload`) | `openbmb/MiniCPM-V-4_7` | Candidato multimodal |
 | **Ornith-1.5-35B-A3B** | Comunidad / Derivado | ~35B / ~3B | 256 exp, top-8 | Híbrida 30 SSM + 10 GQA + MTP / Visión | 256K | Multimodal · Variante derivada compatible con perfil `Qwen3.6` | Hugging Face GGUF | Variante derivada |
 
 <sub>*En modelos multimodales/omni, los parámetros activos indicados corresponden al módulo de lenguaje por token; los codificadores de visión o audio añaden cómputo por parche o trama.</sub>
+
+---
+
+## Detalle de versiones Q4 de `Qwen4-35B-A3B` (`qwen4exp`)
+
+A diferencia de `Qwen3.5/3.6`, **`Qwen4-35B-A3B`** añade una tabla de *embeddings* n-grama por capa de **~20B parámetros (`per_layer_token_embd` / Engram)**. Por defecto en `llama.cpp` (`--lazy-mode auto`, ya presente junto con la arquitectura `qwen4exp` en `b12621`), esa tabla se lee bajo demanda desde SSD sin consumir RAM/VRAM; por ello las variantes **Unsloth** vienen divididas en **Shard 1** (pesos residentes del modelo ~35B MoE) + **Shard 2** (`10,73 GiB`, tabla Engram en `IQ4_NL`):
+
+| Variante Q4 | Proveedor / Repo | Tamaño total en disco | Residente (Shard 1 / Backbone) | Engram PLE (Shard 2 / en disco) | Encaje en `16 GB RAM + 12 GB VRAM` (`NVMe`) |
+| --- | --- | ---: | ---: | ---: | --- |
+| **`UD-IQ4_XS`** | `unsloth/Qwen4-35B-A3B-GGUF` | **29,84 GiB** (`32,04 GB`) | **19,11 GiB** | 10,73 GiB (`IQ4_NL`) | **Mejor punto de entrada Q4** (huella residente menor que `Qwen3.6 Q4_K_M`) |
+| **`UD-IQ4_NL`** | `unsloth/Qwen4-35B-A3B-GGUF` | 30,83 GiB (`33,10 GB`) | 20,10 GiB | 10,73 GiB (`IQ4_NL`) | Viable en híbrido GPU+RAM (`~20,1 GiB` residentes) |
+| **`UD-Q4_K_S`** | `unsloth/Qwen4-35B-A3B-GGUF` | 31,83 GiB (`34,18 GB`) | 21,10 GiB | 10,73 GiB (`IQ4_NL`) | Similar en huella residente a `Qwen3.6 UD-Q4_K_XL` (`21,28 GiB`) |
+| **`UD-Q4_K_M`** | `unsloth/Qwen4-35B-A3B-GGUF` | 32,77 GiB (`35,18 GB`) | 22,04 GiB | 10,73 GiB (`IQ4_NL`) | Más ajustado en 16 GB RAM (`22,04 GiB` repartidos GPU+RAM) |
+| **`UD-Q4_K_XL`** | `unsloth/Qwen4-35B-A3B-GGUF` | 33,75 GiB (`36,24 GB`) | 23,02 GiB | 10,73 GiB (`IQ4_NL`) | Máxima precisión Q4 dinámica (pensado para `>= 24–32 GB` RAM/VRAM) |
+| **`Q4_K_M` (`imatrix`)** | `ggml-org/Qwen4-35B-A3B-GGUF` | 33,53 GiB (`36,0 GB`) | ~20,4 GiB (`21,9 GB`) | ~13,1 GiB (`14,1 GB` en `Q5_0`) | Archivo único; `hc_*`, `ssm_beta/alpha` y `ple_conv1d` en `BF16` |
+| **`IQ4_XS` / `Q4_K_S` / `Q4_K_M`** | `mradermacher/Qwen4-35B-A3B-GGUF` (y `i1-GGUF`) / `lmstudio-community` | 29,04 / 32,31 / 33,60 GiB | ~19–22 GiB | Integrado en archivo único | `IQ4_XS` (`29,04 GiB`) ofrece la menor huella en archivo único |
+
+> [!TIP]
+> **Complementos opcionales de `Qwen4-35B-A3B`:** proyector multimodal `mmproj-F16.gguf` / `mmproj-BF16.gguf` (`0,84 GiB`, usar con `--no-mmproj-offload`) y cabeza especulativa opcional `MTP` (`mtp-Qwen4-35B-A3B-Q4_K_M.gguf` de `1,20 GiB` en `ggml-org`, o `mtp-Qwen4-35B-A3B-Q8_0.gguf` de `1,87 GiB` en `unsloth`). Usa siempre SSD **NVMe (`C:`)** para evitar cuellos de botella en `--lazy-mode`.
 
 ---
 
@@ -83,6 +104,7 @@
 
 ## Siguientes candidatos recomendados para probar (`64K–256K`)
 
-1. **`GLM-4.7-Flash` (`Q4_K_M` / `UD-Q4_K_XL`):** Para medir caché **MLA** frente a GQA completo (`Qwen3-Coder`), híbrido Mamba-2 (`Nemotron-3-Nano`) e híbrido SSM (`Qwen3.5/3.6`) en `64K–200K`.
-2. **`Gemma 4 26B-A4B` (`Q4_K_M`):** Arquitectura `SWA+Global` de `256K` y menor peso en disco (`25,2B`) para ganar más capas MoE residentes en VRAM.
-3. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite-4.0-H-Tiny`:** Para medir velocidad máxima cuando el `100 %` (o casi todo) el modelo cabe dentro de la RTX 3060 de 12 GB sosteniendo `64K–128K`.
+1. **`Qwen4-35B-A3B` (`UD-IQ4_XS` / `UD-IQ4_NL` en NVMe):** Para medir la nueva arquitectura `qwen4exp` (`Gated DeltaNet + Qwen Sparse Attention` + tabla Engram con `--lazy-mode`) y comparar `64K–256K` frente a `Qwen3.6-35B-A3B`.
+2. **`GLM-4.7-Flash` (`Q4_K_M` / `UD-Q4_K_XL`):** Para medir caché **MLA** frente a GQA completo (`Qwen3-Coder`), híbrido Mamba-2 (`Nemotron-3-Nano`) e híbrido SSM (`Qwen3.5/3.6`) en `64K–200K`.
+3. **`Gemma 4 26B-A4B` (`Q4_K_M`):** Arquitectura `SWA+Global` de `256K` y menor peso en disco (`25,2B`) para ganar más capas MoE residentes en VRAM.
+4. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite-4.0-H-Tiny`:** Para medir velocidad máxima cuando el `100 %` (o casi todo) el modelo cabe dentro de la RTX 3060 de 12 GB sosteniendo `64K–128K`.

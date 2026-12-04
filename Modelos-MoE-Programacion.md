@@ -96,3 +96,6 @@ En arquitecturas **Mixture-of-Experts (MoE)**, el tamaño en disco/VRAM depende 
 > 1. **Cuantización `imatrix` o `UD-Q4_K_XL` / `Q4_K_M`:** preserva sintaxis, llaves y tipado estricto mucho mejor que `Q3` o `Q2`.
 > 2. **Plantilla exacta (`--jinja`):** indispensable en agentes y *tool-calling* (`Qwen3-Coder`, `GLM-4.7-Flash`, `LFM2.5`, `Granite 4`).
 > 3. **Almacenamiento NVMe para el modelo activo:** si ejecutas un `30B` desde **HDD SATA** (`D:\3 Modelos`), la paginación `mmap` de los expertos en CPU recorta drásticamente los tokens/s; copia al **NVMe (`C:`)** el modelo de trabajo de la sesión.
+
+> [!NOTE]
+> **Mención fuera del tope `30B` (`Qwen4-35B-A3B`, recién lanzado):** Si puedes subir un escalón desde `30B` hacia `35B` (~3–3,8B activos, `1M` de contexto, arquitectura `qwen4exp` con tabla PLE de ~20B leída desde NVMe mediante `--lazy-mode`), **`Qwen4-35B-A3B`** aporta mejoras notables en *Terminal Bench*, *FrontierCode*, frontend, 3D y desarrollo de videojuegos. Consulta el desglose de versiones `Q4` y requisitos en [Modelos-MoE.md](Modelos-MoE.md#detalle-de-versiones-q4-de-qwen4-35b-a3b-qwen4exp).
