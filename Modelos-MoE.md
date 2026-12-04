@@ -58,7 +58,7 @@
 | **Granite-4.0-H-Small** | IBM | 32B / 9B | MoE híbrido | **Mamba-2 + Atención** | 128K | Texto · Empresarial, RAG y *tool-calling* (`9B` activos exigen más CPU) | `ibm-granite/granite-4.0-h-small-GGUF` / `unsloth` | Candidato a medir `tg` |
 | **Qwen3.5-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA** (`qwen35moe`, 40 blks) | 256K | Multimodal · Uso general y multimodal equilibrado | `unsloth/Qwen3.5-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.5-35B-A3B-CUDA.md)** |
 | **Qwen3.6-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA + MTP + Visión** (`41` blks) | 256K | Multimodal · Razonamiento, agentes y visión (`--spec-type none`) | `unsloth/Qwen3.6-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.6-35B-A3B-CUDA.md)** |
-| **Qwen4-35B-A3B** *(Nuevo)* | Alibaba Qwen | ~35B backbone + 20B PLE + 2B MTP (~56B tot.) / ~3–3,8B | 256 exp + 1 comp., top-8 | **30 Gated DeltaNet + 10 QSA (`qwen4exp`, 40 blks)** + Engram PLE | 1M (`1 048 576`) | Multimodal (texto/imagen/vídeo) · Agentes largos, frontend, 3D y `reasoning_effort` | `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org/Qwen4-35B-A3B-GGUF` | Candidato prioritario (`UD-IQ4_XS` en NVMe) |
+| **Qwen4-35B-A3B** *(Nuevo)* | Alibaba Qwen | ~35B backbone + 20B PLE + 2B MTP (~56B tot.) / ~3–3,8B | 256 exp + 1 comp., top-8 | **30 Gated DeltaNet + 10 QSA (`qwen4exp`, 40 blks)** + Engram PLE | 1M (`1 048 576`) | Multimodal (texto/imagen/vídeo) · Agentes largos, frontend, 3D y `reasoning_effort` | `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org/Qwen4-35B-A3B-GGUF` | **[Probado `64K/128K`](Qwen4-35B-A3B-CUDA.md)** |
 | **MiniCPM-V 4.7 35B-A3B** | OpenBMB | ~35B / ~3B* | 256 exp, top-8 | Híbrida familia Qwen3.5 + Visión HD | 256K | Multimodal · OCR y visión de alta resolución (`--no-mmproj-offload`) | `openbmb/MiniCPM-V-4_7` | Candidato multimodal |
 | **Ornith-1.5-35B-A3B** | Comunidad / Derivado | ~35B / ~3B | 256 exp, top-8 | Híbrida 30 SSM + 10 GQA + MTP / Visión | 256K | Multimodal · Variante derivada compatible con perfil `Qwen3.6` | Hugging Face GGUF | Variante derivada |
 
@@ -85,12 +85,14 @@ A diferencia de `Qwen3.5/3.6`, **`Qwen4-35B-A3B`** añade una tabla de *embeddin
 
 ---
 
-## Modelos almacenados localmente (`D:\3 Modelos`)
+## Modelos almacenados localmente (`D:\3 Modelos` y SSD `C:\IA\Modelos`)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Inventario verificado en disco (`D:\3 Modelos`, HDD SATA 1 TB `WDC WD10EARZ`):
+<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Inventario verificado en disco (`D:\3 Modelos` almacén frío HDD SATA y `C:\IA\Modelos` SSD NVMe para modelos activos):
 
 | Archivo / Carpeta local | Tipo | Tamaño exacto | Estado / Perfil Finemodel |
 | --- | --- | ---: | --- |
+| `C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\` (`00001` + `00002` + `mmproj-F16.gguf`) | MoE híbrido `qwen4exp` + Engram (`NVMe`) | 23,02 + 10,73 GiB + 857,62 MiB | [Afinado `64K` y `128K`](Qwen4-35B-A3B-CUDA.md) |
+| `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (`Q2_0` + `mmproj-Q8_0.gguf`) | Denso ternario `qwen35` Hadamard (`NVMe`) | 7,10 GiB + 600,09 MiB | [Afinado `64K/160K` y `256K`](Ternary-Bonsai-2-27B-CUDA.md) |
 | `Qwen3.5-35B-A3B-Q4_K_M.gguf` | MoE híbrido oficial (`qwen35moe`) | 20,50 GiB | [Afinado `64K` y `256K`](Qwen3.5-35B-A3B-CUDA.md) |
 | `qwen36-UD-Q4_K_XL/` (`Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`) | MoE híbrido multimodal oficial | 21,28 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Qwen3.6-35B-A3B-CUDA.md) |
 | `Huihui-Qwen3.6-35B-A3B-abliterated-MTP/` (`...Q4_K.gguf` + `mmproj-model-f16.gguf`) | MoE híbrido multimodal *uncensored* | 20,22 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Huihui-Qwen3.6-35B-A3B-abliterated-CUDA.md) |
@@ -102,9 +104,8 @@ A diferencia de `Qwen3.5/3.6`, **`Qwen4-35B-A3B`** añade una tabla de *embeddin
 > [!WARNING]
 > **Impacto real de `D:\3 Modelos` (HDD SATA) frente a `C:` (SSD NVMe) en `16 GB RAM + 12 GB VRAM`:** Al probar `Huihui-Qwen3.6-35B-A3B-abliterated` (`64K-Eq-ub1024`) directamente desde `D:\3 Modelos`, los fallos de página `mmap` de los `~11,2 GiB` mapeados en host redujeron el rendimiento frente al NVMe de `58,12 / 23,00 t/s` a **`16,07 / 6,23 t/s`** en `llama-completion` (y de `54,66 / 25,72 t/s` a **`17,41 / 15,22 t/s`** en `llama-server` caliente). Usa `D:\3 Modelos` como biblioteca fría y copia al **NVMe (`C:`)** el modelo activo que vayas a ejecutar en sesión.
 
-## Siguientes candidatos recomendados para probar (`64K–256K`)
+## Siguientes candidatos recomendados para probar (`64K–128K`)
 
-1. **`Qwen4-35B-A3B` (`UD-IQ4_XS` / `UD-IQ4_NL` en NVMe):** Para medir la nueva arquitectura `qwen4exp` (`Gated DeltaNet + Qwen Sparse Attention` + tabla Engram con `--lazy-mode`) y comparar `64K–256K` frente a `Qwen3.6-35B-A3B`.
-2. **`GLM-4.7-Flash` (`Q4_K_M` / `UD-Q4_K_XL`):** Para medir caché **MLA** frente a GQA completo (`Qwen3-Coder`), híbrido Mamba-2 (`Nemotron-3-Nano`) e híbrido SSM (`Qwen3.5/3.6`) en `64K–200K`.
-3. **`Gemma 4 26B-A4B` (`Q4_K_M`):** Arquitectura `SWA+Global` de `256K` y menor peso en disco (`25,2B`) para ganar más capas MoE residentes en VRAM.
-4. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite-4.0-H-Tiny`:** Para medir velocidad máxima cuando el `100 %` (o casi todo) el modelo cabe dentro de la RTX 3060 de 12 GB sosteniendo `64K–128K`.
+1. **`GLM-4.7-Flash` (`Q4_K_M` / `UD-Q4_K_XL`):** Para medir caché **MLA** frente a GQA completo (`Qwen3-Coder`), híbrido Mamba-2 (`Nemotron-3-Nano`) e híbrido QSA (`Qwen4`) en `64K–128K`.
+2. **`Gemma 4 26B-A4B` (`Q4_K_M`):** Arquitectura `SWA+Global` de `256K` y menor peso en disco (`25,2B`) para ganar más capas MoE residentes en VRAM.
+3. **`LFM2.5-24B-A2B` / `LFM2.5-8B-A1B` y `Granite-4.0-H-Tiny`:** Para medir velocidad máxima cuando el `100 %` (o casi todo) el modelo cabe dentro de la RTX 3060 de 12 GB sosteniendo `64K–128K`.
