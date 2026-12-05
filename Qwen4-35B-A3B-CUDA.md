@@ -33,9 +33,9 @@ Todos los perfiles usan `C:\IA\llama-b12977\llama-server.exe` (`--host 0.0.0.0:8
 
 ## Comandos recomendados (`llama-server.exe` con LAN, Multimodal, Caché MoE y MTP)
 
-### 1. Perfil 64K Turbo MoE+MTP Multimodal LAN (**`45,01–47,83 t/s`**, KV `q8_0`, `4,68 GiB` RAM libres)
+### 64K Turbo MoE+MTP (45–48 t/s)
 
-Recomendado para uso diario e integración con VS Code / Continue a `64 000` tokens: combina caché GPU de expertos (`2048 MiB`, `cpu-share 0.95`) + MTP de 1 token (`83–84 %` aceptación), alcanzando **`365,92 t/s` de prompt y `45,01–47,83 t/s` de generación**:
+Perfil Multimodal LAN (`KV q8_0`, `4,68 GiB` RAM libres) recomendado para uso diario e integración con VS Code / Continue a `64 000` tokens: combina caché GPU de expertos (`2048 MiB`, `cpu-share 0.95`) + MTP de 1 token (`83–84 %` aceptación), alcanzando **`365,92 t/s` de prompt y `45,01–47,83 t/s` de generación**:
 
 ```cmd
 cd /d C:\IA\llama-b12977
@@ -68,9 +68,9 @@ llama-server.exe ^
 
 *(Si tienes muchas aplicaciones abiertas y quieres subir el colchón libre a **`5,22 GiB`**, cambia `--moe-cache-mib 2048` por `1536`: mantiene **`45,35–46,45 t/s`**. Si prefieres priorizar ingesta masiva de prompts a **`522,05 t/s`** con `9,07 GiB` libres y `31,02–31,76 t/s` de generación, quita `--moe-cache-*` y usa `--spec-type none --cache-ram 2048`).*
 
-### 2. Perfil 128K Turbo MoE+MTP Multimodal LAN (**`38,63–44,13 t/s`**, KV `q8_0` completo, `4,44 GiB` RAM libres)
+### 128K Turbo MoE+MTP (39–44 t/s)
 
-Recomendado para sesiones largas de **`128 000` tokens** conservando precisión KV `q8_0` completa (`357,02 t/s` de prompt, **`38,63 t/s`** en resumen y **`44,13 t/s`** en código Python + Thinking con `88,9 %` de aceptación MTP):
+Perfil Multimodal LAN (`KV q8_0` completo, `4,44 GiB` RAM libres) recomendado para sesiones largas de **`128 000` tokens** (`357,02 t/s` de prompt, **`38,63 t/s`** en resumen y **`44,13 t/s`** en código Python + Thinking con `88,9 %` de aceptación MTP):
 
 ```cmd
 cd /d C:\IA\llama-b12977
