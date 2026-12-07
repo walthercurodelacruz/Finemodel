@@ -1,0 +1,126 @@
+{
+  "upstream_repo": "https://github.com/anthropics/skills.git",
+  "last_checked_utc": "2026-12-07T15:20:30Z",
+  "github_commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+  "ignored_github_skills": [
+    "academy-guide",
+    "discernment-nudge"
+  ],
+  "ignored_desktop_skills": [
+    "consolidate-memory",
+    "explain-usage",
+    "pdf-reading",
+    "setup-claude",
+    "setup-cowork"
+  ],
+  "skills": {
+    "algorithmic-art": {
+      "origin": "github",
+      "local_hash": "656870656d6962eb8a912efd931174beceb94aac4cdf680d0e915acbabbf5490",
+      "baseline_github_hash": "656870656d6962eb8a912efd931174beceb94aac4cdf680d0e915acbabbf5490",
+      "baseline_desktop_hash": null
+    },
+    "brand-guidelines": {
+      "origin": "github",
+      "local_hash": "619894f9a0d8380132df60857f23743c485e4bcd67da89c00ce69f5c28fc7e24",
+      "baseline_github_hash": "619894f9a0d8380132df60857f23743c485e4bcd67da89c00ce69f5c28fc7e24",
+      "baseline_desktop_hash": null
+    },
+    "canvas-design": {
+      "origin": "github",
+      "local_hash": "9ece153d40029824f078a409c21d2dbb511fe10f7e835153ab91164f00b36f0c",
+      "baseline_github_hash": "9ece153d40029824f078a409c21d2dbb511fe10f7e835153ab91164f00b36f0c",
+      "baseline_desktop_hash": null
+    },
+    "claude-api": {
+      "origin": "github",
+      "local_hash": "693f413bcad7736314278bb5eee2c4bb6db7175aa4451df8165d68570bd8dc8d",
+      "baseline_github_hash": "693f413bcad7736314278bb5eee2c4bb6db7175aa4451df8165d68570bd8dc8d",
+      "baseline_desktop_hash": null
+    },
+    "doc-coauthoring": {
+      "origin": "github",
+      "local_hash": "e6ebd0dc2e458719630de91a90df867f5d12a2e8b3b8dbef22b759989e21e988",
+      "baseline_github_hash": "e6ebd0dc2e458719630de91a90df867f5d12a2e8b3b8dbef22b759989e21e988",
+      "baseline_desktop_hash": null
+    },
+    "docx": {
+      "origin": "claude-desktop-ahead",
+      "local_hash": "696ada9e27e7d7fc645f5f73d27082a62172dbfb9195c83fafbdc38eb43778ac",
+      "baseline_github_hash": "53321a8640254b872f3dbb1c8ff6e2385e5955dbc066e5df650c67f72c2fa3ea",
+      "baseline_desktop_hash": "696ada9e27e7d7fc645f5f73d27082a62172dbfb9195c83fafbdc38eb43778ac"
+    },
+    "frontend-design": {
+      "origin": "github",
+      "local_hash": "1b526d9c4c8d2c9d3a5e5549d507d1771f86b03aa7b5711821598f47cbcc9a22",
+      "baseline_github_hash": "1b526d9c4c8d2c9d3a5e5549d507d1771f86b03aa7b5711821598f47cbcc9a22",
+      "baseline_desktop_hash": "1b526d9c4c8d2c9d3a5e5549d507d1771f86b03aa7b5711821598f47cbcc9a22"
+    },
+    "games-puzle": {
+      "origin": "user",
+      "local_hash": "b8d985914f63e62b5679b4d2768cad441326de1e609e9dd4d52fad77b492b6d7",
+      "baseline_github_hash": null,
+      "baseline_desktop_hash": "b8d985914f63e62b5679b4d2768cad441326de1e609e9dd4d52fad77b492b6d7"
+    },
+    "internal-comms": {
+      "origin": "github",
+      "local_hash": "234b3f44aaf6eb37b752366f3457ce56044836c9e1b7699251f1ddad894475c0",
+      "baseline_github_hash": "234b3f44aaf6eb37b752366f3457ce56044836c9e1b7699251f1ddad894475c0",
+      "baseline_desktop_hash": null
+    },
+    "mcp-builder": {
+      "origin": "github",
+      "local_hash": "dea78220fbf77176deef81db2e3232cc440e863d2fe5fff7084e2af5c4d53f93",
+      "baseline_github_hash": "dea78220fbf77176deef81db2e3232cc440e863d2fe5fff7084e2af5c4d53f93",
+      "baseline_desktop_hash": null
+    },
+    "pdf": {
+      "origin": "claude-desktop-ahead",
+      "local_hash": "dbc1cb1e225e8bffc624d1742840978922dbab7a5d7bf95179691ceddd34c7e6",
+      "baseline_github_hash": "4643fd877c0e619713b88063446744a627b3fdce6f3694da69ed56131213c978",
+      "baseline_desktop_hash": "dbc1cb1e225e8bffc624d1742840978922dbab7a5d7bf95179691ceddd34c7e6"
+    },
+    "pptx": {
+      "origin": "claude-desktop-ahead",
+      "local_hash": "6919af59ac4509fbc85842f338cb15205ddced1e961d70f3ff308e64488fa140",
+      "baseline_github_hash": "04fd7e697c839016472f1e3bbcdac4d38f5f685233a2c7e66fd88e3089980ab1",
+      "baseline_desktop_hash": "6919af59ac4509fbc85842f338cb15205ddced1e961d70f3ff308e64488fa140"
+    },
+    "skill-creator": {
+      "origin": "github",
+      "local_hash": "76d17fc0792498c46fbdb206296bcaa9e91d9cf8c0aa208143bff4254310bbc0",
+      "baseline_github_hash": "76d17fc0792498c46fbdb206296bcaa9e91d9cf8c0aa208143bff4254310bbc0",
+      "baseline_desktop_hash": null
+    },
+    "slack-gif-creator": {
+      "origin": "github",
+      "local_hash": "1219ea133c32c977d436009f43890a1d3415425f1fc8a1df5523561a90e39c5a",
+      "baseline_github_hash": "1219ea133c32c977d436009f43890a1d3415425f1fc8a1df5523561a90e39c5a",
+      "baseline_desktop_hash": null
+    },
+    "theme-factory": {
+      "origin": "github",
+      "local_hash": "0716f74d7701360d82b02aead790e7109affeb91ee40c7d1c52ef3bcf7423ae1",
+      "baseline_github_hash": "0716f74d7701360d82b02aead790e7109affeb91ee40c7d1c52ef3bcf7423ae1",
+      "baseline_desktop_hash": null
+    },
+    "web-artifacts-builder": {
+      "origin": "github",
+      "local_hash": "15d9dd4517852e45ad46b624b5cf1316307a9b6fad2d8f1d3d00a1b34253f5c9",
+      "baseline_github_hash": "15d9dd4517852e45ad46b624b5cf1316307a9b6fad2d8f1d3d00a1b34253f5c9",
+      "baseline_desktop_hash": null
+    },
+    "webapp-testing": {
+      "origin": "github",
+      "local_hash": "57d87fa2d2db0f5fef5c27fa2ce7c02b4565d7fb4e1cafdd1ffafe083e19a09d",
+      "baseline_github_hash": "57d87fa2d2db0f5fef5c27fa2ce7c02b4565d7fb4e1cafdd1ffafe083e19a09d",
+      "baseline_desktop_hash": null
+    },
+    "xlsx": {
+      "origin": "claude-desktop-ahead",
+      "local_hash": "6d86dcf5b6d74290de05bc94f8cc1d8fe272717f07a9e54e364fa4378e8616ff",
+      "baseline_github_hash": "fb7ed0c5c4394da199ca0e26925ee701b31a6fb0ae5d1d60c1259972f18a0faa",
+      "baseline_desktop_hash": "6d86dcf5b6d74290de05bc94f8cc1d8fe272717f07a9e54e364fa4378e8616ff"
+    }
+  }
+}
