@@ -3,7 +3,7 @@
 # <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
 
 > [!NOTE]
-> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Guía dedicada a conectar clientes y agentes (**Claude Code Desktop / CLI** y **VS Code + Continue**) contra `llama-server` (`b13035`, Ubuntu 26.04 LTS, IP LAN de ejemplo `10.10.10.106:8080`), manteniendo intactas las guías de rendimiento y benchmarks de cada modelo.
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Guía dedicada a conectar clientes y agentes (**Claude Code Desktop / CLI** para flujos completos con [*Skills*](../skills/README.md), y **VS Code + Continue** para chat/edición directa sin *skills*) contra `llama-server` (`b13035`, Ubuntu 26.04 LTS, IP LAN de ejemplo `10.10.10.106:8080`), manteniendo intactas las guías de rendimiento y benchmarks de cada modelo.
 
 ## 1. Arranque de `llama-server` con `--alias claude-sonnet-4-5`
 
@@ -116,6 +116,7 @@ Dentro de Claude Code puedes verificar el enlace ejecutando `/status`.
 1. **Usa `provider: openai` con `/v1`, NO `provider: llama.cpp`:** `provider: llama.cpp` en Continue envía prompts crudos a `/completion`, convierte mensajes estructurados en `"[object Object]"` y mezcla el razonamiento interno `<think>` en el texto visible. Con `provider: openai` + `apiBase: http://10.10.10.106:8080/v1` usa `/v1/chat/completions`, donde `llama-server` procesa correctamente arreglos de contenido, visión, herramientas y `reasoning_content` separado.
 2. **Sube `maxTokens` y `timeout` en modo *Thinking*:** Qwen4 consume `maxTokens` entre razonamiento + respuesta final; con `8192` tokens en prompts de `11K+` (contexto + herramientas) puede cortarse en pleno razonamiento.
 3. **No asignes `autocomplete` al modelo de 35B:** con `--parallel 1`, el autocompletado en cada pulsación bloquearía la ranura única frente a tus chats o ediciones.
+4. **Sin soporte para el catálogo de *Skills* ([`skills/`](../skills/README.md)) por ahora:** en pruebas reales, Continue da problemas al trabajar con nuestras *skills* porque no implementa el ciclo nativo de divulgación progresiva de `SKILL.md` (leer solo `name` + `description`, cargar las instrucciones bajo demanda y ejecutar sus scripts auxiliares `scripts/*.py` con rutas relativas). Forzarlas como reglas o *prompts* estáticos infla el contexto inicial —recortando el presupuesto disponible para `<think>` y `maxTokens`— y falla al resolver recursos y validadores adjuntos. Por ello, **Continue queda reservado exclusivamente para chat directo y edición rápida de código**, mientras que las tareas con *skills* sobre `llama-server` local se ejecutan desde **Claude Code Desktop / CLI** (sección 2), **Antigravity** o **GitHub Copilot (modo Agent)**.
 
 ### `config.yaml` recomendado (Thinking + Directo / Edit)
 
