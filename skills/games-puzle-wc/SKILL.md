@@ -1,9 +1,9 @@
 ---
-name: "games-puzle"
+name: games-puzle-wc
 description: "Desarrollo y verificación de juegos de puzle estilo Tetris con pygame: contrato de coordenadas, límites, tests headless en sandbox y errores de render ya conocidos."
 ---
 
-# Games Puzle — desarrollo y verificación de juegos de puzle con pygame
+# Games Puzle (WC) — desarrollo y verificación de juegos de puzle con pygame
 
 Usar esta skill al crear o modificar juegos de puzle (Tetris, match-3, sokoban, puzles de bloques) en Python con pygame, o al depurar fallas de límites, posiciones o render en ese tipo de juego.
 

@@ -9,6 +9,7 @@
   "ignored_desktop_skills": [
     "consolidate-memory",
     "explain-usage",
+    "games-puzle",
     "pdf-reading",
     "setup-claude",
     "setup-cowork"
@@ -56,11 +57,11 @@
       "baseline_github_hash": "1b526d9c4c8d2c9d3a5e5549d507d1771f86b03aa7b5711821598f47cbcc9a22",
       "baseline_desktop_hash": "1b526d9c4c8d2c9d3a5e5549d507d1771f86b03aa7b5711821598f47cbcc9a22"
     },
-    "games-puzle": {
+    "games-puzle-wc": {
       "origin": "user",
-      "local_hash": "b8d985914f63e62b5679b4d2768cad441326de1e609e9dd4d52fad77b492b6d7",
+      "local_hash": "d2bddd32bcc667f06d9515d32e5f3376c32c7cebf126b6f287876848d2a8128d",
       "baseline_github_hash": null,
-      "baseline_desktop_hash": "b8d985914f63e62b5679b4d2768cad441326de1e609e9dd4d52fad77b492b6d7"
+      "baseline_desktop_hash": null
     },
     "internal-comms": {
       "origin": "github",

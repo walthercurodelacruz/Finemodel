@@ -28,6 +28,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
 UPSTREAM_REPO = "https://github.com/anthropics/skills.git"
 
 DEFAULT_IGNORED_GITHUB = [
@@ -38,6 +40,7 @@ DEFAULT_IGNORED_GITHUB = [
 DEFAULT_IGNORED_DESKTOP = [
     "consolidate-memory",
     "explain-usage",
+    "games-puzle",
     "pdf-reading",
     "setup-claude",
     "setup-cowork",

@@ -11,11 +11,11 @@ Colección de **18 *skills*** (`SKILL.md` + scripts y recursos) versionada en es
 
 ## 1. Inventario de *Skills* activas (18)
 
-### Propias (`user`)
+### Propias (`user` · convención `-wc`)
 
 | Skill | Propósito |
 | --- | --- |
-| [`games-puzle`](games-puzle/SKILL.md) | Arquitectura desacoplada, contrato de coordenadas absolutas, render con `set_clip` y verificación *headless* de juegos de puzle estilo Tetris en Python + `pygame`. |
+| [`games-puzle-wc`](games-puzle-wc/SKILL.md) | Arquitectura desacoplada, contrato de coordenadas absolutas, render con `set_clip` y verificación *headless* de juegos de puzle estilo Tetris en Python + `pygame`. |
 
 ### Desarrollo, Agentes y Testing (Apache 2.0)
 
@@ -52,7 +52,7 @@ Colección de **18 *skills*** (`SKILL.md` + scripts y recursos) versionada en es
 > [!TIP]
 > **Qué se omite por defecto en [`upstream-lock.json`](upstream-lock.json):**
 > - De **`anthropics/skills`**: `academy-guide` (recomienda cursos de `academy.claude.com` en preguntas generales) y `discernment-nudge` (fuerza a añadir 2–3 preguntas de seguimiento al final de cada respuesta sustantiva). Si alguna vez quieres incluirlas, basta ejecutar `python skills/sync_upstream.py --include-ignored --apply`.
-> - De **Claude Desktop (`Claude-3p`)**: metadatos efímeros (`.aside`, `.claude-plugin`, `manifest.json`), comandos internos del contenedor (`setup-claude`, `setup-cowork`, `consolidate-memory`, `explain-usage`) y `pdf-reading` (licencia propietaria restrictiva).
+> - De **Claude Desktop (`Claude-3p`)**: metadatos efímeros (`.aside`, `.claude-plugin`, `manifest.json`), comandos internos del contenedor (`setup-claude`, `setup-cowork`, `consolidate-memory`, `explain-usage`), `pdf-reading` (licencia propietaria restrictiva) y el nombre antiguo `games-puzle` (renombrado a `games-puzle-wc` para evitar colisión de nombres con el cargador `anthropic-skills` de Claude Desktop).
 
 ---
 
