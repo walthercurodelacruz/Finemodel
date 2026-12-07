@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md) · [Mejores MoE Programación (3B–30B)](Modelos-MoE-Programacion.md) · [Catálogo MoE Sin Censura](Modelos-MoE-Uncensored.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Mejores MoE Programación (3B–30B)](Modelos-MoE-Programacion.md) · [Catálogo MoE Sin Censura](Modelos-MoE-Uncensored.md)
 
-# <img src="assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Catálogo oficial de modelos MoE (3.8B–35B + Qwen4 PLE)
+# <img src="../assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Catálogo oficial de modelos MoE (3.8B–35B + Qwen4 PLE)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Registro técnico oficial actualizado (`4 de diciembre de 2026`):** Reúne únicamente los lanzamientos **MoE oficiales** entre `3,8B` y `35B` de backbone (incluyendo `Qwen4-35B-A3B` con tabla n-gram PLE de ~20B) evaluados para `llama.cpp` CUDA bajo **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`** y acceso LAN (`--host 0.0.0.0`).
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Registro técnico oficial actualizado (`4 de diciembre de 2026`):** Reúne únicamente los lanzamientos **MoE oficiales** entre `3,8B` y `35B` de backbone (incluyendo `Qwen4-35B-A3B` con tabla n-gram PLE de ~20B) evaluados para `llama.cpp` CUDA bajo **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`** y acceso LAN (`--host 0.0.0.0`).
 > - Para variantes **uncensored / abliterated**, consulta el catálogo dedicado en [Modelos-MoE-Uncensored.md](Modelos-MoE-Uncensored.md).
 > - Para comparativa detallada enfocada en **programación (`3B–30B`)**, consulta [Modelos-MoE-Programacion.md](Modelos-MoE-Programacion.md).
 
 ## Resumen por arquitectura en 12 GB VRAM + 16 GB RAM
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> En una RTX 3060 de 12 GB, sostener **`64K–256K`** depende principalmente de cómo escala la caché KV de cada familia arquitectónica:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> En una RTX 3060 de 12 GB, sostener **`64K–256K`** depende principalmente de cómo escala la caché KV de cada familia arquitectónica:
 
 | Familia / Patrón de atención | Modelos representativos | Crecimiento de caché KV (`64K–256K`) | Viabilidad en `16 GB RAM + 12 GB VRAM` |
 | --- | --- | --- | --- |
@@ -46,19 +46,19 @@
 | **LFM2-24B-A2B** | Liquid AI | 24B / ~2–2,4B | 64 exp, top-4 | ShortConv + 10 GQA | 32K | Texto · Agentes en borde | `LiquidAI/LFM2-24B-A2B` | Superado por `LFM2.5` |
 | **LFM2.5-24B-A2B** | Liquid AI | 24B / 2,45B | 64 exp, top-4 (40 capas) | **ShortConv + GQA** | 131K | Texto · **Agentes con `<think>`, código y matemáticas** | `LiquidAI/LFM2.5-24B-A2B-GGUF` / `unsloth` | Candidato prioritario |
 | **Gemma 4 26B-A4B** | Google | ~25,2B / ~3,8B | 128 exp, top-8 | **SWA + Global p-RoPE** + Visión | 256K | Multimodal · **Razonamiento, visión y herramientas** | `unsloth/gemma-4-26B-A4B-it-GGUF` | Candidato prioritario |
-| **Inkling-2-Mini** | Inkling | ~26,4B / ~3,4–5,4B | Bucle + MoE | **`inkling2_loop` (24→48) + SWA + ShortConv** | 1M | Multimodal · Razonamiento profundo; bloques en bucle en GPU | `unsloth/Inkling-2-Mini-GGUF` | **[Probado `64K/256K`](Inkling-2-Mini-CUDA.md)** |
+| **Inkling-2-Mini** | Inkling | ~26,4B / ~3,4–5,4B | Bucle + MoE | **`inkling2_loop` (24→48) + SWA + ShortConv** | 1M | Multimodal · Razonamiento profundo; bloques en bucle en GPU | `unsloth/Inkling-2-Mini-GGUF` | **[Probado `64K/256K`](../perfiles/Inkling-2-Mini-CUDA.md)** |
 | **Qwen3-30B-A3B** | Alibaba Qwen | 30,5B / 3,3B | 128 exp, top-8 | GQA completo (48 capas) | 32K (`128K` YaRN) | Texto · Razonamiento híbrido (primera serie Qwen3) | `Qwen/Qwen3-30B-A3B-GGUF` | Superado por `2507` |
 | **Qwen3-30B-A3B-Instruct-2507** | Alibaba Qwen | 30,5B / 3,3B | 128 exp, top-8 | GQA completo (48 capas) | 256K | Texto · Instrucciones directas sin bloque `<think>` | `unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF` | Candidato directo |
 | **Qwen3-30B-A3B-Thinking-2507** | Alibaba Qwen | 30,5B / 3,3B | 128 exp, top-8 | GQA completo (48 capas) | 256K | Texto · Razonamiento largo nativo (exige KV `q4_0` a 256K) | `unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF` | Candidato directo |
-| **Qwen3-Coder-30B-A3B** | Alibaba Qwen | 30,5B / ~3,3B | 128 exp, top-8 | GQA completo (48 capas) | 256K | Texto · **Programación, sintaxis y agentes IDE** | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | **[Probado `64K/256K`](Qwen3-Coder-30B-A3B-CUDA.md)** |
+| **Qwen3-Coder-30B-A3B** | Alibaba Qwen | 30,5B / ~3,3B | 128 exp, top-8 | GQA completo (48 capas) | 256K | Texto · **Programación, sintaxis y agentes IDE** | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | **[Probado `64K/256K`](../perfiles/Qwen3-Coder-30B-A3B-CUDA.md)** |
 | **Qwen3-VL-30B-A3B** | Alibaba Qwen | ~30–31B / ~3B | 128 exp, top-8 | GQA + Visión (`Instruct`/`Thinking`) | 256K | Multimodal · Visión de documentos y pantallas (`--no-mmproj-offload`) | `Qwen/Qwen3-VL-30B-A3B-Instruct` | Candidato multimodal |
 | **Qwen3-Omni-30B-A3B** | Alibaba Qwen | ~30B / ~3B* | Thinker-Talker MoE | GQA + Audio/Visión | 128K | Multimodal · Audio, visión y texto (soporte parcial en `llama.cpp`) | `Qwen/Qwen3-Omni-30B-A3B-Instruct` | Verificar proyector |
 | **GLM-4.7-Flash** | Z.ai (Zhipu) | ~30B / ~3B | MoE + MTP | **MLA (`Glm4MoeLite`)** | ~200K | Texto · **Agentes SWE-bench, *preserved thinking* y código** | `unsloth/GLM-4.7-Flash-GGUF` | Candidato prioritario |
-| **Nemotron-3-Nano-30B-A3B** | NVIDIA | ~31,6B / ~3,2–3,6B | 128 exp + 1 comp., top-6 | **Mamba-2 + 6 GQA (`nemotron_h_moe`, 52 blks)** | 1M | Texto · **Contexto masivo (`256K–1M`), agentes y código** | `unsloth/Nemotron-3-Nano-30B-A3B-GGUF` | **[Probado `64K/256K`](Nemotron-3-Nano-30B-A3B-CUDA.md)** |
+| **Nemotron-3-Nano-30B-A3B** | NVIDIA | ~31,6B / ~3,2–3,6B | 128 exp + 1 comp., top-6 | **Mamba-2 + 6 GQA (`nemotron_h_moe`, 52 blks)** | 1M | Texto · **Contexto masivo (`256K–1M`), agentes y código** | `unsloth/Nemotron-3-Nano-30B-A3B-GGUF` | **[Probado `64K/256K`](../perfiles/Nemotron-3-Nano-30B-A3B-CUDA.md)** |
 | **Granite-4.0-H-Small** | IBM | 32B / 9B | MoE híbrido | **Mamba-2 + Atención** | 128K | Texto · Empresarial, RAG y *tool-calling* (`9B` activos exigen más CPU) | `ibm-granite/granite-4.0-h-small-GGUF` / `unsloth` | Candidato a medir `tg` |
-| **Qwen3.5-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA** (`qwen35moe`, 40 blks) | 256K | Multimodal · Uso general y multimodal equilibrado | `unsloth/Qwen3.5-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.5-35B-A3B-CUDA.md)** |
-| **Qwen3.6-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA + MTP + Visión** (`41` blks) | 256K | Multimodal · Razonamiento, agentes y visión (`--spec-type none`) | `unsloth/Qwen3.6-35B-A3B-GGUF` | **[Probado `64K/256K`](Qwen3.6-35B-A3B-CUDA.md)** |
-| **Qwen4-35B-A3B** *(Nuevo)* | Alibaba Qwen | ~35B backbone + 20B PLE + 2B MTP (~56B tot.) / ~3–3,8B | 256 exp + 1 comp., top-8 | **30 Gated DeltaNet + 10 QSA (`qwen4exp`, 40 blks)** + Engram PLE | 1M (`1 048 576`) | Multimodal (texto/imagen/vídeo) · Agentes largos, frontend, 3D y `reasoning_effort` | `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org/Qwen4-35B-A3B-GGUF` | **[Probado `64K/128K`](Qwen4-35B-A3B-CUDA.md)** |
+| **Qwen3.5-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA** (`qwen35moe`, 40 blks) | 256K | Multimodal · Uso general y multimodal equilibrado | `unsloth/Qwen3.5-35B-A3B-GGUF` | **[Probado `64K/256K`](../perfiles/Qwen3.5-35B-A3B-CUDA.md)** |
+| **Qwen3.6-35B-A3B** | Alibaba Qwen | ~35B / ~3B | 256 exp, top-8 | **Híbrida 30 SSM + 10 GQA + MTP + Visión** (`41` blks) | 256K | Multimodal · Razonamiento, agentes y visión (`--spec-type none`) | `unsloth/Qwen3.6-35B-A3B-GGUF` | **[Probado `64K/256K`](../perfiles/Qwen3.6-35B-A3B-CUDA.md)** |
+| **Qwen4-35B-A3B** *(Nuevo)* | Alibaba Qwen | ~35B backbone + 20B PLE + 2B MTP (~56B tot.) / ~3–3,8B | 256 exp + 1 comp., top-8 | **30 Gated DeltaNet + 10 QSA (`qwen4exp`, 40 blks)** + Engram PLE | 1M (`1 048 576`) | Multimodal (texto/imagen/vídeo) · Agentes largos, frontend, 3D y `reasoning_effort` | `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org/Qwen4-35B-A3B-GGUF` | **[Probado `64K/128K`](../perfiles/Qwen4-35B-A3B-CUDA.md)** |
 | **MiniCPM-V 4.7 35B-A3B** | OpenBMB | ~35B / ~3B* | 256 exp, top-8 | Híbrida familia Qwen3.5 + Visión HD | 256K | Multimodal · OCR y visión de alta resolución (`--no-mmproj-offload`) | `openbmb/MiniCPM-V-4_7` | Candidato multimodal |
 | **Ornith-1.5-35B-A3B** | Comunidad / Derivado | ~35B / ~3B | 256 exp, top-8 | Híbrida 30 SSM + 10 GQA + MTP / Visión | 256K | Multimodal · Variante derivada compatible con perfil `Qwen3.6` | Hugging Face GGUF | Variante derivada |
 
@@ -87,18 +87,18 @@ A diferencia de `Qwen3.5/3.6`, **`Qwen4-35B-A3B`** añade una tabla de *embeddin
 
 ## Modelos almacenados localmente (`D:\3 Modelos` y SSD `C:\IA\Modelos`)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Inventario verificado en disco (`D:\3 Modelos` almacén frío HDD SATA y `C:\IA\Modelos` SSD NVMe para modelos activos):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Inventario verificado en disco (`D:\3 Modelos` almacén frío HDD SATA y `C:\IA\Modelos` SSD NVMe para modelos activos):
 
 | Archivo / Carpeta local | Tipo | Tamaño exacto | Estado / Perfil Finemodel |
 | --- | --- | ---: | --- |
-| `C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\` (`00001` + `00002` + `mmproj-F16.gguf`) | MoE híbrido `qwen4exp` + Engram (`NVMe`) | 23,02 + 10,73 GiB + 857,62 MiB | [Afinado `64K` y `128K`](Qwen4-35B-A3B-CUDA.md) |
-| `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (`Q2_0` + `mmproj-Q8_0.gguf`) | Denso ternario `qwen35` Hadamard (`NVMe`) | 7,10 GiB + 600,09 MiB | [Afinado `64K/160K` y `256K`](Ternary-Bonsai-2-27B-CUDA.md) |
-| `Qwen3.5-35B-A3B-Q4_K_M.gguf` | MoE híbrido oficial (`qwen35moe`) | 20,50 GiB | [Afinado `64K` y `256K`](Qwen3.5-35B-A3B-CUDA.md) |
-| `qwen36-UD-Q4_K_XL/` (`Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`) | MoE híbrido multimodal oficial | 21,28 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Qwen3.6-35B-A3B-CUDA.md) |
-| `Huihui-Qwen3.6-35B-A3B-abliterated-MTP/` (`...Q4_K.gguf` + `mmproj-model-f16.gguf`) | MoE híbrido multimodal *uncensored* | 20,22 GiB + 857,62 MiB | [Afinado `64K` y `256K`](Huihui-Qwen3.6-35B-A3B-abliterated-CUDA.md) |
-| `Qwen3-Coder-30B-A3B/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` | MoE GQA oficial (`qwen3moe`) | 16,75 GiB | [Afinado `64K` y `256K`](Qwen3-Coder-30B-A3B-CUDA.md) |
-| `Inkling-2-Mini-Q4_K_M.gguf` | MoE bucle oficial (`inkling2_loop`) | 16,28 GiB | [Afinado `64K` y `256K`](Inkling-2-Mini-CUDA.md) |
-| `Nemotron-3-Nano-30B-A3B/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` | MoE híbrido Mamba-2 oficial (`nemotron_h_moe`) | 21,27 GiB | [Afinado `64K` y `256K`](Nemotron-3-Nano-30B-A3B-CUDA.md) |
+| `C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\` (`00001` + `00002` + `mmproj-F16.gguf`) | MoE híbrido `qwen4exp` + Engram (`NVMe`) | 23,02 + 10,73 GiB + 857,62 MiB | [Afinado `64K` y `128K`](../perfiles/Qwen4-35B-A3B-CUDA.md) |
+| `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (`Q2_0` + `mmproj-Q8_0.gguf`) | Denso ternario `qwen35` Hadamard (`NVMe`) | 7,10 GiB + 600,09 MiB | [Afinado `64K/160K` y `256K`](../perfiles/Ternary-Bonsai-2-27B-CUDA.md) |
+| `Qwen3.5-35B-A3B-Q4_K_M.gguf` | MoE híbrido oficial (`qwen35moe`) | 20,50 GiB | [Afinado `64K` y `256K`](../perfiles/Qwen3.5-35B-A3B-CUDA.md) |
+| `qwen36-UD-Q4_K_XL/` (`Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`) | MoE híbrido multimodal oficial | 21,28 GiB + 857,62 MiB | [Afinado `64K` y `256K`](../perfiles/Qwen3.6-35B-A3B-CUDA.md) |
+| `Huihui-Qwen3.6-35B-A3B-abliterated-MTP/` (`...Q4_K.gguf` + `mmproj-model-f16.gguf`) | MoE híbrido multimodal *uncensored* | 20,22 GiB + 857,62 MiB | [Afinado `64K` y `256K`](../perfiles/Huihui-Qwen3.6-35B-A3B-abliterated-CUDA.md) |
+| `Qwen3-Coder-30B-A3B/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` | MoE GQA oficial (`qwen3moe`) | 16,75 GiB | [Afinado `64K` y `256K`](../perfiles/Qwen3-Coder-30B-A3B-CUDA.md) |
+| `Inkling-2-Mini-Q4_K_M.gguf` | MoE bucle oficial (`inkling2_loop`) | 16,28 GiB | [Afinado `64K` y `256K`](../perfiles/Inkling-2-Mini-CUDA.md) |
+| `Nemotron-3-Nano-30B-A3B/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` | MoE híbrido Mamba-2 oficial (`nemotron_h_moe`) | 21,27 GiB | [Afinado `64K` y `256K`](../perfiles/Nemotron-3-Nano-30B-A3B-CUDA.md) |
 | `Qwen3.8-27B-Q4_K_M.gguf` | Modelo en disco (`15,66 GiB`) | 15,66 GiB | Pendiente de clasificar/medir |
 
 > [!WARNING]

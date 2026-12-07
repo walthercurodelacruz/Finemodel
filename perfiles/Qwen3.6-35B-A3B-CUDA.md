@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3.6-35B-A3B UD-Q4_K_XL en RTX 3060 (64K y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3.6-35B-A3B UD-Q4_K_XL en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Estos apuntes conservan las observaciones iniciales del 29 de noviembre de 2026 (realizadas entonces con 32 GB y 16 GB de RAM) e incorporan el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`).
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Estos apuntes conservan las observaciones iniciales del 29 de noviembre de 2026 (realizadas entonces con 32 GB y 16 GB de RAM) e incorporan el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`).
 
 `Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` (`21,28 GiB` en disco, arquitectura `qwen35moe`) combina **30 capas lineales (SSM/Gated DeltaNet) + 10 capas de atención completa** (`blk.0..39` más `blk.40` de MTP; `256` expertos, `8` activos, contexto nativo `262 144`) junto con el proyector multimodal `mmproj-F16.gguf` (`857,62 MiB`). Gracias a esa arquitectura híbrida, la caché KV + estado recurrente SSM en `q8_0` ocupa apenas **`729 MiB` a `64K`** y **`2 721 MiB` a `256K`**, permitiendo correr **incluso `256 000` tokens con KV `q8_0` completo** dentro de los 12 GB de VRAM.
 
 ## Hallazgos clave del afinamiento
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y optimizaciones verificadas en **16 GB de RAM y 12 GB de VRAM**:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y optimizaciones verificadas en **16 GB de RAM y 12 GB de VRAM**:
 
 - **Impacto del proyector multimodal (`--no-mmproj-offload`):** `mmproj-F16.gguf` pesa `857,62 MiB` en disco. Si se deja en GPU (valor por defecto), consume parte crítica del margen de VRAM (`~900 MiB`); al pasar **`--no-mmproj-offload`**, el codificador de visión queda en CPU/host, el servidor sigue procesando imágenes sin errores y libera esa VRAM para alojar ~2 capas MoE adicionales en la RTX 3060 (`23,28 t/s` de generación en `llama-server` caliente).
 - **Reclamar margen con `--fit-target 384` y `--ubatch-size 1024` a `64K`:** Con `--fit-target 1024` quedaban `933 MiB` de VRAM sin usar (`41,15 t/s` pp y `21,02 t/s` tg). Al bajar a `--fit-target 384`:
@@ -21,12 +21,12 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos de Unsloth en `C:\IA\Modelos\qwen36-UD-Q4_K_XL\`. El proyector debe corresponder al mismo modelo.
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos de Unsloth en `C:\IA\Modelos\qwen36-UD-Q4_K_XL\`. El proyector debe corresponder al mismo modelo.
 
 - Pesos `Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf`, `21,28 GiB` en disco. [GGUF UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/main/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf)
 - Proyector `mmproj-F16.gguf`, `857,62 MiB` en disco. [Proyector F16](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/blob/main/mmproj-F16.gguf)
 
-Pega el comando en **CMD** con `llama-server.exe` compilado para CUDA. Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN. [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Pega el comando en **CMD** con `llama-server.exe` compilado para CUDA. Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN. [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con LAN y Multimodal)
 
@@ -94,7 +94,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`llama-completion` + `llama-server`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `16 GB de RAM` (`15,93 GiB`) y `12 GB de VRAM` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 --temp 0 --seed 42 --ignore-eos -no-cnv`, `127` pasos de generación):
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `16 GB de RAM` (`15,93 GiB`) y `12 GB de VRAM` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 --temp 0 --seed 42 --ignore-eos -no-cnv`, `127` pasos de generación):
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | CUDA0 (Model + KV/SSM + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -106,7 +106,7 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (Multimodal + LAN)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K` (`--host 0.0.0.0`, `--mmproj ... --no-mmproj-offload`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con tres peticiones consecutivas:
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K` (`--host 0.0.0.0`, `--mmproj ... --no-mmproj-offload`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con tres peticiones consecutivas:
 
 1. **Petición 1 (en frío, 24 tokens):** `4,32 t/s` de prompt y `10,14 t/s` de generación (`finish_reason = stop`).
 2. **Petición 2 (servidor caliente, 1 297 tokens de prompt):** **`56,84 tokens/s` de prompt** (`22,82 s`) y **`23,28 tokens/s` de generación** (`206` tokens en `8,80 s`, `finish_reason = stop`).
@@ -114,7 +114,7 @@ llama-server.exe ^
 
 ## Acceso desde la LAN
 
-<img src="assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> Todos los perfiles publicados en este repositorio escuchan en todas las interfaces IPv4 (`--host 0.0.0.0`). Usa una red privada de confianza. Desde **CMD como administrador**, aplica una vez esta regla de entrada para TCP 8080 en el perfil privado y desde la subred local. [Documentación de netsh advfirewall](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-advfirewall)
+<img src="../assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> Todos los perfiles publicados en este repositorio escuchan en todas las interfaces IPv4 (`--host 0.0.0.0`). Usa una red privada de confianza. Desde **CMD como administrador**, aplica una vez esta regla de entrada para TCP 8080 en el perfil privado y desde la subred local. [Documentación de netsh advfirewall](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-advfirewall)
 
 ```cmd
 netsh advfirewall firewall add rule name="LlamaCPP Server LAN" dir=in action=allow protocol=TCP localport=8080 profile=private remoteip=localsubnet
@@ -132,7 +132,7 @@ Este comando LAN sirve HTTP sin autenticación. Mantén el puerto en la red priv
 
 ## Antecedentes e historial sobre MTP (29 de noviembre de 2026)
 
-<img src="assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Comparativa registrada inicialmente con 32 GB de RAM (`--ubatch-size 512`, `--fit-target 1024`):
+<img src="../assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Comparativa registrada inicialmente con 32 GB de RAM (`--ubatch-size 512`, `--fit-target 1024`):
 
 | Configuración | Prompt (tokens/s) | Generación (tokens/s) | Alcance del registro |
 | --- | ---: | ---: | --- |

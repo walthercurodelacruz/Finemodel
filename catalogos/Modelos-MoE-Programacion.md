@@ -1,9 +1,9 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md) · [Catálogo Oficial MoE](Modelos-MoE.md) · [Catálogo MoE Sin Censura](Modelos-MoE-Uncensored.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Catálogo Oficial MoE](Modelos-MoE.md) · [Catálogo MoE Sin Censura](Modelos-MoE-Uncensored.md)
 
-# <img src="assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Mejores modelos MoE para programar (3B–30B)
+# <img src="../assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> Mejores modelos MoE para programar (3B–30B)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Guía especializada de programación (`3B–30B` MoE):** Selección técnica actualizada orientada a generación de código, *Fill-in-the-Middle (FIM)*, depuración, *tool-calling* y agentes locales en `llama.cpp` CUDA sobre **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`**.
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Guía especializada de programación (`3B–30B` MoE):** Selección técnica actualizada orientada a generación de código, *Fill-in-the-Middle (FIM)*, depuración, *tool-calling* y agentes locales en `llama.cpp` CUDA sobre **16 GB de RAM y 12 GB de VRAM (RTX 3060)** con objetivo de contexto **`64K–256K`**.
 
 ## Realidad del rango `3B–30B` en MoE para código
 
@@ -30,17 +30,17 @@ En arquitecturas **Mixture-of-Experts (MoE)**, el tamaño en disco/VRAM depende 
 | **ERNIE-4.5-21B-A3B** | 21B / 3B | MoE (`PT` / `Thinking`) | 128K | Razonamiento estructurado y código general | Híbrido cómodo en 16 GB RAM | `unsloth` / `bartowski` | Candidato `21B` |
 | **LFM2.5-24B-A2B** | 24B / 2,45B | Híbrida ShortConv + GQA (40 capas, 64 exp top-4) | 131K | **Agentes con `<think>` previo a *tool-use*, código y lógica** | Híbrido ligero (`~14 GiB` Q4) y KV diminuto a `64K–128K` | `LiquidAI/LFM2.5-24B-A2B-GGUF` / `unsloth` | Candidato prioritario `24B` |
 | **Gemma 4 26B-A4B** | ~25,2B / ~3,8B | Híbrida SWA + Global p-RoPE + Visión | 256K | Razonamiento general, código y **capturas de UI/errores** | Viable `64K–256K` dejando `mmproj` en CPU | `unsloth/gemma-4-26B-A4B-it-GGUF` | Candidato multimodal `26B` |
-| **Inkling-2-Mini** | ~26,4B / ~3,4–5,4B | `inkling2_loop` (24→48) + SWA + ShortConv | 1M | Razonamiento profundo en código largo | `16,28 GiB` Q4_K_M; **`51,62 / 16,97 t/s`** en `llama-server` `64K` | `unsloth/Inkling-2-Mini-GGUF` | **[Probado](Inkling-2-Mini-CUDA.md)** |
-| **Qwen3-Coder-30B-A3B** | ~30,5B / ~3B | GQA completo (48 capas, 128 exp top-8) | 256K | **Ingeniería de software, multi-lenguaje y frontend/UI** | `16,75 GiB` Q4_K_M; hasta **`215,36 / 20,14 t/s`** en `llama-server` `64K` | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | **[Probado](Qwen3-Coder-30B-A3B-CUDA.md)** |
+| **Inkling-2-Mini** | ~26,4B / ~3,4–5,4B | `inkling2_loop` (24→48) + SWA + ShortConv | 1M | Razonamiento profundo en código largo | `16,28 GiB` Q4_K_M; **`51,62 / 16,97 t/s`** en `llama-server` `64K` | `unsloth/Inkling-2-Mini-GGUF` | **[Probado](../perfiles/Inkling-2-Mini-CUDA.md)** |
+| **Qwen3-Coder-30B-A3B** | ~30,5B / ~3B | GQA completo (48 capas, 128 exp top-8) | 256K | **Ingeniería de software, multi-lenguaje y frontend/UI** | `16,75 GiB` Q4_K_M; hasta **`215,36 / 20,14 t/s`** en `llama-server` `64K` | `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` | **[Probado](../perfiles/Qwen3-Coder-30B-A3B-CUDA.md)** |
 | **GLM-4.7-Flash** | ~30B / ~3B | **MLA** (`Glm4MoeLite`) + MTP | ~200K | **Agentes tipo SWE-bench, edición multi-archivo y *preserved thinking*** | KV comprimido MLA ideal para `64K–200K` en `12 GB VRAM` | `unsloth/GLM-4.7-Flash-GGUF` | Candidato prioritario `30B` |
-| **Nemotron-3-Nano-30B-A3B** | ~31,6B / ~3,2–3,6B | Híbrida Mamba-2 + 6 GQA (`nemotron_h_moe`) | 1M | **Contextos masivos (`256K+`), agentes y alto throughput** | `21,27 GiB` UD-Q4_K_XL; solo `844 MiB` KV+SSM a `256K q8_0` | `unsloth/Nemotron-3-Nano-30B-A3B-GGUF` | **[Probado](Nemotron-3-Nano-30B-A3B-CUDA.md)** |
+| **Nemotron-3-Nano-30B-A3B** | ~31,6B / ~3,2–3,6B | Híbrida Mamba-2 + 6 GQA (`nemotron_h_moe`) | 1M | **Contextos masivos (`256K+`), agentes y alto throughput** | `21,27 GiB` UD-Q4_K_XL; solo `844 MiB` KV+SSM a `256K q8_0` | `unsloth/Nemotron-3-Nano-30B-A3B-GGUF` | **[Probado](../perfiles/Nemotron-3-Nano-30B-A3B-CUDA.md)** |
 
 ---
 
 ## Análisis detallado por tramo de tamaño (`3B` a `30B`)
 
 ### 1. Tramo ultraligero (`3.8B – 8.3B` totales): 100 % en VRAM
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Ideales si buscas **cero paginación a RAM/disco**, latencia instantánea para autocompletado o bots locales ligeros:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Ideales si buscas **cero paginación a RAM/disco**, latencia instantánea para autocompletado o bots locales ligeros:
 
 1. **`ibm-granite/granite-4.0-h-tiny` (~7B totales / ~1B activos, híbrido Mamba-2 + Atención, `128K`):**
    - **Por qué destaca:** A diferencia de `Phi-tiny-MoE` u `OLMoE`, ofrece **128K de contexto real**, soporte nativo de **Fill-in-the-Middle (FIM)** mediante tokens especiales y fuerte adherencia a esquemas JSON y **llamadas a funciones (*tool calling*)**.
@@ -67,17 +67,17 @@ En arquitecturas **Mixture-of-Experts (MoE)**, el tamaño en disco/VRAM depende 
    - Excelente opción si depuras interfaces web, capturas de consola o diagramas de arquitectura junto con código (`--no-mmproj-offload` en 12 GB VRAM) hasta `256K`.
 3. **`OpenAI gpt-oss-20b` (`~21B` / `3,6B`, `128K`) y `Inkling-2-Mini` (`~26,4B` / `~3,4–5,4B`, `1M`):**
    - `GPT-OSS-20B` brilla por su licencia Apache 2.0, cuantización nativa `MXFP4` compacta y niveles de razonamiento ajustables.
-   - `Inkling-2-Mini` ya está [afinado en este repositorio](Inkling-2-Mini-CUDA.md) y mantiene `~17 t/s` en `llama-server` a `64K`.
+   - `Inkling-2-Mini` ya está [afinado en este repositorio](../perfiles/Inkling-2-Mini-CUDA.md) y mantiene `~17 t/s` en `llama-server` a `64K`.
 
 ### 4. Tramo élite `30B` (`30B – 31.6B` totales / `3B – 3.6B` activos): mejores resultados globales
 1. **`Qwen/Qwen3-Coder-30B-A3B-Instruct` (`~30,5B` / `~3B`, 48 capas GQA, 128 exp top-8, `256K`):**
    - **Especialidad:** Generación directa de código limpio, refactorización multi-lenguaje, desarrollo web/UI y excelente adherencia a herramientas de agentes (Cline, Roo Code, Continue, OpenCode).
-   - **Rendimiento real verificado en Finemodel ([Qwen3-Coder-30B-A3B-CUDA.md](Qwen3-Coder-30B-A3B-CUDA.md)):** Con `16,75 GiB` (`Q4_K_M`) en `llama-server` caliente a `64K` marcó **`215,36 t/s` de prompt y `20,14 t/s` de generación** (`KV q4_0`, `-ub 1024`), y soporta `256K` (`41,37 / 10,59 t/s`).
+   - **Rendimiento real verificado en Finemodel ([Qwen3-Coder-30B-A3B-CUDA.md](../perfiles/Qwen3-Coder-30B-A3B-CUDA.md)):** Con `16,75 GiB` (`Q4_K_M`) en `llama-server` caliente a `64K` marcó **`215,36 t/s` de prompt y `20,14 t/s` de generación** (`KV q4_0`, `-ub 1024`), y soporta `256K` (`41,37 / 10,59 t/s`).
 2. **`zai-org/GLM-4.7-Flash` (`~30B` / `~3B`, MLA `Glm4MoeLite`, `~200K`):**
    - **Especialidad:** **Programación agéntica de largo horizonte (estilo SWE-bench)** y edición multi-archivo gracias a su *preserved thinking* entre turnos (conserva el hilo lógico de depuración) y a la compresión **MLA** de la caché KV, que ahorra VRAM frente al GQA tradicional de 48 capas.
    - **Perfil sugerido en 12 GB VRAM:** `unsloth/GLM-4.7-Flash-GGUF` (`Q4_K_M` o `UD-Q4_K_XL`) con `--cache-type-k q8_0 --cache-type-v q8_0`.
 3. **`nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B` (`~31,6B` / `~3,2–3,6B`, Mamba-2 + 6 GQA, `1M`):**
-   - **Especialidad:** **Repositorios enormes (`128K–256K+`)** donde un Transformer GQA estándar agota la VRAM por caché KV. Solo 6 de sus 52 capas guardan caché KV (`844 MiB` totales a `256K q8_0`), manteniendo `~12–18 t/s` estables según contexto ([Nemotron-3-Nano-30B-A3B-CUDA.md](Nemotron-3-Nano-30B-A3B-CUDA.md)).
+   - **Especialidad:** **Repositorios enormes (`128K–256K+`)** donde un Transformer GQA estándar agota la VRAM por caché KV. Solo 6 de sus 52 capas guardan caché KV (`844 MiB` totales a `256K q8_0`), manteniendo `~12–18 t/s` estables según contexto ([Nemotron-3-Nano-30B-A3B-CUDA.md](../perfiles/Nemotron-3-Nano-30B-A3B-CUDA.md)).
 
 ---
 

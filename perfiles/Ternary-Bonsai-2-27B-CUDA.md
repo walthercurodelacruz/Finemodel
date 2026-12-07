@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Ternary-Bonsai-2 27B Q2_0 en RTX 3060 (64K, 160K Full-GPU y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Ternary-Bonsai-2 27B Q2_0 en RTX 3060 (64K, 160K Full-GPU y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones ejecutadas el 2 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (`~7,71 GiB` libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones ejecutadas el 2 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (`~7,71 GiB` libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf)
 
 `Ternary-Bonsai-2-27B-Q2_0.gguf` (`7,10 GiB` en disco, `general.file_type = 41` / `Q2_0`, `26,90 B` / `27,36 B` totales con visión, arquitectura **`qwen35`** derivada de `Qwen3.8-27B`) es un **modelo denso ternario (~2,26 bpw con rotación Hadamard en bloque 1024)** de **64 bloques híbridos** (~75 % atención lineal SSM + ~25 % atención completa en 16 capas, contexto nativo `262 144`) acompañado del proyector multimodal `Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf` (`600,09 MiB`). A diferencia de `PTQ1_0` / `PQ2_0` (que exigen el fork de PrismML), el paquete **`Q2_0`** corre de forma nativa en `llama.cpp` estándar desde `b11556` (`load_tensors_hadamard: 402 matrices`) y permite alojar **el 100 % del modelo (`65/65` capas) dentro de los 12 GB de VRAM** hasta `160 000` tokens.
 
 ## Hallazgos clave del afinamiento (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Descubrimientos experimentales al exprimir la RTX 3060:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Descubrimientos experimentales al exprimir la RTX 3060:
 
 - **100 % en GPU (`65/65` capas) en `64K` con Visión también en GPU:**
   - Con `KV q8_0` (`2 278 MiB` KV+SSM) y `-ub 1024 --fit-target 384`, todas las capas de lenguaje caben en VRAM (`6 925 MiB` en pesos `CUDA0`) cargando en apenas **`3,6–3,7 s`**, alcanzando **`566,81 t/s` de prompt y `32,91 t/s` de generación** (`683 MiB` libres en `CUDA0`, `Host = 546 MiB`).
@@ -24,7 +24,7 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos oficiales de PrismML en `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (o en `D:\3 Modelos\Ternary-Bonsai-2-27B\`):
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos oficiales de PrismML en `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (o en `D:\3 Modelos\Ternary-Bonsai-2-27B\`):
 
 - Pesos `Ternary-Bonsai-2-27B-Q2_0.gguf` (`7,10 GiB` / `7 626 008 928` bytes). [GGUF Q2_0 en Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/blob/main/Ternary-Bonsai-2-27B-Q2_0.gguf)
 - Proyector `Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf` (`600,09 MiB` / `629 246 976` bytes). [Proyector Q8_0 en Hugging Face](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/blob/main/Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf)
@@ -34,7 +34,7 @@
 > - **Modo Thinking (`enable_thinking: true`):** `--temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.05 --presence-penalty 0.0 --repeat-penalty 1.0` *(usa esfuerzo `xhigh` por defecto; reserva `max_tokens >= 1536–2048` en peticiones API para no truncar la respuesta tras `<think>`).*
 > - **Modo Instruct (`enable_thinking: false`):** `temperature = 0.7`, `top_p = 0.80`, `top_k = 20`, `min_p = 0.0`, `presence_penalty = 1.5`, `repeat_penalty = 1.0`.
 
-Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con LAN y Multimodal)
 
@@ -127,7 +127,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `llama-completion.exe` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 -fa on -b 2048 --fit on --load-mode mmap --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `llama-completion.exe` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 -fa on -b 2048 --fit on --load-mode mmap --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | Capas GPU | CUDA0 (Model + KV/SSM + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | :---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -147,7 +147,7 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (Multimodal + LAN + Instruct/Thinking)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Todas las corridas escucharon en `--host 0.0.0.0:8080` con `--fit-target 384`, `--cache-ram 2048` y cuatro peticiones (`REQ1` Instruct 24 tok, `REQ2` Instruct 1 297 tok, `REQ3` PNG rojo 64×64 vía base64, y `REQ4` algoritmo Python `O(n log n)` en modo `enable_thinking: true`):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Todas las corridas escucharon en `--host 0.0.0.0:8080` con `--fit-target 384`, `--cache-ram 2048` y cuatro peticiones (`REQ1` Instruct 24 tok, `REQ2` Instruct 1 297 tok, `REQ3` PNG rojo 64×64 vía base64, y `REQ4` algoritmo Python `O(n log n)` en modo `enable_thinking: true`):
 
 | Validación en `llama-server` | VRAM idle / tras REQ4 | REQ1 (`24` tok) | REQ2 caliente (`1 297` tok) | REQ3 visión (`37` tok) | REQ4 Python + Thinking (`79` tok) | Resultado |
 | --- | --- | ---: | ---: | ---: | ---: | --- |

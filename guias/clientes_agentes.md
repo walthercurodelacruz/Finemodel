@@ -1,9 +1,9 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md) · [Guía Linux Qwen4-35B-A3B](Qwen4-35B-A3B-CUDA-Linux.md) · [Guía Windows Qwen4-35B-A3B](Qwen4-35B-A3B-CUDA.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Guía Linux Qwen4-35B-A3B](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md) · [Guía Windows Qwen4-35B-A3B](../perfiles/Qwen4-35B-A3B-CUDA.md)
 
-# <img src="assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
+# <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Guía dedicada a conectar clientes y agentes (**Claude Code Desktop / CLI** y **VS Code + Continue**) contra `llama-server` (`b13035`, Ubuntu 26.04 LTS, IP LAN de ejemplo `10.10.10.106:8080`), manteniendo intactas las guías de rendimiento y benchmarks de cada modelo.
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Guía dedicada a conectar clientes y agentes (**Claude Code Desktop / CLI** y **VS Code + Continue**) contra `llama-server` (`b13035`, Ubuntu 26.04 LTS, IP LAN de ejemplo `10.10.10.106:8080`), manteniendo intactas las guías de rendimiento y benchmarks de cada modelo.
 
 ## 1. Arranque de `llama-server` con `--alias claude-sonnet-4-5`
 

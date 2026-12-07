@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3.5-35B-A3B Q4_K_M en RTX 3060 (64K y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3.5-35B-A3B Q4_K_M en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la bitácora inicial del 29 de noviembre de 2026 (con 32 GB y 16 GB de RAM) e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~9,46 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`).
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la bitácora inicial del 29 de noviembre de 2026 (con 32 GB y 16 GB de RAM) e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~9,46 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`).
 
 `Qwen3.5-35B-A3B-Q4_K_M.gguf` (`20,50 GiB` en disco, arquitectura `qwen35moe`) usa **40 bloques físicos** (`blk.0..39`, sin capa `blk.40` de MTP; `256` expertos, `8` activos por token, contexto nativo `262 144`) con atención híbrida (10 capas de atención completa + 30 capas lineales SSM). Esa estructura mantiene la caché KV + estado recurrente SSM en apenas **`729 MiB` a `64K`** y **`2 721 MiB` a `256K`** en `q8_0`, permitiendo ejecutar tanto `64K` como `256K` en 12 GB de VRAM con disponibilidad LAN (`--host 0.0.0.0`).
 
 ## Hallazgos clave del afinamiento (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Mejoras observadas sobre el perfil inicial (`--fit-target 1024`, `-ub 512`):
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Mejoras observadas sobre el perfil inicial (`--fit-target 1024`, `-ub 512`):
 
 - **Reclamar VRAM con `--fit-target 384` en `64K`:** El ajuste anterior con `--fit-target 1024` dejaba **`898 MiB` libres** en `CUDA0` (`8 865 MiB` en pesos). Al bajar el margen a `384 MiB`:
   - Con **`--ubatch-size 1024`** (`q8_0` KV): sube el `prompt eval` de `43,82` a **`61,78 t/s`** (+41 %) manteniendo **`21,34 t/s`** de generación en `llama-completion` (`9 010 MiB` en pesos `CUDA0`, `157 MiB` libres); en `llama-server` caliente alcanzó **`61,40 t/s` pp y `24,16 t/s` tg** (`465 MiB` libres en `nvidia-smi`).
@@ -20,9 +20,9 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda el GGUF en `C:\IA\Modelos\Qwen3.5-35B-A3B-Q4_K_M.gguf`. El archivo es de Unsloth y ocupa `20,50 GiB` en disco. [GGUF Q4_K_M en Hugging Face](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/blob/main/Qwen3.5-35B-A3B-Q4_K_M.gguf)
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda el GGUF en `C:\IA\Modelos\Qwen3.5-35B-A3B-Q4_K_M.gguf`. El archivo es de Unsloth y ocupa `20,50 GiB` en disco. [GGUF Q4_K_M en Hugging Face](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/blob/main/Qwen3.5-35B-A3B-Q4_K_M.gguf)
 
-Pega el comando de arranque en **CMD** con `llama-server.exe` compilado para CUDA. Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Pega el comando de arranque en **CMD** con `llama-server.exe` compilado para CUDA. Todos los perfiles escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con acceso LAN)
 
@@ -84,7 +84,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 285 tokens**, `-t 6 -tb 6 -fa on --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 285 tokens**, `-t 6 -tb 6 -fa on --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | CUDA0 (Model + KV/SSM + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -96,14 +96,14 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (LAN)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K Equilibrado` (`--host 0.0.0.0:8080`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con dos peticiones consecutivas:
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K Equilibrado` (`--host 0.0.0.0:8080`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con dos peticiones consecutivas:
 
 1. **Petición 1 (en frío con `mmap`, 27 tokens):** `4,17 t/s` de prompt y `9,63 t/s` de generación (`finish_reason = stop`).
 2. **Petición 2 (servidor caliente, 1 297 tokens de prompt):** **`61,40 tokens/s` de prompt** (`21,12 s`) y **`24,16 tokens/s` de generación** (`221` tokens en `9,11 s`, `finish_reason = stop`), con **`11 651 MiB` ocupados y `465 MiB` libres** en `nvidia-smi`.
 
 ## Qué aporta cada ajuste
 
-<img src="assets/icons/sliders.svg" width="16" height="16" align="absmiddle" alt=""> Desglose de los parámetros clave:
+<img src="../assets/icons/sliders.svg" width="16" height="16" align="absmiddle" alt=""> Desglose de los parámetros clave:
 
 | Ajuste | Función en el perfil |
 | --- | --- |
@@ -118,7 +118,7 @@ Consulta el manual para ver más opciones del servidor. [Manual de llama-server]
 
 ## Historial inicial de ajustes CUDA (29 de noviembre de 2026)
 
-<img src="assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Primera serie de pruebas (`32 GB de RAM`, chat de 7 780 tokens en `F`, también verificado en `16 GB de RAM`):
+<img src="../assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Primera serie de pruebas (`32 GB de RAM`, chat de 7 780 tokens en `F`, también verificado en `16 GB de RAM`):
 
 | Prueba | Cambio | Prompt (tokens/s) | Generación (tokens/s) | Resultado |
 | --- | --- | ---: | ---: | --- |

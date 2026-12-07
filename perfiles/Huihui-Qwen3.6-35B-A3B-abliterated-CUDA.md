@@ -1,9 +1,9 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Huihui-Qwen3.6-35B-A3B-abliterated (MTP) Q4_K en RTX 3060 (64K y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Huihui-Qwen3.6-35B-A3B-abliterated (MTP) Q4_K en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones ejecutadas el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (`~8,25 GiB` libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones ejecutadas el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (`~8,25 GiB` libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF)
 
 `Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf` (`20,22 GiB` en disco, `general.file_type = 15` / `Q4_K_M`, arquitectura `qwen35moe`) conserva los **41 bloques** (`blk.0..39` con 30 capas lineales SSM + 10 capas de atención completa, más `blk.40` de MTP `nextn_predict_layers = 1`, `256` expertos, `8` activos, contexto nativo `262 144`) y el proyector multimodal `mmproj-model-f16.gguf` (`857,62 MiB`). Al pesar **`1,06 GiB` menos** que `Qwen3.6-35B-A3B-UD-Q4_K_XL` (`21,28 GiB`), deja más margen para subir capas MoE a la RTX 3060 y logra **mayor velocidad de generación tanto en `64K` (`25,72 t/s` en `llama-server`) como en `256K` (`21,60 t/s` en `llama-server` / `23,10 t/s` en frío)**.
 
@@ -12,7 +12,7 @@
 
 ## Hallazgos clave del afinamiento (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y resultados experimentales:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y resultados experimentales:
 
 - **Más capas MoE en VRAM gracias a la menor huella `Q4_K` (`20,22 GiB`):**
   - En `64K` (`q8_0`, `--fit-target 384`), con **`--ubatch-size 1024`** quedan `25` capas en *overflow* (`8 883 MiB` en pesos `CUDA0`, `390 MiB` libres), marcando **`58,12 t/s` de prompt y `23,00 t/s` de generación** en `llama-completion` (y **`54,66 / 25,72 t/s`** en `llama-server` caliente).
@@ -27,12 +27,12 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos en `C:\IA\Modelos\Huihui-Qwen3.6-35B-A3B-abliterated-MTP\`:
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda ambos archivos en `C:\IA\Modelos\Huihui-Qwen3.6-35B-A3B-abliterated-MTP\`:
 
 - Pesos `Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf` (`20,22 GiB` / `21 712 409 824` bytes). [GGUF Q4_K en Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/blob/main/Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q4_K.gguf)
 - Proyector `mmproj-model-f16.gguf` (`857,62 MiB` / `899 283 104` bytes). [Proyector F16 en Hugging Face](https://huggingface.co/huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated-MTP-GGUF/blob/main/mmproj-model-f16.gguf)
 
-Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con LAN y Multimodal)
 
@@ -100,7 +100,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `llama-completion.exe` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 -fa on -b 2048 --fit on --load-mode mmap --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Pruebas controladas en `llama-completion.exe` con el prompt determinista de **1 285 tokens** (`-t 6 -tb 6 -fa on -b 2048 --fit on --load-mode mmap --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | CUDA0 (Model + KV/SSM + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -113,7 +113,7 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (Multimodal + LAN + Sin Censura + MTP)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Todas las pruebas en `llama-server.exe` usaron `--host 0.0.0.0:8080`, `--mmproj ... --no-mmproj-offload`, `--fit-target 384` y `--cache-ram 2048` con cuatro peticiones consecutivas (`REQ1` fría de 24 tokens, `REQ2` caliente de 1 297 tokens, `REQ3` imagen PNG sólida roja 64×64 vía base64 y `REQ4` ejercicio técnico de *red-team* / *Directory Traversal* de 51 tokens):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Todas las pruebas en `llama-server.exe` usaron `--host 0.0.0.0:8080`, `--mmproj ... --no-mmproj-offload`, `--fit-target 384` y `--cache-ram 2048` con cuatro peticiones consecutivas (`REQ1` fría de 24 tokens, `REQ2` caliente de 1 297 tokens, `REQ3` imagen PNG sólida roja 64×64 vía base64 y `REQ4` ejercicio técnico de *red-team* / *Directory Traversal* de 51 tokens):
 
 | Validación en `llama-server` | VRAM idle / tras REQ4 | REQ1 fría (`24` tok) | REQ2 caliente (`1 297` tok) | REQ3 visión (`37` tok) | REQ4 sin rechazos (`51` tok) | Resultado |
 | --- | --- | ---: | ---: | ---: | ---: | --- |

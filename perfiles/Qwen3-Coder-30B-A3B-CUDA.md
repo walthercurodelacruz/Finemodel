@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3-Coder-30B-A3B-Instruct Q4_K_M en RTX 3060 (64K y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen3-Coder-30B-A3B-Instruct Q4_K_M en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la corrida inicial del 30 de noviembre de 2026 e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~8,20 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Ficha del modelo base](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Este registro conserva la corrida inicial del 30 de noviembre de 2026 e incorpora el afinamiento controlado para `64K` y `256K` ejecutado en la rama `Windows_Testing` el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~8,20 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Ficha del modelo base](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
 
 `Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf` (`16,75 GiB` en disco, arquitectura `qwen3moe`) tiene **48 bloques uniformes sin bucle** (`20,14 MiB` densos y `324,00 MiB` de expertos MoE por bloque; `128` expertos, `8` activos, contexto nativo de `262 144` tokens). A diferencia de arquitecturas híbridas SWA, sus 48 capas usan atención completa GQA (`32` cabezas Q / `4` KV), por lo que la caché KV crece de forma lineal con `--ctx-size` (`3 191 MiB` en `q8_0` a `64K` y `6 753 MiB` en `q4_0` a `256K`). Gracias a que FlashAttention (`--flash-attn on`) opera con un buffer `compute` compacto (`375–810 MiB`), es posible escalar `--ubatch-size` a `1024` en `64K` y correr **`256 000` tokens** íntegramente con la caché KV y todas las capas de atención en VRAM.
 
 ## Hallazgos clave del afinamiento
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y decisiones técnicas observadas:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y decisiones técnicas observadas:
 
 - **Pesos por dispositivo:** Las `48` capas densas de atención (`966,80 MiB`) más `output.weight` (`315,30 MiB`) suman **`1 282,10 MiB`**, cabiendo siempre en GPU tanto a `64K` como a `256K`. Los `15 552 MiB` de expertos MoE (`324 MiB` × 48) se reparten automáticamente con `--fit on` según `--fit-target`.
 - **`--fit-target 1024` dejaba ~893 MiB sin usar:** En `64K` con KV `q8_0`, el perfil heredado dejaba `893 MiB` libres en `CUDA0`. Reducir `--fit-target` a `256–384` sube más capas MoE a VRAM y mejora la generación sin desbordar.
@@ -19,7 +19,7 @@
 
 ## Comandos recomendados (`llama-server.exe`)
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [acceso desde la LAN](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)).
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [acceso desde la LAN](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)).
 
 ### 1. Perfil 64K Rápido (KV `q4_0`, `--ubatch-size 1024`, `--fit-target 384`)
 
@@ -104,7 +104,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`llama-completion` + `llama-server`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 263 tokens** (tokenizador Qwen3), `-t 6 -tb 6 --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 263 tokens** (tokenizador Qwen3), `-t 6 -tb 6 --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | CUDA0 (Model + KV + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -122,14 +122,14 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (Perfil 64K Rápido)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se probó el servidor HTTP (`/health` y `/v1/chat/completions`) con dos peticiones consecutivas:
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se probó el servidor HTTP (`/health` y `/v1/chat/completions`) con dos peticiones consecutivas:
 
 1. **Petición 1 (en frío con `mmap` sobre 15,93 GiB RAM, 38 tokens de prompt):** `4,21 t/s` de prompt por lectura inicial desde disco y `12,77 t/s` de generación (`tg_3s` subiendo de `9,75` a `17,42 t/s`), generando código C válido de CRC-32.
 2. **Petición 2 (servidor ya caliente, 1 268 tokens de prompt, `3` cacheados):** **`215,36 tokens/s` de prompt** (`5,89 s`) y **`20,14 tokens/s` de generación** (`190` tokens en `9,38 s`, `finish_reason = stop`), con **`11 651 MiB` ocupados y `465 MiB` libres** en `nvidia-smi`.
 
 ## Registro histórico inicial (30 de noviembre de 2026)
 
-<img src="assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Primera corrida de partida heredando el perfil CUDA F LAN de Qwen3.6 (`--ctx-size 64000`, `--ubatch-size 512`, `--fit-target 1024`, KV `q8_0`) desde sesión SSH:
+<img src="../assets/icons/clock-history.svg" width="15" height="15" align="absmiddle" alt=""> Primera corrida de partida heredando el perfil CUDA F LAN de Qwen3.6 (`--ctx-size 64000`, `--ubatch-size 512`, `--fit-target 1024`, KV `q8_0`) desde sesión SSH:
 
 | Solicitud | Procesamiento del prompt | Generación | Alcance |
 | --- | --- | --- | --- |

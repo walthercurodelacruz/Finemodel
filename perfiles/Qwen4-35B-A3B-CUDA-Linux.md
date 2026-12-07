@@ -1,9 +1,9 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md) · [Ver versión Windows 11](Qwen4-35B-A3B-CUDA.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Ver versión Windows 11](Qwen4-35B-A3B-CUDA.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen4-35B-A3B UD-Q4_K_XL en RTX 3060 — Ubuntu 26.04 LTS (64K y 128K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen4-35B-A3B UD-Q4_K_XL en RTX 3060 — Ubuntu 26.04 LTS (64K y 128K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones verificadas el 6 de diciembre de 2026 en **Ubuntu 26.04.1 LTS** (`resolute`, kernel `7.0.0-44-generic`, Wayland), **NVIDIA RTX 3060 12 GB sobre PCIe 3.0 x16** (`nvidia-driver-620-open` `620.73.04`, CUDA 13.5), **32 GB de RAM (`30,27 GiB` visibles por el kernel)** manteniendo **`>= 4 GiB` libres**, **AMD Ryzen 5 5600XT (6 núcleos / 12 hilos)** con gobernador **`performance`** (`amd-pstate-epp`, techo nominal `3,70 GHz`, `boost=0`) y `llama.cpp` **`b13035`** (`8e821c7292`) compilado nativamente (`GNU 15.2.0`, `GGML_NATIVE=ON`, `SM_86`, `GGML_CUDA_FA=ON`, `GGML_CUDA_GRAPHS=ON`, `GGML_CPU_REPACK=ON`). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones verificadas el 6 de diciembre de 2026 en **Ubuntu 26.04.1 LTS** (`resolute`, kernel `7.0.0-44-generic`, Wayland), **NVIDIA RTX 3060 12 GB sobre PCIe 3.0 x16** (`nvidia-driver-620-open` `620.73.04`, CUDA 13.5), **32 GB de RAM (`30,27 GiB` visibles por el kernel)** manteniendo **`>= 4 GiB` libres**, **AMD Ryzen 5 5600XT (6 núcleos / 12 hilos)** con gobernador **`performance`** (`amd-pstate-epp`, techo nominal `3,70 GHz`, `boost=0`) y `llama.cpp` **`b13035`** (`8e821c7292`) compilado nativamente (`GNU 15.2.0`, `GGML_NATIVE=ON`, `SM_86`, `GGML_CUDA_FA=ON`, `GGML_CUDA_GRAPHS=ON`, `GGML_CPU_REPACK=ON`). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 
 Sobre el mismo hardware que en Windows 11, Ubuntu 26.04 LTS elimina la sobrecarga de VRAM de WDDM y libera ~`3–4 GiB` adicionales de RAM base del sistema. Eso permite escalar la **caché GPU de expertos calientes** hasta **`--moe-cache-mib 5120` en `64K`** y **`4096` en `128K`** con **`--fit-target 768`**, **`--moe-cache-cpu-share 0.90`** y **MTP de 1 token (`draft-mtp n=1`)**, llevando a `Qwen4-35B-A3B-UD-Q4_K_XL` hasta **`60,68–62,55 t/s` de generación a `64K`** (`439,17 t/s` de prompt) y **`57,39–59,13 t/s` a `128K` `q8_0`** (`419,00 t/s` de prompt) en `llama-server` con visión activa (`mmproj-F16`), **`4,66–5,05 GiB` de RAM libres** y **`427–571 MiB` de VRAM libres**.
 
@@ -18,7 +18,7 @@ Sobre el mismo hardware que en Windows 11, Ubuntu 26.04 LTS elimina la sobrecarg
 
 ## Hallazgos clave del afinamiento en Linux (`32 GB RAM / 12 GB VRAM / PCIe 3.0 x16`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Cinco pilares técnicos verificados manteniendo `--threads 6 --threads-batch 6` y `>= 4 GiB` libres para el sistema:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Cinco pilares técnicos verificados manteniendo `--threads 6 --threads-batch 6` y `>= 4 GiB` libres para el sistema:
 
 1. **Caché MoE masiva bajo `--fit on --fit-target 768` (`5120 MiB` en `64K` / `4096 MiB` en `128K`):** A diferencia de Windows (limitado por RAM a `2048 MiB` en `64K` y `1024 MiB` en `128K`), en Ubuntu `--fit on --fit-target 768` intercambia capas MoE fijas en VRAM por una caché dinámica mucho mayor de expertos calientes que acelera todas las capas en CPU, reservando automáticamente espacio suficiente para la cabeza MTP (`blk.40`) y Wayland (`427–571 MiB` de VRAM libres tras `REQ4`). *(Bajar `--fit-target` a `384` con cachés `>= 3072 MiB` o usar `--n-cpu-moe` fijo sin dejar holgura para `blk.40` provoca OOM al inicializar o ejecutar MTP).*
 2. **`--moe-cache-cpu-share 0.90` supera a `0.95`, `0.85` y `1.00`:** En `64K` (`mc 2048`), pasar de `0.95` a `0.90` subió `REQ2` de `49,52` a `55,22 t/s` porque calienta antes los expertos frecuentes sin saturar PCIe 3.0. Sobre `mc 5120`, `0.90` (`60,68 / 62,55 t/s`) superó ligeramente a `0.85` (`59,75 / 61,97 t/s`), mientras que `1.00` congela demasiado pronto la caché y cayó a `40,55 t/s` en `llama-completion`.
@@ -28,7 +28,7 @@ Sobre el mismo hardware que en Windows 11, Ubuntu 26.04 LTS elimina la sobrecarg
 
 ## Preparación previa en Ubuntu 26.04 LTS (CPU `performance` y rutas)
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Antes de arrancar el servidor, fija el gobernador de CPU en `performance` en los 12 hilos:
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Antes de arrancar el servidor, fija el gobernador de CPU en `performance` en los 12 hilos:
 
 ```bash
 sudo cpupower frequency-set -g performance
@@ -125,7 +125,7 @@ cd /home/wcuro/IA/Llama/build/bin
 
 ### 1. Validación de extremo a extremo en `llama-server` (Multimodal + LAN + Thinking + Caché MoE + MTP)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Corridas completas con `--host 0.0.0.0`, `--threads 6 --threads-batch 6`, `--mmproj ... --no-mmproj-offload` y `--load-mode none` sobre cuatro peticiones reales (`REQ1` fría de 53 tok en español, `REQ2` resumen técnico de 1 294 tok, `REQ3` PNG rojo 64×64 vía base64 con detección correcta `"red"` / `"The image is a solid red color."` en todas las corridas, y `REQ4` Python `O(n log n)` en modo `enable_thinking: true`):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Corridas completas con `--host 0.0.0.0`, `--threads 6 --threads-batch 6`, `--mmproj ... --no-mmproj-offload` y `--load-mode none` sobre cuatro peticiones reales (`REQ1` fría de 53 tok en español, `REQ2` resumen técnico de 1 294 tok, `REQ3` PNG rojo 64×64 vía base64 con detección correcta `"red"` / `"The image is a solid red color."` en todas las corridas, y `REQ4` Python `O(n log n)` en modo `enable_thinking: true`):
 
 | Configuración en `llama-server` | VRAM libre tras REQ4 | MinAvailRAM / MaxRSS | REQ1 fría | REQ2 (`1 294` tok) | REQ4 Python + Thinking (`acept. MTP`) | Resultado |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -151,7 +151,7 @@ cd /home/wcuro/IA/Llama/build/bin
 
 ### 2. Pruebas base de aislamiento en `llama-completion` (`1 283` tokens deterministas, sin MTP)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Resumen de aislamiento de CPU, planificador, modo de carga y caché MoE (`-fa on -b 2048 -ub 1024 -ctk q8_0 -ctv q8_0 --temp 0 --seed 42 --ignore-eos -no-cnv -n 127 --perf`):
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Resumen de aislamiento de CPU, planificador, modo de carga y caché MoE (`-fa on -b 2048 -ub 1024 -ctk q8_0 -ctv q8_0 --temp 0 --seed 42 --ignore-eos -no-cnv -n 127 --perf`):
 
 | Prueba | Contexto | Estrategia CPU / Memoria / MoE | Libre VRAM | MinAvailRAM / MaxRSS | Prompt (t/s) | Gen (t/s) | Hallazgo |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |

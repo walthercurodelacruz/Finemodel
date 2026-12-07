@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Nemotron-3-Nano-30B-A3B UD-Q4_K_XL en RTX 3060 (64K y 256K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Nemotron-3-Nano-30B-A3B UD-Q4_K_XL en RTX 3060 (64K y 256K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Resultados medidos el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~8,37 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Resultados medidos el 1 de diciembre de 2026 con **16 GB de RAM (`15,93 GiB` física)** (~8,37 GiB libres antes de cargar) y **12 GB de VRAM (NVIDIA RTX 3060)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` build `b12621` (`e50c254a2`). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF)
 
 `Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` (`21,27 GiB` en disco, arquitectura `nemotron_h_moe`) combina **Mamba-2 SSM + GQA + MoE** a lo largo de `52` bloques físicos (`context_length = 1 048 576`, `128` expertos con `6` activos + `1` experto compartido). Su gran ventaja para GPUs de 12 GB es que **solo `6` de los 52 bloques tienen atención con caché KV** (`head_count_kv = 2`, bloques `5, 12, 19, 26, 33, 42`), por lo que la caché KV + estado recurrente SSM en `q8_0` ocupa apenas **`247 MiB` a `64K`** y **`844 MiB` a `256K`**.
 
 ## Hallazgos clave del afinamiento (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y observaciones experimentales:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Desglose arquitectónico y observaciones experimentales:
 
 - **Pesos por bloque (`837–875 MiB` por capa MoE):** Las `52` capas densas (`1 083,61 MiB`) más `output.weight` (`357,00 MiB`) suman `1 440,6 MiB`, quedando siempre en GPU junto con todo el estado SSM y la caché KV. Las `23` capas con expertos MoE (`20 097 MiB` en total) promedian `~837 MiB` cada una, por lo que `10` capas MoE caben en GPU (`9 263 MiB` de pesos en `CUDA0`) y `13` quedan en host vía `mmap` (`Host = 12 672 MiB`).
 - **Punto óptimo en `64K` (`--ubatch-size 1024`, `--fit-target 384`, KV `q8_0`):**
@@ -22,9 +22,9 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda el GGUF de Unsloth en `C:\IA\Modelos\Nemotron-3-Nano-30B-A3B\Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` (`21,27 GiB` en disco; menor huella que `Q4_K_M` de `22,89 GiB`). [GGUF UD-Q4_K_XL en Hugging Face](https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/blob/main/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf)
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda el GGUF de Unsloth en `C:\IA\Modelos\Nemotron-3-Nano-30B-A3B\Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf` (`21,27 GiB` en disco; menor huella que `Q4_K_M` de `22,89 GiB`). [GGUF UD-Q4_K_XL en Hugging Face](https://huggingface.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF/blob/main/Nemotron-3-Nano-30B-A3B-UD-Q4_K_XL.gguf)
 
-Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Todos los comandos escuchan en `--host 0.0.0.0:8080` para disponibilidad LAN (ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con acceso LAN)
 
@@ -84,7 +84,7 @@ llama-server.exe ^
 
 ## Registro comparativo de experimentos (`16 GB RAM / 12 GB VRAM`)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 311 tokens** (tokenizador Nemotron), `-t 6 -tb 6 -fa on --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Todas las corridas controladas de `llama-completion.exe` usaron el mismo prompt determinista de **1 311 tokens** (tokenizador Nemotron), `-t 6 -tb 6 -fa on --temp 0 --seed 42 --ignore-eos -no-cnv` y `127` pasos de generación:
 
 | Prueba | Contexto / KV | Ubatch / Fit-target | CUDA0 (Model + KV/SSM + Compute) | Libre CUDA0 | Host (MiB) | Prompt (t/s) | Gen (t/s) | Observación |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -99,7 +99,7 @@ llama-server.exe ^
 
 ### Validación de extremo a extremo en `llama-server.exe` (LAN)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K Equilibrado` (`--host 0.0.0.0:8080`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con dos peticiones consecutivas (`enable_thinking: false`):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Se validó el Perfil `64K Equilibrado` (`--host 0.0.0.0:8080`, `-ub 1024`, `--fit-target 384`, KV `q8_0`) con dos peticiones consecutivas (`enable_thinking: false`):
 
 1. **Con `--cache-ram 2048`:** Petición 2 (`1 321` tokens) marcó `34,99 t/s` de prompt y `11,03 t/s` de generación (`tg_3s` hasta `13,57 t/s`), con `11 558 MiB` ocupados y `558 MiB` libres en `nvidia-smi`.
 2. **Con `--cache-ram 512` (recomendado en 16 GB RAM):** Petición 2 (`1 321` tokens) mejoró a **`37,94 tokens/s` de prompt** (`34,81 s`) y **`12,25 tokens/s` de generación** (`212` tokens en `17,23 s`, `finish_reason = stop`), con **`11 563 MiB` ocupados y `553 MiB` libres** en `nvidia-smi`.

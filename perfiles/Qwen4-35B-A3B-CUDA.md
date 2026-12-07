@@ -1,15 +1,15 @@
-<img src="assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](README.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md)
 
-# <img src="assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen4-35B-A3B UD-Q4_K_XL en RTX 3060 (64K y 128K)
+# <img src="../assets/icons/gpu-card.svg" width="24" height="24" align="absmiddle" alt=""> Qwen4-35B-A3B UD-Q4_K_XL en RTX 3060 (64K y 128K)
 
 > [!NOTE]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones actualizadas el 5 de diciembre de 2026 con **32 GB de RAM (`31,93 GiB` física)** (objetivo operativo de **64K y 128K** manteniendo **`>= 4 GiB`** libres para el sistema, `--threads 6`), **12 GB de VRAM (NVIDIA RTX 3060 sobre PCIe 3.0 x16)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` **`b12977`** (`1579b0254`, CUDA 13.5). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Nota en desarrollo constante:** Mediciones actualizadas el 5 de diciembre de 2026 con **32 GB de RAM (`31,93 GiB` física)** (objetivo operativo de **64K y 128K** manteniendo **`>= 4 GiB`** libres para el sistema, `--threads 6`), **12 GB de VRAM (NVIDIA RTX 3060 sobre PCIe 3.0 x16)**, Windows 11, Ryzen 5 5600XT (6 núcleos / 12 hilos) y `llama.cpp` **`b12977`** (`1579b0254`, CUDA 13.5). [Repositorio GGUF en Hugging Face](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF)
 
 `Qwen4-35B-A3B-UD-Q4_K_XL` (`33,75 GiB` en 2 shards: **`23,02 GiB`** residente + **`10,73 GiB`** de tabla n-gram PLE *Engram* en `IQ4_NL`, más `mmproj-F16.gguf` de `857,62 MiB`, arquitectura **`qwen4exp`**) combina **30 capas lineales Gated DeltaNet + 10 capas Qwen Sparse Attention (QSA)** (`blk.0..39` + `blk.40` de MTP; `256` expertos con `8` activos + `1` compartido, contexto nativo `1 048 576`). Combinando `--load-mode none` con **caché GPU de expertos calientes sin saturar PCIe 3.0 (`--moe-cache-mib` + `--moe-cache-cpu-share 0.95`)** y **MTP de 1 token (`--spec-type draft-mtp --spec-draft-n-max 1`)**, el modelo alcanza **`45,01–47,83 t/s` de generación a `64K`** y **`38,63–44,13 t/s` a `128K` `q8_0`** en `llama-server` conservando toda la fidelidad `UD-Q4_K_XL`, visión activa y **`4,44–5,22 GiB` de RAM libres**.
 
 ## Hallazgos clave del afinamiento (`32 GB RAM / 12 GB VRAM / PCIe 3.0 x16`)
 
-<img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Cuatro pilares técnicos verificados manteniendo `--threads 6` (`-tb 6`) y `>= 4 GiB` libres para el sistema:
+<img src="../assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> Cuatro pilares técnicos verificados manteniendo `--threads 6` (`-tb 6`) y `>= 4 GiB` libres para el sistema:
 
 1. **`--load-mode none` + `--lazy-mode auto` (frente a `mmap`):** En 32 GB de RAM, `--load-mode mmap` va inflando el *working set* hasta `24,22 GiB` y deja apenas `1,48 GiB` libres (`130,73 / 29,74 t/s`). En cambio, **`--load-mode none`** precarga en RAM solo los pesos activos del host mientras mantiene `per_layer_token_embd.weight` (`10 986 MiB`) en *lazy read* desde el SSD NVMe, multiplicando **4× el procesamiento por lotes (`522,05 t/s` sin MTP / `356–366 t/s` con MTP)** y estabilizando el consumo de RAM. *(Desactivar lazy read con `--lazy-mode off` sube la carga a `22,5 s` y hunde el prompt a `42,90 t/s`).*
 2. **Caché de expertos calientes estilo Strata adaptada a PCIe 3.0 (`--moe-cache-mib` + `--moe-cache-cpu-share 0.95`):** La RTX 3060 opera aquí sobre **PCIe 3.0 x16** (`pcie.link.gen.max = 3`). Con el valor por defecto `--moe-cache-cpu-share 0.00`, cada fallo de caché expulsa y sube expertos por PCIe (`39 GiB` transferidos), hundiendo `tg` a `23,49 t/s`. Al fijar **`--moe-cache-cpu-share 0.95`** junto con `--fit on` y **`--moe-cache-mib 2048`** (`1536` para más holgura de RAM o `1024` en `128K`), la GPU retiene los expertos más frecuentes (~`60 %` de aciertos en las capas CPU) y el `95 %` de los fallos fríos una vez llena la caché los resuelve la CPU sin saturar PCIe 3.0, subiendo `tg` sin MTP de **`31,76` a `42,64–43,62 t/s`** (+35 %). *(Nota: `--cpu-moe` puro llegó a `40,84 t/s` pero redujo la RAM libre a `2,61 GiB`).*
@@ -18,7 +18,7 @@
 
 ## Archivos y shell
 
-<img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda los tres archivos en el **SSD NVMe (`C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\`)**:
+<img src="../assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Guarda los tres archivos en el **SSD NVMe (`C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\`)**:
 
 - Shard 1 (pesos residentes + MTP `blk.40`): `Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf` (`23,02 GiB` / `24 719 106 144` bytes). [Shard 1 en HF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf)
 - Shard 2 (tabla Engram PLE): `Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf` (`10,73 GiB` / `11 520 258 240` bytes). [Shard 2 en HF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf)
@@ -29,7 +29,7 @@
 > - **Modo Thinking (`enable_thinking: true`, `reasoning_effort: high/xhigh/low`):** `temperature = 1.0`, `top_p = 0.95`, `top_k = 20`, `min_p = 0.0`, `presence_penalty = 0.0`.
 > - **Modo Non-thinking (`enable_thinking: false` / `off`):** `temperature = 0.7`, `top_p = 0.80`, `top_k = 20`, `min_p = 0.0`, `presence_penalty = 1.5`.
 
-Todos los perfiles usan `C:\IA\llama-b12977\llama-server.exe` (`--host 0.0.0.0:8080`, ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](README.md#antes-de-pegar-un-comando)
+Todos los perfiles usan `C:\IA\llama-b12977\llama-server.exe` (`--host 0.0.0.0:8080`, ver [regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
 
 ## Comandos recomendados (`llama-server.exe` con LAN, Multimodal, Caché MoE y MTP)
 
@@ -107,7 +107,7 @@ llama-server.exe ^
 
 ### 1. Validación de extremo a extremo en `llama-server.exe` (Multimodal + LAN + Thinking + Caché MoE + MTP)
 
-<img src="assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Corridas completas con `--host 0.0.0.0`, `--threads 6 --threads-batch 6`, `--mmproj ... --no-mmproj-offload` y `--fit-target 512` sobre cuatro peticiones reales (`REQ1` fría de 35 tok en español, `REQ2` resumen técnico de 1 296 tok, `REQ3` PNG rojo 64×64 vía base64, y `REQ4` Python `O(n log n)` en modo `enable_thinking: true`):
+<img src="../assets/icons/check-circle-fill.svg" width="16" height="16" align="absmiddle" alt=""> Corridas completas con `--host 0.0.0.0`, `--threads 6 --threads-batch 6`, `--mmproj ... --no-mmproj-offload` y `--fit-target 512` sobre cuatro peticiones reales (`REQ1` fría de 35 tok en español, `REQ2` resumen técnico de 1 296 tok, `REQ3` PNG rojo 64×64 vía base64, y `REQ4` Python `O(n log n)` en modo `enable_thinking: true`):
 
 | Configuración en `llama-server` | VRAM libre tras REQ4 | MinAvailRAM / MaxProcWS | REQ1 fría | REQ2 (`1 296` tok) | REQ4 Python + Thinking (`acept. MTP`) | Resultado |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -128,7 +128,7 @@ llama-server.exe ^
 
 ### 2. Pruebas base en `llama-completion.exe` (`1 285` tokens deterministas, sin MTP)
 
-<img src="assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Resumen de las pruebas de aislamiento de subsistema de memoria y caché MoE (`-t 6 -tb 6 -fa on -b 2048 --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
+<img src="../assets/icons/fa-flask.svg" width="15" height="15" align="absmiddle" alt=""> Resumen de las pruebas de aislamiento de subsistema de memoria y caché MoE (`-t 6 -tb 6 -fa on -b 2048 --temp 0 --seed 42 --ignore-eos -no-cnv -n 127`):
 
 | Prueba | Contexto / KV | Estrategia de carga y MoE | Libre CUDA0 | MinAvailRAM / MaxWS | Prompt (t/s) | Gen (t/s) | Hallazgo |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
