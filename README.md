@@ -3,11 +3,15 @@
 ![Estado](https://img.shields.io/badge/Estado-Notas_en_desarrollo_constante-d97706?style=flat-square)
 ![GPU](https://img.shields.io/badge/GPU-RTX_3060_12GB-198754?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-llama.cpp_CUDA-0d6efd?style=flat-square)
+![OS](https://img.shields.io/badge/Sistemas-Windows_11_%2B_Ubuntu_26.04_LTS-77216F?style=flat-square)
 
 > [!WARNING]
 > <img src="assets/icons/exclamation-triangle-fill.svg" width="16" height="16" align="absmiddle" alt=""> **Modo notas en desarrollo constante:** Este repositorio funciona como una bitácora de pruebas en curso. Los comandos, parámetros, métricas y observaciones aquí documentados pueden cambiar de un momento a otro a medida que se realicen nuevas mediciones y ajustes.
 
-Aquí registro los ajustes con los que busco sacar el máximo provecho de cada modelo en mi RTX 3060 de 12 GB. Cada guía incluye comandos listos para pegar en Windows, los resultados que registré y las decisiones que tomé para equilibrar rendimiento, calidad de las respuestas y estabilidad. Iré agregando scripts y configuraciones reutilizables a medida que avance la bitácora.
+Aquí registro los ajustes con los que busco sacar el máximo provecho de cada modelo en mi RTX 3060 de 12 GB. El proyecto nació documentando perfiles listos para pegar en **Windows 11** y desde diciembre de 2026 suma también **pruebas nativas en Linux (Ubuntu 26.04 LTS)**, empezando por **`Qwen4-35B-A3B`** y ampliándose progresivamente al resto de modelos.
+
+> [!TIP]
+> <img src="assets/icons/speedometer2.svg" width="15" height="15" align="absmiddle" alt=""> **Por qué Linux rinde muy por encima de Windows en el mismo hardware:** En las mediciones comparativas sobre **Ubuntu 26.04.1 LTS** (`nvidia-driver-620-open`, `llama.cpp b13035` compilado con `GGML_NATIVE=ON` + `SM_86`, gobernador CPU `performance` y planificador nativo EEVDF), desaparecer la sobrecarga de VRAM de WDDM y reducir el consumo base de RAM en ~`3–4 GiB` permite escalar la caché MoE en GPU hasta `5120 MiB` (`64K`) y `4096 MiB` (`128K`). El resultado en `Qwen4-35B-A3B` salta de `45–48 t/s` (`64K`) / `39–44 t/s` (`128K`) en Windows a **`60,68–62,55 t/s` en `64K`** y **`57,39–59,13 t/s` en `128K` `q8_0`** (**+31 % a +49 % más generación y +17–20 % más *prefill***), conservando además más RAM y VRAM libres.
 
 ## Perfiles por modelo
 
@@ -27,14 +31,16 @@ Aquí registro los ajustes con los que busco sacar el máximo provecho de cada m
 
 ## Antes de pegar un comando
 
-- <img src="assets/icons/gpu-card.svg" width="16" height="16" align="absmiddle" alt=""> Los perfiles parten de **Windows 11, NVIDIA RTX 3060 de 12 GB de VRAM y `llama.cpp` con CUDA ya operativo**. El equipo de referencia usa un Ryzen 5 5600XT de 6 núcleos y el build `b12621` (`e50c254a2`), más **`b12977`** (`1579b0254`, CUDA 13.5) requerido para **`Qwen4-35B-A3B`**. [Versión de referencia b12621](https://github.com/ggml-org/llama.cpp/releases/tag/b12621) · [Release b12977](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)
-- <img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> **Equipo activo en pruebas:** las pruebas de los 7 modelos anteriores (`Qwen3.5`, `Qwen3.6`, `Huihui-Qwen3.6`, `Qwen3-Coder`, `Inkling-2-Mini`, `Nemotron-3-Nano` y `Ternary-Bonsai-2-27B`) se ejecutaron con **16 GB de RAM (`15,93 GiB`) y 12 GB de VRAM**; desde el 4 de diciembre (`Qwen4-35B-A3B` a `64K` y `128K`) el equipo se actualizó a **32 GB de RAM (`31,93 GiB` física) y 12 GB de VRAM** (con mediciones intermedias en 20 GB RAM). Las mediciones iniciales del 29 de noviembre de `Qwen3.5` y `Qwen3.6` también se hicieron con **32 GB de RAM**.
-- <img src="assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> **Disponibilidad LAN:** todos los perfiles de `llama-server.exe` escuchan en `--host 0.0.0.0:8080`. [Regla de firewall e IPv4](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan)
+- <img src="assets/icons/gpu-card.svg" width="16" height="16" align="absmiddle" alt=""> **Entornos de referencia (Windows 11 + Ubuntu 26.04 LTS):**
+  - **Windows 11:** NVIDIA RTX 3060 de 12 GB de VRAM, Ryzen 5 5600XT de 6 núcleos y builds `b12621` (`e50c254a2`) / **`b12977`** (`1579b0254`, CUDA 13.5, requerido para `Qwen4-35B-A3B`). [Versión de referencia b12621](https://github.com/ggml-org/llama.cpp/releases/tag/b12621) · [Release b12977](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)
+  - **Linux (Ubuntu 26.04.1 LTS `resolute`):** mismo Ryzen 5 5600XT + RTX 3060 12 GB con kernel `7.0.0-44-generic`, driver `nvidia-driver-620-open` (`620.73.04`, CUDA 13.5), gobernador CPU en `performance` (`sudo cpupower frequency-set -g performance`) y `llama.cpp` **`b13035`** (`8e821c7292`) compilado nativamente (`GGML_NATIVE=ON`, `SM_86`, `LLAMA_BUILD_UI=ON` para incluir el chat web en `llama-server`). La migración de pruebas a Linux arrancó con [Qwen4-35B-A3B (Linux)](Qwen4-35B-A3B-CUDA-Linux.md) y seguirá incorporando nuevos modelos próximamente.
+- <img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> **Equipo activo en pruebas:** las pruebas previas en Windows (`Qwen3.5`, `Qwen3.6`, `Huihui-Qwen3.6`, `Qwen3-Coder`, `Inkling-2-Mini`, `Nemotron-3-Nano` y `Ternary-Bonsai-2-27B`) se ejecutaron con **16 GB de RAM (`15,93 GiB`) y 12 GB de VRAM**; desde el 4 de diciembre (`Qwen4-35B-A3B` a `64K` y `128K` en Windows y Ubuntu) el equipo opera con **32 GB de RAM (`31,93 GiB` física / `30,27 GiB` visibles en Linux) y 12 GB de VRAM**.
+- <img src="assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> **Disponibilidad LAN:** todos los perfiles de `llama-server` escuchan en `--host 0.0.0.0:8080`. [Regla de firewall e IPv4 en Windows](Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan) (en Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`).
 - <img src="assets/icons/journal-code.svg" width="16" height="16" align="absmiddle" alt=""> **Catálogos MoE dedicados:**
   - [Modelos-MoE.md](Modelos-MoE.md) — Catálogo técnico oficial actualizado (`3,8B–35B` MoE), arquitecturas KV e inventario en `D:\3 Modelos`.
   - [Modelos-MoE-Programacion.md](Modelos-MoE-Programacion.md) — Guía detallada de los mejores MoE para programar (`3B–30B`).
   - [Modelos-MoE-Uncensored.md](Modelos-MoE-Uncensored.md) — Listado verificado de los mejores MoE sin censura (*abliterated / Heretic / PRISM*).
-- <img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> Ejecuta los bloques en **CMD** o en **Visual Studio Developer Command Prompt (x64)**. Pega el bloque completo y deja `^` como último carácter de cada línea continuada. Ajusta `C:\IA\llama.cpp\build-cuda\bin\Release` y las rutas de los GGUF si tus archivos están en otra carpeta. Cada guía indica la cuantización utilizada.
+- <img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> **Ejecución:** en **Windows**, pega los bloques completos en **CMD** o **Visual Studio Developer Command Prompt (x64)** manteniendo `^` al final de cada línea; en **Linux / Ubuntu**, pega los bloques `bash` manteniendo `\` al final de cada línea y ajusta las rutas de tus binarios (`/home/wcuro/IA/Llama/build/bin`) y GGUF (`/home/wcuro/IA/Modelos`) si usas otra carpeta.
 - <img src="assets/icons/sliders.svg" width="16" height="16" align="absmiddle" alt=""> Arranca un perfil a la vez. Todos usan el puerto `8080` y comparten los recursos de la RTX 3060. Si vas a cambiar de perfil, detén el servidor anterior con `Ctrl+C`.
 
 ---
