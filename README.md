@@ -1,21 +1,50 @@
-# <img src="assets/icons/journal-code.svg" width="26" height="26" align="absmiddle" alt=""> Mi bitácora de afinamiento de llama.cpp en RTX 3060
+# <img src="assets/icons/fa-flask.svg" width="24" height="24" align="absmiddle" alt=""> Laboratorio de IA Local, Agentes y *Skills* · RTX 3060 (12 GB VRAM / 32 GB RAM)
 
-![Estado](https://img.shields.io/badge/Estado-Notas_en_desarrollo_constante-d97706?style=flat-square)
-![GPU](https://img.shields.io/badge/GPU-RTX_3060_12GB-198754?style=flat-square)
-![Backend](https://img.shields.io/badge/Backend-llama.cpp_CUDA-0d6efd?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-Laboratorio_en_desarrollo_constante-d97706?style=flat-square)
+![Hardware](https://img.shields.io/badge/Hardware-RTX_3060_12GB_%2B_32GB_RAM-198754?style=flat-square)
+![Backend](https://img.shields.io/badge/Motor-llama.cpp_CUDA-0d6efd?style=flat-square)
+![Agentes](https://img.shields.io/badge/Agentes_%26_Skills-Antigravity_%7C_Claude_%7C_VS_Code-6f42c1?style=flat-square)
 ![OS](https://img.shields.io/badge/Sistemas-Windows_11_%2B_Ubuntu_26.04_LTS-77216F?style=flat-square)
 
 > [!WARNING]
-> <img src="assets/icons/exclamation-triangle-fill.svg" width="16" height="16" align="absmiddle" alt=""> **Modo notas en desarrollo constante:** Este repositorio funciona como una bitácora de pruebas en curso. Los comandos, parámetros, métricas y observaciones aquí documentados pueden cambiar de un momento a otro a medida que se realicen nuevas mediciones y ajustes.
+> <img src="assets/icons/exclamation-triangle-fill.svg" width="16" height="16" align="absmiddle" alt=""> **Modo laboratorio y bitácora en evolución constante:** Este repositorio documenta pruebas reales en curso. Los perfiles de inferencia, parámetros de `llama.cpp`, configuraciones de agentes, métricas y *skills* aquí reunidos se actualizan continuamente conforme realizo nuevas mediciones y desarrollos.
 
-Aquí registro los ajustes con los que busco sacar el máximo provecho de cada modelo en mi RTX 3060 de 12 GB. El proyecto nació documentando perfiles listos para pegar en **Windows 11** y desde diciembre de 2026 suma también **pruebas nativas en Linux (Ubuntu 26.04 LTS)**, empezando por **`Qwen4-35B-A3B`** y ampliándose progresivamente al resto de modelos.
+Este repositorio es mi **laboratorio integral de Inteligencia Artificial local y flujo agéntico** sobre una estación con **NVIDIA RTX 3060 de 12 GB de VRAM y 32 GB de RAM**. Lo que nació como una bitácora para exprimir modelos GGUF con **`llama.cpp` CUDA** en **Windows 11** y **Ubuntu 26.04 LTS** hoy abarca todo el ecosistema de trabajo diario:
+
+1. **Inferencia local de alto rendimiento (`64K`–`256K` en LAN):** afinamiento de arquitecturas MoE (`30B–35B` como `Qwen4-35B-A3B`) y densas ternarias en `12 GB` de VRAM + `32 GB` de RAM, exponiendo `llama-server` para toda la red local.
+2. **Conexión de agentes y entornos de código:** integración directa de **Claude Code Desktop / CLI** (`/v1/messages`), **Antigravity** y **VS Code (`Continue` / `Copilot`)** contra modelos locales y flujos híbridos.
+3. **Construcción de *Skills* propias + colección oficial de Claude:** desarrollo de nuestras propias *skills* especializadas a partir de casos reales y adopción curada de las *skills* abiertas de **Claude (Anthropic)** bajo una única fuente de verdad compartida entre todos los agentes.
 
 > [!TIP]
-> <img src="assets/icons/speedometer2.svg" width="15" height="15" align="absmiddle" alt=""> **Por qué Linux rinde muy por encima de Windows en el mismo hardware:** En las mediciones comparativas sobre **Ubuntu 26.04.1 LTS** (`nvidia-driver-620-open`, `llama.cpp b13035` compilado con `GGML_NATIVE=ON` + `SM_86`, gobernador CPU `performance` y planificador nativo EEVDF), desaparecer la sobrecarga de VRAM de WDDM y reducir el consumo base de RAM en ~`3–4 GiB` permite escalar la caché MoE en GPU hasta `5120 MiB` (`64K`) y `4096 MiB` (`128K`). El resultado en `Qwen4-35B-A3B` salta de `45–48 t/s` (`64K`) / `39–44 t/s` (`128K`) en Windows a **`60,68–62,55 t/s` en `64K`** y **`57,39–59,13 t/s` en `128K` `q8_0`** (**+31 % a +49 % más generación y +17–20 % más *prefill***), conservando además más RAM y VRAM libres.
+> <img src="assets/icons/speedometer2.svg" width="15" height="15" align="absmiddle" alt=""> **Por qué Linux rinde muy por encima de Windows en el mismo hardware:** En las mediciones comparativas sobre **Ubuntu 26.04.1 LTS** (`nvidia-driver-620-open`, `llama.cpp b13035` compilado con `GGML_NATIVE=ON` + `SM_86`, gobernador CPU `performance` y planificador nativo EEVDF), desaparecer la sobrecarga de VRAM de WDDM y reducir el consumo base de RAM en ~`3–4 GiB` permite escalar la caché MoE en GPU hasta `5120 MiB` (`64K`) y `4096 MiB` (`128K`). El resultado en `Qwen4-35B-A3B` salta de `45–48 t/s` (`64K`) / `39–44 t/s` en Windows a **`60,68–62,55 t/s` en `64K`** y **`57,39–59,13 t/s` en `128K` `q8_0`** (**+31 % a +49 % más generación y +17–20 % más *prefill***), conservando además más RAM y VRAM libres.
+
+---
+
+## Estructura del laboratorio
+
+| Carpeta | Contenido | Acceso rápido |
+| --- | --- | --- |
+| **[`perfiles/`](perfiles/)** | Benchmarks verificados y comandos listos para pegar (`llama-server` / `llama-bench`) en Windows 11 y Ubuntu 26.04 LTS. | [Ver tabla de perfiles](#perfiles-por-modelo) |
+| **[`catalogos/`](catalogos/)** | Comparativas técnicas de arquitecturas MoE (`3,8B–35B`), selección para programación e inventario *uncensored*. | [Modelos MoE](catalogos/Modelos-MoE.md) · [Programación](catalogos/Modelos-MoE-Programacion.md) · [Sin censura](catalogos/Modelos-MoE-Uncensored.md) |
+| **[`guias/`](guias/)** | Conexión de clientes y agentes de código contra `llama-server` en local o LAN (`--alias claude-sonnet-4-5`). | [Guía de clientes y agentes](guias/clientes_agentes.md) |
+| **[`skills/`](skills/README.md)** | Biblioteca centralizada de **18 *skills*** (desarrollos propios + colección oficial Apache 2.0 de Claude) y sincronizador sin *fork*. | [Catálogo de *Skills*](skills/README.md) · [`sync_upstream.py`](skills/sync_upstream.py) |
+
+---
+
+## Agentes y laboratorio de *Skills* (propias + Claude)
+
+<img src="assets/icons/journal-code.svg" width="16" height="16" align="absmiddle" alt=""> En lugar de mantener instrucciones aisladas en cada editor, centralizamos en [`skills/`](skills/README.md) (y registramos automáticamente mediante [`.agents/skills.json`](.agents/skills.json)) todo el conocimiento procedimental que usan nuestros agentes en **Antigravity**, **Claude Code CLI / Desktop** y **VS Code**:
+
+- **Construcción de nuestras propias *Skills*:** diseñamos y refinamos *skills* nacidas de nuestros propios proyectos y sesiones de depuración — empezando por [`games-puzle`](skills/games-puzle/SKILL.md) (arquitectura desacoplada, contrato de coordenadas absolutas, renderizado con `set_clip` y pruebas *headless* para juegos de puzle con Python y `pygame`), e iremos sumando nuevas *skills* conforme avancen los experimentos del laboratorio.
+- **Adopción curada de *Skills* oficiales de Claude (Anthropic):** integramos las mejores *skills* abiertas (Apache 2.0) tanto extraídas de **Claude Desktop** como del repositorio oficial [`anthropics/skills`](https://github.com/anthropics/skills) — incluyendo creación y evaluación de *skills* ([`skill-creator`](skills/skill-creator/SKILL.md)), servidores MCP ([`mcp-builder`](skills/mcp-builder/SKILL.md)), API de Claude ([`claude-api`](skills/claude-api/SKILL.md)), automatización con Playwright ([`webapp-testing`](skills/webapp-testing/SKILL.md)), diseño de interfaces ([`frontend-design`](skills/frontend-design/SKILL.md), [`web-artifacts-builder`](skills/web-artifacts-builder/SKILL.md)) y procesamiento avanzado de documentos ([`pdf`](skills/pdf/SKILL.md), [`docx`](skills/docx/SKILL.md), [`pptx`](skills/pptx/SKILL.md), [`xlsx`](skills/xlsx/SKILL.md)).
+- **Verificación periódica sin *fork*:** con [`python skills/sync_upstream.py`](skills/sync_upstream.py) comprobamos cada cierto tiempo si salieron mejoras en el repositorio oficial de Anthropic o si creamos nuevas *skills* locales junto a Claude Desktop, incorporándolas sin degradar versiones locales más recientes.
+- **Clientes conectados a IA local:** en [`guias/clientes_agentes.md`](guias/clientes_agentes.md) están documentados los perfiles `64K` y `128K` con `--alias claude-sonnet-4-5` para usar **Claude Code** y **VS Code + Continue** directamente contra `Qwen4-35B-A3B` corriendo en `llama-server`.
+
+---
 
 ## Perfiles por modelo
 
-<img src="assets/icons/speedometer2.svg" width="16" height="16" align="absmiddle" alt=""> Resumen actual de perfiles y mediciones registradas:
+<img src="assets/icons/speedometer2.svg" width="16" height="16" align="absmiddle" alt=""> Resumen actual de perfiles y mediciones registradas en la **RTX 3060 (12 GB VRAM)**:
 
 | Estado | Modelo | Perfil documentado | Resultado registrado |
 | :---: | --- | --- | --- |
@@ -29,19 +58,21 @@ Aquí registro los ajustes con los que busco sacar el máximo provecho de cada m
 | <img src="assets/icons/check-circle-fill.svg" width="16" height="16" title="Afinamiento 64K y 256K verificado" alt="Verificado"> | [Nemotron-3-Nano-30B-A3B · UD-Q4_K_XL](perfiles/Nemotron-3-Nano-30B-A3B-CUDA.md) | CUDA `64K` (`q8_0`, `-ub 1024`) y `256K` (`q4_0`/`q8_0`), `--cache-ram 512`, acceso LAN | 38,98 t/s pp y 18,29 t/s tg a 64K `q8_0` (`37,94 / 12,25 t/s` en `llama-server`); 34,69 t/s pp y 12,02 t/s tg a 256K `q4_0` (16 GB RAM / 12 GB VRAM). |
 | <img src="assets/icons/check-circle-fill.svg" width="16" height="16" title="Afinamiento Full-GPU 64K/160K y 256K verificado" alt="Verificado"> | [Ternary-Bonsai-2-27B · Q2_0 (Denso Ternario)](perfiles/Ternary-Bonsai-2-27B-CUDA.md) | CUDA `64K` Full-GPU (`q8_0` + `mmproj` en GPU), `160K` 100 % VRAM (`q4_0`), `256K` y LAN | **65/65 capas en GPU:** `572,69 t/s` pp y `32,55–33,41 t/s` tg en `llama-server` `64K`; `566,58 / 32,33–33,37 t/s` a `160K` (`578,58 / 33,01 t/s` a `128K`); `6,48–8,09 t/s` tg a `256K` `q4_0`. |
 
+---
+
 ## Antes de pegar un comando
 
 - <img src="assets/icons/gpu-card.svg" width="16" height="16" align="absmiddle" alt=""> **Entornos de referencia (Windows 11 + Ubuntu 26.04 LTS):**
   - **Windows 11:** NVIDIA RTX 3060 de 12 GB de VRAM, Ryzen 5 5600XT de 6 núcleos y builds `b12621` (`e50c254a2`) / **`b12977`** (`1579b0254`, CUDA 13.5, requerido para `Qwen4-35B-A3B`). [Versión de referencia b12621](https://github.com/ggml-org/llama.cpp/releases/tag/b12621) · [Release b12977](https://github.com/ggml-org/llama.cpp/releases/tag/b12977)
   - **Linux (Ubuntu 26.04.1 LTS `resolute`):** mismo Ryzen 5 5600XT + RTX 3060 12 GB con kernel `7.0.0-44-generic`, driver `nvidia-driver-620-open` (`620.73.04`, CUDA 13.5), gobernador CPU en `performance` (`sudo cpupower frequency-set -g performance`) y `llama.cpp` **`b13035`** (`8e821c7292`) compilado nativamente (`GGML_NATIVE=ON`, `SM_86`, `LLAMA_BUILD_UI=ON` para incluir el chat web en `llama-server`). La migración de pruebas a Linux arrancó con [Qwen4-35B-A3B (Linux)](perfiles/Qwen4-35B-A3B-CUDA-Linux.md) y seguirá incorporando nuevos modelos próximamente.
-- <img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> **Equipo activo en pruebas:** las pruebas previas en Windows (`Qwen3.5`, `Qwen3.6`, `Huihui-Qwen3.6`, `Qwen3-Coder`, `Inkling-2-Mini`, `Nemotron-3-Nano` y `Ternary-Bonsai-2-27B`) se ejecutaron con **16 GB de RAM (`15,93 GiB`) y 12 GB de VRAM**; desde el 4 de diciembre (`Qwen4-35B-A3B` a `64K` y `128K` en Windows y Ubuntu) el equipo opera con **32 GB de RAM (`31,93 GiB` física / `30,27 GiB` visibles en Linux) y 12 GB de VRAM**.
+- <img src="assets/icons/memory.svg" width="16" height="16" align="absmiddle" alt=""> **Evolución de memoria del equipo:** las pruebas iniciales en Windows (`Qwen3.5`, `Qwen3.6`, `Huihui-Qwen3.6`, `Qwen3-Coder`, `Inkling-2-Mini`, `Nemotron-3-Nano` y `Ternary-Bonsai-2-27B`) se ejecutaron con **16 GB de RAM (`15,93 GiB`) y 12 GB de VRAM**; desde el 4 de diciembre (`Qwen4-35B-A3B` a `64K` y `128K` en Windows y Ubuntu) el laboratorio opera con **32 GB de RAM (`31,93 GiB` física / `30,27 GiB` visibles en Linux) y 12 GB de VRAM**.
 - <img src="assets/icons/router.svg" width="16" height="16" align="absmiddle" alt=""> **Disponibilidad LAN:** todos los perfiles de `llama-server` escuchan en `--host 0.0.0.0:8080`. [Regla de firewall e IPv4 en Windows](perfiles/Qwen3.6-35B-A3B-CUDA.md#acceso-desde-la-lan) (en Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`).
-- <img src="assets/icons/journal-code.svg" width="16" height="16" align="absmiddle" alt=""> **Catálogos MoE, skills y guías de clientes:**
-  - [clientes_agentes.md](guias/clientes_agentes.md) — Configuraciones listas para **Claude Code Desktop / CLI** (`--alias claude-sonnet-4-5`, `/v1/messages`) y **VS Code + Continue** (`config.yaml` Thinking / Directo) en local o LAN.
-  - [skills/README.md](skills/README.md) — Catálogo centralizado de **18 *skills*** reutilizables (propia `games-puzle` + colección oficial Apache 2.0) y script `sync_upstream.py` de verificación periódica sin *fork* para **Antigravity**, **Claude Code** y **VS Code**.
-  - [Modelos-MoE.md](catalogos/Modelos-MoE.md) — Catálogo técnico oficial actualizado (`3,8B–35B` MoE), arquitecturas KV e inventario en `D:\3 Modelos`.
-  - [Modelos-MoE-Programacion.md](catalogos/Modelos-MoE-Programacion.md) — Guía detallada de los mejores MoE para programar (`3B–30B`).
-  - [Modelos-MoE-Uncensored.md](catalogos/Modelos-MoE-Uncensored.md) — Listado verificado de los mejores MoE sin censura (*abliterated / Heretic / PRISM*).
+- <img src="assets/icons/journal-code.svg" width="16" height="16" align="absmiddle" alt=""> **Catálogos MoE, *skills* y guías de agentes:**
+  - [guias/clientes_agentes.md](guias/clientes_agentes.md) — Configuraciones listas para **Claude Code Desktop / CLI** (`--alias claude-sonnet-4-5`, `/v1/messages`) y **VS Code + Continue** (`config.yaml` Thinking / Directo) en local o LAN.
+  - [skills/README.md](skills/README.md) — Biblioteca centralizada de **18 *skills*** (desarrollo propio + colección oficial Apache 2.0 de Claude) y verificador periódico `sync_upstream.py`.
+  - [catalogos/Modelos-MoE.md](catalogos/Modelos-MoE.md) — Catálogo técnico oficial actualizado (`3,8B–35B` MoE), arquitecturas KV e inventario en `D:\3 Modelos`.
+  - [catalogos/Modelos-MoE-Programacion.md](catalogos/Modelos-MoE-Programacion.md) — Guía detallada de los mejores MoE para programar (`3B–30B`).
+  - [catalogos/Modelos-MoE-Uncensored.md](catalogos/Modelos-MoE-Uncensored.md) — Listado verificado de los mejores MoE sin censura (*abliterated / Heretic / PRISM*).
 - <img src="assets/icons/terminal.svg" width="16" height="16" align="absmiddle" alt=""> **Ejecución:** en **Windows**, pega los bloques completos en **CMD** o **Visual Studio Developer Command Prompt (x64)** manteniendo `^` al final de cada línea; en **Linux / Ubuntu**, pega los bloques `bash` manteniendo `\` al final de cada línea y ajusta las rutas de tus binarios (`/home/wcuro/IA/Llama/build/bin`) y GGUF (`/home/wcuro/IA/Modelos`) si usas otra carpeta.
 - <img src="assets/icons/sliders.svg" width="16" height="16" align="absmiddle" alt=""> Arranca un perfil a la vez. Todos usan el puerto `8080` y comparten los recursos de la RTX 3060. Si vas a cambiar de perfil, detén el servidor anterior con `Ctrl+C`.
 
