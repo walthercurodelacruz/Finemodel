@@ -91,7 +91,7 @@ A diferencia de `Qwen3.5/3.6`, **`Qwen4-35B-A3B`** añade una tabla de *embeddin
 
 | Archivo / Carpeta local | Tipo | Tamaño exacto | Estado / Perfil Finemodel |
 | --- | --- | ---: | --- |
-| `C:\IA\Modelos\Qwen4-35B-A3B-UD-Q4_K_XL\` (`00001` + `00002` + `mmproj-F16.gguf`) | MoE híbrido `qwen4exp` + Engram (`NVMe`) | 23,02 + 10,73 GiB + 857,62 MiB | [Afinado `64K` y `128K`](../perfiles/Qwen4-35B-A3B-CUDA.md) |
+| `C:\Users\WALTHER\Aplicaciones\IA_Local\Modelos\` (`Qwen4-35B-A3B-UD-Q4_K_XL-00001/00002` + `mmproj-F16.gguf` / `mmproj-BF16.gguf`) | MoE híbrido `qwen4exp` + Engram (`NVMe`) | 23,02 + 10,73 GiB + 857,62 MiB | [Afinado `64K` y `128K` (`46–50 t/s`, picos `55,6 t/s`)](../perfiles/Qwen4-35B-A3B-CUDA.md) |
 | `C:\IA\Modelos\Ternary-Bonsai-2-27B\` (`Q2_0` + `mmproj-Q8_0.gguf`) | Denso ternario `qwen35` Hadamard (`NVMe`) | 7,10 GiB + 600,09 MiB | [Afinado `64K/160K` y `256K`](../perfiles/Ternary-Bonsai-2-27B-CUDA.md) |
 | `Qwen3.5-35B-A3B-Q4_K_M.gguf` | MoE híbrido oficial (`qwen35moe`) | 20,50 GiB | [Afinado `64K` y `256K`](../perfiles/Qwen3.5-35B-A3B-CUDA.md) |
 | `qwen36-UD-Q4_K_XL/` (`Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf` + `mmproj-F16.gguf`) | MoE híbrido multimodal oficial | 21,28 GiB + 857,62 MiB | [Afinado `64K` y `256K`](../perfiles/Qwen3.6-35B-A3B-CUDA.md) |

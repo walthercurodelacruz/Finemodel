@@ -9,10 +9,10 @@ Sobre el mismo hardware que en Windows 11, Ubuntu 26.04 LTS elimina la sobrecarg
 
 ## Comparativa directa: Windows 11 vs Ubuntu 26.04 LTS (mismo PC)
 
-| Perfil en `llama-server` (`KV q8_0`, Multimodal + LAN) | Windows 11 (`b12977`) | Ubuntu 26.04 LTS (`b13035`, `performance`) | Ganancia en Linux |
+| Perfil en `llama-server` (`KV q8_0`, Multimodal + LAN) | Windows 11 (`b12977` base) | Ubuntu 26.04 LTS (`b13035`, `performance`) | Ganancia en Linux vs `b12977` |
 | --- | :---: | :---: | :---: |
 | **`64K` Turbo MoE+MTP** | `365,92 pp` / **`45,01–47,83 tg`** (`4,68 GiB` RAM, `362 MiB` VRAM) | **`439,17 pp`** / **`60,68–62,55 tg`** (`5,05 GiB` RAM, `427 MiB` VRAM) | **+20,0 % `pp` / +30,8 % a +34,8 % `tg`** |
-| **`128K` Turbo MoE+MTP** | `357,02 pp` / **`38,63–44,13 tg`** (`4,44 GiB` RAM, `433 MiB` VRAM) | **`419,00 pp`** / **`57,39–59,13 tg`** (`4,66 GiB` RAM, `439 MiB` VRAM) | **+17,4 % `pp` / +34,0 % a +48,6 % `tg`** |
+| **`128K` Turbo MoE+MTP** | `357,02 pp` / **`38,63–44,13 tg`** *(actualizado a **`46,03–49,61 tg`**, picos **`55,62 tg`** con Clang `znver3` + `dio`)* | **`419,00 pp`** / **`57,39–59,13 tg`** (`4,66 GiB` RAM, `439 MiB` VRAM) | **+17,4 % `pp` / +34,0 % a +48,6 % `tg`** *(vs `b12977`)* |
 | **`64K` Base sin MTP ni caché MoE** | `522,05 pp` / `31,02–31,76 tg` (`9,07 GiB` RAM) | **`552,78 pp`** / **`32,03–33,88 tg`** (`11,30 GiB` RAM) | **+5,9 % `pp` / +6,7 % `tg` / +2,2 GiB RAM** |
 | **`128K` Base sin MTP ni caché MoE** | `492,59 pp` / `29,19–30,21 tg` (`8,35 GiB` RAM) | **`534,76 pp`** / **`33,39–33,71 tg`** (`10,22 GiB` RAM) | **+8,6 % `pp` / +11,6 % `tg` / +1,9 GiB RAM** |
 

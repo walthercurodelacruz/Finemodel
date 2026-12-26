@@ -3,7 +3,7 @@
 # <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
 
 > [!NOTE]
-> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Índice operativo para conectar clientes y agentes contra `llama-server` (`b13035`, Ubuntu 26.04 LTS, IP LAN de ejemplo `10.10.10.106:8080`). Para recorridos paso a paso y resolución de errores reales en Windows 11, consulta las guías dedicadas de **[Claude Code Desktop](claude_code_desktop_lan.md)** y **[VS Code + Continue](vscode_continue_lan.md)**.
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Índice operativo para conectar clientes y agentes contra `llama-server` (`b13035` en Ubuntu 26.04 LTS o compilación híbrida `9835ebd` en Windows 11, IP LAN de ejemplo `10.10.10.106:8080`). Para el perfil `128K` Turbo en Windows 11 (`46,03–49,61 t/s` sostenidos, picos `55,62 t/s` con `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`), consulta [Qwen4-35B-A3B-CUDA.md](../perfiles/Qwen4-35B-A3B-CUDA.md); para recorridos paso a paso en Windows 11, consulta las guías dedicadas de **[Claude Code Desktop](claude_code_desktop_lan.md)** y **[VS Code + Continue](vscode_continue_lan.md)**.
 
 ## Comparativa rápida de clientes
 
