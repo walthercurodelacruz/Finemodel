@@ -1,17 +1,26 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Claude Code Desktop (Windows 11)](claude_code_desktop_lan.md) · [Claude Code Desktop (Fedora 45)](claude_code_desktop_fedora_lan.md) · [VS Code + Continue (LAN)](vscode_continue_lan.md) · [Guía Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md) · [Guía Windows Qwen4](../perfiles/Qwen4-35B-A3B-CUDA.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Guías Windows](Windows/claude_code_desktop_lan.md) · [Skills Windows](Windows/instalar_skills.md) · [Guías Linux](Linux/claude_code_desktop_fedora_lan.md) · [Skills Linux](Linux/instalar_skills.md) · [VS Code + Continue](Multiplataforma/vscode_continue_lan.md)
 
 # <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
 
 > [!NOTE]
-> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Índice operativo para conectar clientes y agentes contra `llama-server` (`b13035` en Ubuntu 26.04 LTS o compilación híbrida `9835ebd` en Windows 11, IP LAN de ejemplo `10.10.10.106:8080`). Para el perfil `128K` Turbo en Windows 11 (`46,03–49,61 t/s` sostenidos, picos `55,62 t/s` con `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`), consulta [Qwen4-35B-A3B-CUDA.md](../perfiles/Qwen4-35B-A3B-CUDA.md); para recorridos paso a paso en Windows 11, consulta las guías dedicadas de **[Claude Code Desktop](claude_code_desktop_lan.md)** y **[VS Code + Continue](vscode_continue_lan.md)**.
+> <img src="../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Índice operativo organizado por sistema operativo (`Windows/`, `Linux/`, `Multiplataforma/`) para conectar clientes, agentes e instalar el catálogo de *Skills* contra `llama-server` (`b13035` en Ubuntu 26.04 LTS o compilación híbrida `9835ebd` en Windows 11, IP LAN de ejemplo `10.10.10.106:8080`). Para el perfil `128K` Turbo en Windows 11 (`46,03–49,61 t/s` sostenidos, picos `55,62 t/s` con `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`), consulta [Qwen4-35B-A3B-CUDA.md](../perfiles/Qwen4-35B-A3B-CUDA.md); para los recorridos dedicados de clientes, elige tu sistema operativo en la tabla siguiente.
+
+## Guías organizadas por sistema operativo
+
+| Sistema operativo | Conectividad y clientes | Instalación de *Skills* |
+| --- | --- | --- |
+| **Windows 11** ([`guias/Windows/`](Windows/)) | [Claude Code Desktop (Windows 11)](Windows/claude_code_desktop_lan.md) | [Instalar *Skills* en Windows 11](Windows/instalar_skills.md) |
+| **Linux (Ubuntu / Fedora)** ([`guias/Linux/`](Linux/)) | [Claude Code Desktop (Fedora 45)](Linux/claude_code_desktop_fedora_lan.md) | [Instalar *Skills* en Linux](Linux/instalar_skills.md) |
+| **Multiplataforma** ([`guias/Multiplataforma/`](Multiplataforma/)) | [VS Code + Continue (LAN)](Multiplataforma/vscode_continue_lan.md) | No aplica (`Continue` no soporta `SKILL.md`) |
 
 ## Comparativa rápida de clientes
 
-| Cliente | Endpoint | Cómo se configura | URL desde Windows en LAN | Soporte [*Skills*](../skills/README.md) | Guía dedicada |
+| Cliente | Endpoint | Cómo se configura | URL desde cliente en LAN | Soporte [*Skills*](../skills/README.md) | Guía dedicada |
 | --- | --- | --- | --- | :---: | --- |
-| **Claude Code Desktop** | `/v1/messages` | Panel gráfico **Developer → Configure Third-Party Inference** (ignora `settings.json`) | `http://127.0.0.1:8080` vía `netsh portproxy` (Windows) o `socat` / `systemd-socket-proxyd` (Fedora) | Completo | [Windows 11](claude_code_desktop_lan.md) · [Fedora 45](claude_code_desktop_fedora_lan.md) |
-| **Claude Code CLI** | `/v1/messages` | `~/.claude/settings.json` o variables de entorno (`100 %` offline) | `http://10.10.10.106:8080` directo | Completo | Sección 2 abajo |
-| **VS Code + Continue** | `/v1/chat/completions` | `~/.continue/config.yaml` (`provider: openai`) | `http://10.10.10.106:8080/v1` directo | No (solo chat/edit) | [VS Code + Continue LAN](vscode_continue_lan.md) |
+| **Claude Code Desktop** | `/v1/messages` | Panel gráfico **Developer → Configure Third-Party Inference** (ignora `settings.json`) | `http://127.0.0.1:8080` vía `netsh portproxy` (Windows) o `socat` / `systemd-socket-proxyd` (Fedora) | Completo ([paquete `.skill`](Windows/instalar_skills.md#3-claude-code-desktop-empaquetado-skill-y-subida-manual)) | [Windows 11](Windows/claude_code_desktop_lan.md) · [Fedora 45](Linux/claude_code_desktop_fedora_lan.md) |
+| **Claude Code CLI** | `/v1/messages` | `~/.claude/settings.json` o variables de entorno (`100 %` offline) | `http://10.10.10.106:8080` directo | Completo (*Junction* / `ln -sfn`) | Sección 2 abajo |
+| **Antigravity IDE** | Integrado / API local | `.agents/skills.json` (workspace) o `~/.gemini/config/skills.json` | Local / LAN | Nativo (automático en el repo) | [Win11](Windows/instalar_skills.md#1-antigravity-ide-workspace-o-global) · [Linux](Linux/instalar_skills.md#1-antigravity-ide-workspace-o-global) |
+| **VS Code + Continue** | `/v1/chat/completions` | `~/.continue/config.yaml` (`provider: openai`) | `http://10.10.10.106:8080/v1` directo | No (solo chat/edit) | [VS Code + Continue LAN](Multiplataforma/vscode_continue_lan.md) |
 
 ---
 
@@ -54,12 +63,11 @@ cd /home/wcuro/IA/Llama/build/bin
   --spec-type draft-mtp \
   --spec-draft-n-max 1 \
   --spec-draft-n-ubatch 64 \
+  --chat-template-file "/ruta/a/Finemodel/Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja" \
   --alias claude-sonnet-4-5
 ```
 
-### Perfil `64K` Turbo + Alias (máxima velocidad: `60–63 t/s`)
-
-Mismo arranque cambiando solo `--ctx-size 64000` y `--moe-cache-mib 5120`.
+*(En **Windows 11**, arranca con [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) que ya incluye `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"` a `128K` con **32 GB de archivo de paginación en Windows**. Usar `qwen4_tool_ref.jinja` evita el error `500` `Unexpected content part type tool_reference` cuando Claude Code ejecuta `ToolSearch` o *skills* como `pptx`.)*
 
 > [!TIP]
 > **Evitar cortes en pleno razonamiento con agentes:** si un agente envía prompts grandes (`10K+` tokens) y el modelo piensa demasiado antes de responder, puedes añadir `--reasoning-budget 4096` (o `6144`) o `--reasoning-effort low` al arranque de `./llama-server` para forzar el cierre de `</think>` y garantizar la respuesta final.
@@ -74,8 +82,8 @@ Mismo arranque cambiando solo `--ctx-size 64000` y `--moe-cache-mib 5120`.
 
 **Claude Code Desktop ignora `~/.claude/settings.json` y `ANTHROPIC_BASE_URL`**, bloquea conexiones `http://` hacia IPs LAN y exige formato estándar de clave (`sk-ant-api03-...`) + esquema `x-api-key` + desactivar *Verificaciones del modo automático en el servidor* + timeout de `600` s.
 
-* **Windows 11** (`netsh interface portproxy` + pruebas con `Invoke-RestMethod`): **[`guias/claude_code_desktop_lan.md`](claude_code_desktop_lan.md)**.
-* **Fedora 45** (`socat` / `systemd-socket-proxyd` como servicio de usuario + `curl`): **[`guias/claude_code_desktop_fedora_lan.md`](claude_code_desktop_fedora_lan.md)**.
+* **Windows 11** (`netsh interface portproxy` + pruebas con `Invoke-RestMethod`): **[`guias/Windows/claude_code_desktop_lan.md`](Windows/claude_code_desktop_lan.md)**.
+* **Fedora 45** (`socat` / `systemd-socket-proxyd` como servicio de usuario + `curl`): **[`guias/Linux/claude_code_desktop_fedora_lan.md`](Linux/claude_code_desktop_fedora_lan.md)**.
 
 ### B. Claude Code CLI (configuración por JSON o terminal)
 
@@ -138,7 +146,7 @@ Dentro de Claude Code CLI puedes verificar el enlace ejecutando `/status`.
 
 ## 3. VS Code + Continue (LAN / Local)
 
-Continue se usa exclusivamente para **chat directo y edición rápida de código (`edit` / `apply`) sin *skills*** (ver detalles, reglas críticas y archivo `config.yaml` completo para `128K` en **[`guias/vscode_continue_lan.md`](vscode_continue_lan.md)**).
+Continue se usa exclusivamente para **chat directo y edición rápida de código (`edit` / `apply`) sin *skills*** (ver detalles, reglas críticas y archivo `config.yaml` completo para `128K` en **[`guias/Multiplataforma/vscode_continue_lan.md`](Multiplataforma/vscode_continue_lan.md)**).
 
 Resumen de reglas verificadas:
 1. Usa `provider: openai` + `apiBase: http://10.10.10.106:8080/v1` (nunca `provider: llama.cpp`).
@@ -150,10 +158,9 @@ Resumen de reglas verificadas:
 
 ## 4. Comprobación rápida de red y alias (LAN)
 
-1. **Firewall en Ubuntu (si `ufw` está activo):**
-   ```bash
-   sudo ufw allow 8080/tcp
-   ```
+1. **Firewall en el servidor:**
+   - **Ubuntu (`ufw`):** `sudo ufw allow 8080/tcp`
+   - **Windows 11 (CMD/PowerShell Admin):** `netsh advfirewall firewall add rule name="LlamaCPP Server LAN" dir=in action=allow protocol=TCP localport=8080 profile=private,public remoteip=localsubnet`
 2. **Verificar salud y alias desde la PC cliente:**
    ```bash
    curl http://10.10.10.106:8080/health
@@ -166,4 +173,13 @@ Resumen de reglas verificadas:
      -H "x-api-key: llama-local" \
      -d '{"model":"claude-sonnet-4-5","max_tokens":64,"messages":[{"role":"user","content":"Responde solo: OK"}]}'
    ```
-   *(En **Windows PowerShell**, usa `Invoke-RestMethod` como se detalla en [claude_code_desktop_lan.md](claude_code_desktop_lan.md#c-prueba-real-de-v1messages-con-invoke-restmethod) para evitar errores de comillas con `curl.exe`.)*
+   *(En **Windows PowerShell**, usa `Invoke-RestMethod` como se detalla en [claude_code_desktop_lan.md](Windows/claude_code_desktop_lan.md#c-prueba-real-de-v1messages-con-invoke-restmethod) para evitar errores de comillas con `curl.exe`.)*
+
+---
+
+## 5. Instalación de *Skills* en tus clientes (`skills/`)
+
+Todas las *skills* del catálogo [`skills/`](../skills/README.md) están organizadas y documentadas por sistema operativo:
+
+* **Windows 11** (Antigravity local/global, *Junction* para Claude Code CLI y VS Code Copilot, y `.skill` para Claude Desktop): **[`guias/Windows/instalar_skills.md`](Windows/instalar_skills.md)**.
+* **Linux — Ubuntu 26.04 LTS / Fedora 45** (Antigravity, `ln -sfn` para CLI/Copilot, `.skill` para Claude Desktop y dependencias opcionales): **[`guias/Linux/instalar_skills.md`](Linux/instalar_skills.md)**.

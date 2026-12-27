@@ -1,9 +1,9 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [Versión Windows 11](claude_code_desktop_lan.md) · [VS Code + Continue](vscode_continue_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
+<img src="../../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../../README.md) · [Clientes y agentes](../clientes_agentes.md) · [Instalar Skills (Linux)](instalar_skills.md) · [Versión Windows 11](../Windows/claude_code_desktop_lan.md) · [VS Code + Continue](../Multiplataforma/vscode_continue_lan.md) · [Perfil Linux Qwen4](../../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
-# <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Fedora 45) contra `llama-server` en LAN
+# <img src="../../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Fedora 45) contra `llama-server` en LAN
 
 > [!NOTE]
-> <img src="../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Pruebas en curso en Fedora 45 (26 de diciembre de 2026):** ya se verificaron en esta estación la instalación (`claude-desktop-rpm`, build `20.3155.1` / `45.8.220.3155.1`), el modo desarrollador activo (`~/.config/Claude/developer_settings.json`), el túnel loopback en `127.0.0.1:8080` y las respuestas de `/health` (`200 OK`), `/v1/models` y `/v1/messages` (`52,95 t/s` con `21/29` tokens MTP aceptados). También se diagnosticó en `main.log` la regla exacta del orden de `--alias` para el descubrimiento automático en `[custom-3p]`.
+> <img src="../../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Pruebas en curso en Fedora 45 (26 de diciembre de 2026):** ya se verificaron en esta estación la instalación (`claude-desktop-rpm`, build `20.3155.1` / `45.8.220.3155.1`), el modo desarrollador activo (`~/.config/Claude/developer_settings.json`), el túnel loopback en `127.0.0.1:8080` y las respuestas de `/health` (`200 OK`), `/v1/models` y `/v1/messages` (`52,95 t/s` con `21/29` tokens MTP aceptados). También se diagnosticó en `main.log` la regla exacta del orden de `--alias` para el descubrimiento automático en `[custom-3p]`.
 
 ---
 
@@ -19,13 +19,13 @@ Al igual que en Windows 11 y a diferencia de **Claude Code CLI** (que lee `~/.cl
 > [!TIP]
 > **Particularidades en Fedora 45 (`claude-desktop-rpm`):**
 > - El lanzador `~/.local/bin/claude-desktop` ya inyecta `--password-store=gnome-libsecret` (y `--disable-features=GlobalShortcutsPortal` en GNOME/Wayland) para conservar la sesión en `claude.ai` y evitar avisos repetidos de atajos globales.
-> - **Dependencia de inicio de sesión:** Claude Desktop suele requerir haber iniciado sesión en `claude.ai` para mostrar el menú **Developer**. Si necesitas trabajar 100 % *offline* o gestionar `API_TIMEOUT_MS` y `CLAUDE_CODE_MAX_CONTEXT_TOKENS` por archivo JSON, usa **Claude Code CLI** ([ver guía en `clientes_agentes.md`](clientes_agentes.md#b-claude-code-cli-configuración-por-json-o-terminal)).
+> - **Dependencia de inicio de sesión:** Claude Desktop suele requerir haber iniciado sesión en `claude.ai` para mostrar el menú **Developer**. Si necesitas trabajar 100 % *offline* o gestionar `API_TIMEOUT_MS` y `CLAUDE_CODE_MAX_CONTEXT_TOKENS` por archivo JSON, usa **Claude Code CLI** ([ver guía en `clientes_agentes.md`](../clientes_agentes.md#b-claude-code-cli-configuración-por-json-o-terminal)).
 
 ---
 
 ## 2. Arranque del servidor en LAN (`10.10.10.106:8080`)
 
-En el servidor (`wcuro@Laboratorio`, Ubuntu 26.04 LTS o Windows 11), arranca `llama-server` en `128K` con `--host 0.0.0.0 --port 8080` y `--alias claude-sonnet-4-5` (o `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"` si también usas Continue):
+En el servidor (`wcuro@Laboratorio` en Ubuntu 26.04 LTS o en **Windows 11**), arranca `llama-server` en `128K` con `--host 0.0.0.0 --port 8080`, `--alias claude-sonnet-4-5` (si usas varios alias, `claude-sonnet-4-5` siempre primero) y la plantilla [`Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja`](../../Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja) para soportar `tool_reference`:
 
 ```bash
 sudo cpupower frequency-set -g performance
@@ -55,10 +55,11 @@ cd /home/wcuro/IA/Llama/build/bin
   --spec-type draft-mtp \
   --spec-draft-n-max 1 \
   --spec-draft-n-ubatch 64 \
+  --chat-template-file "/ruta/a/Finemodel/Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja" \
   --alias claude-sonnet-4-5
 ```
 
-*(Asegúrate de permitir el TCP `8080` en el firewall del servidor: `sudo ufw allow 8080/tcp` en Ubuntu, o regla de entrada en Firewall de Windows Defender si el servidor corre en Windows 11. En Fedora 45 cliente no hace falta abrir el puerto `8080` en `firewalld` porque el reenvío escucha solo en `127.0.0.1`.)*
+*(Si el servidor corre en **Windows 11**, arranca directamente con [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) — ya trae `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"` — y abre TCP `8080` con `profile=private,public remoteip=localsubnet`. En Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`. En Fedora 45 cliente no hace falta abrir el puerto `8080` en `firewalld` porque el reenvío escucha solo en `127.0.0.1`.)*
 
 ---
 
@@ -245,3 +246,9 @@ Abre **Developer → Configure Third-Party Inference** y rellena exactamente est
 | **Descubrimiento: 0 modelos** (`rawCount: 1` en `main.log`) | `llama-server` sin `--alias`, o con otro nombre antes de `claude-sonnet-4-5` en `--alias` (ej. `"Qwen4-...,claude-sonnet-4-5"`), por lo que `data[0].id` no es un modelo Claude | Poner `claude-sonnet-4-5` primero (`--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`), o desactivar **Descubrimiento de modelos** y añadir `claude-sonnet-4-5` manualmente |
 | Los cambios no surten efecto tras guardar | Quedó un proceso Electron de Claude en segundo plano | Ejecutar `pkill -f claude-desktop` y volver a lanzar `~/.local/bin/claude-desktop`. |
 | Error al ejecutar herramientas en **Code** | Interruptor *Verificaciones del modo automático en el servidor* activado | Desactivar dicho interruptor, guardar, aplicar y reiniciar por completo. |
+| Error `500`: `Unexpected content part type tool_reference` en `llama-server` | Claude Desktop envía bloques `tool_reference` (`ToolSearch` / herramientas diferidas) que `llama-server` reenvía al *template* Jinja incrustado de `Qwen4`, pero este solo admite `text/image/video/audio` | Arrancar `llama-server` con `--chat-template-file` apuntando a [`Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja`](../../Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja) (ya integrado en `iniciar_llama_turbo.*`); o en el cliente Fedora lanzar con `ENABLE_TOOL_SEARCH=false`. |
+
+---
+
+> [!TIP]
+> Para instalar *skills* adicionales del catálogo [`skills/`](../../skills/README.md) en **Claude Code Desktop**, **Claude Code CLI**, **Antigravity** o **VS Code Copilot** en Linux (Fedora/Ubuntu), sigue la guía dedicada [Instalar *Skills* en Linux](instalar_skills.md).

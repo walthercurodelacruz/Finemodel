@@ -94,14 +94,22 @@ Para que las 18 *skills* estén disponibles en **cualquier otro proyecto** leyen
      ]
    }
    ```
-2. **Claude Code CLI y GitHub Copilot (VS Code)** mediante *junctions* NTFS:
+2. **Claude Code CLI y GitHub Copilot (VS Code)** mediante *junctions* NTFS (creando antes los directorios padre):
    ```powershell
    $repoSkills = "C:\Users\WALTHER\Desktop\Git_Repos\Finemodel\skills"
+   New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude"  | Out-Null
+   New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.copilot" | Out-Null
    New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills"  -Target $repoSkills
    New-Item -ItemType Junction -Path "$env:USERPROFILE\.copilot\skills" -Target $repoSkills
    ```
+3. **Claude Code Desktop (Windows / Linux)** mediante archivo `.skill`:
+   Empaqueta cualquier carpeta de `skills/` con [`skill-creator/scripts/package_skill.py`](skill-creator/scripts/package_skill.py) (`python skills/skill-creator/scripts/package_skill.py skills/<nombre> ./dist`) e impórtalo en **Settings → Capabilities → Upload skill**.
 
-### Linux / Ubuntu 26.04 LTS (`bash`)
+Para ver las guías completas por sistema operativo (Antigravity, CLI, Copilot, Claude Desktop y dependencias opcionales), consulta:
+- **[Guía de instalación de *Skills* en Windows 11](../guias/Windows/instalar_skills.md)**
+- **[Guía de instalación de *Skills* en Linux (Ubuntu / Fedora)](../guias/Linux/instalar_skills.md)**
+
+### Linux / Ubuntu 26.04 LTS / Fedora 45 (`bash`)
 
 Ajusta `REPO_SKILLS` a la ruta donde tengas clonado `Finemodel`:
 

@@ -1,9 +1,9 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [Versión Fedora 45](claude_code_desktop_fedora_lan.md) · [VS Code + Continue](vscode_continue_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
+<img src="../../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../../README.md) · [Clientes y agentes](../clientes_agentes.md) · [Instalar Skills (Win11)](instalar_skills.md) · [Versión Fedora 45](../Linux/claude_code_desktop_fedora_lan.md) · [VS Code + Continue](../Multiplataforma/vscode_continue_lan.md) · [Perfil Linux Qwen4](../../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
-# <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Windows 11) contra `llama-server` en LAN
+# <img src="../../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Windows 11) contra `llama-server` en LAN
 
 > [!NOTE]
-> <img src="../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Procedimiento verificado el 15 de diciembre de 2026** conectando **Claude Code Desktop (Windows 11)** en LAN contra `llama-server` corriendo en **Ubuntu 26.04 LTS (`wcuro@Laboratorio`, `10.10.10.106:8080`)** con `Qwen4-35B-A3B-UD-Q4_K_XL` (`128K`).
+> <img src="../../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Procedimiento verificado el 15 de diciembre de 2026** conectando **Claude Code Desktop (Windows 11)** en LAN contra `llama-server` corriendo en **Ubuntu 26.04 LTS (`wcuro@Laboratorio`, `10.10.10.106:8080`)** con `Qwen4-35B-A3B-UD-Q4_K_XL` (`128K`).
 
 ---
 
@@ -14,16 +14,16 @@ A diferencia de **Claude Code CLI** (que lee `~/.claude/settings.json` y `ANTHRO
 1. **Ignora `settings.json` y variables de entorno:** toda la configuración de inferencia externa se realiza desde su panel gráfico (**Developer → Configure Third-Party Inference**).
 2. **Bloquea conexiones `http://` hacia IPs de red local:** exige `https://` o `http://` sobre *loopback* (`127.0.0.1` o `localhost`). Si introduces `http://10.10.10.106:8080`, el formulario marca error. Se resuelve de forma nativa en Windows 11 con `netsh interface portproxy`.
 3. **Valida formato de clave y esquema Anthropic:** claves cortas como `not-needed` pueden fallar la validación del campo en versiones recientes. Requiere una clave con formato estándar (`sk-ant-api03-...`) y esquema **`x-api-key`** (no `bearer`).
-4. **Filtra el descubrimiento de modelos (`/v1/models`):** descarta cualquier `id` que no reconozca como modelo de Claude/Anthropic (y sin `--alias`, `llama-server` expone la ruta completa del `.gguf` en Linux). Añadir `--alias claude-sonnet-4-5` resuelve el descubrimiento automáticamente.
+4. **Filtra el descubrimiento de modelos (`/v1/models`):** solo inspecciona el campo principal `data[].id` (ignora `data[].aliases`) y descarta cualquier `id` que no reconozca como modelo de Claude/Anthropic. Si pasas varios alias, **`claude-sonnet-4-5` debe ir primero**: `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`.
 
 > [!TIP]
-> **Dependencia de inicio de sesión:** Claude Desktop suele requerir haber iniciado sesión en `claude.ai` para mostrar el menú **Developer**. Si necesitas trabajar 100 % *offline* o ajustar `API_TIMEOUT_MS` y `CLAUDE_CODE_MAX_CONTEXT_TOKENS` por archivo JSON, usa **Claude Code CLI** ([ver guía en `clientes_agentes.md`](clientes_agentes.md#2-claude-code-cli-configuración-por-json-o-terminal)).
+> **Dependencia de inicio de sesión:** Claude Desktop suele requerir haber iniciado sesión en `claude.ai` para mostrar el menú **Developer**. Si necesitas trabajar 100 % *offline* o ajustar `API_TIMEOUT_MS` y `CLAUDE_CODE_MAX_CONTEXT_TOKENS` por archivo JSON, usa **Claude Code CLI** ([ver guía en `clientes_agentes.md`](../clientes_agentes.md#b-claude-code-cli-configuración-por-json-o-terminal)).
 
 ---
 
-## 2. Arranque del servidor en Ubuntu (`10.10.10.106:8080`)
+## 2. Arranque del servidor en LAN (`10.10.10.106:8080`)
 
-En el servidor Linux (`wcuro@Laboratorio`), arranca `llama-server` en `128K` con `--alias claude-sonnet-4-5` (opcionalmente puedes añadir más alias separados por coma, como `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`, para que otros clientes como Continue vean el nombre explícito):
+En el servidor Linux (`wcuro@Laboratorio`), arranca `llama-server` en `128K` con `--alias claude-sonnet-4-5` y la plantilla [`Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja`](../../Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja) para evitar errores `500` con `tool_reference` (`ToolSearch` / herramientas diferidas de Claude Desktop):
 
 ```bash
 sudo cpupower frequency-set -g performance
@@ -53,10 +53,11 @@ cd /home/wcuro/IA/Llama/build/bin
   --spec-type draft-mtp \
   --spec-draft-n-max 1 \
   --spec-draft-n-ubatch 64 \
+  --chat-template-file "/ruta/a/Finemodel/Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja" \
   --alias claude-sonnet-4-5
 ```
 
-*(Si usas `ufw` en Ubuntu, asegúrate de permitir el puerto: `sudo ufw allow 8080/tcp`. Para el perfil de `64K`, cambia `--ctx-size 64000` y `--moe-cache-mib 5120`.)*
+*(Si el servidor corre en **Windows 11**, usa directamente [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) — ya incluye `--ctx-size 128000`, `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"`, usando **32 GB de archivo de paginación en Windows** — y abre TCP `8080` con `netsh advfirewall firewall add rule name="LlamaCPP Server LAN" dir=in action=allow protocol=TCP localport=8080 profile=private,public remoteip=localsubnet`. En Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`.)*
 
 ---
 
@@ -169,5 +170,11 @@ Abre **Developer → Configure Third-Party Inference** y configura exactamente e
 | Error rojo en la Clave de API | Cadena muy corta (`not-needed`) rechazada por el validador | Usar `sk-ant-api03-localdummykey1234567890` y esquema `x-api-key`. |
 | **Probar conexión** en rojo (`503`) | El modelo de ~36 GB aún está cargando en memoria | Esperar a que `/health` devuelva `{"status":"ok"}` (`200 OK`). |
 | **Probar conexión** en rojo (`Failed to connect`) | Túnel `portproxy` inactivo o servicio `iphlpsvc` detenido | Ejecutar `Get-Service iphlpsvc` y recrear la regla `netsh` como Administrador. |
-| **Descubrimiento: 0 modelos** | `llama-server` sin `--alias` expone la ruta `.gguf` y el filtro la descarta | Añadir `--alias claude-sonnet-4-5` en `llama-server` o usar lista manual. |
+| **Descubrimiento: 0 modelos** | `llama-server` sin `--alias`, o con otro nombre antes de `claude-sonnet-4-5` | Poner `claude-sonnet-4-5` primero en `--alias` o usar lista manual. |
 | Error al ejecutar herramientas en **Code** | Interruptor *Verificaciones del modo automático en el servidor* activado | Desactivar dicho interruptor, guardar, aplicar y reiniciar por completo. |
+| Error `500`: `Unexpected content part type tool_reference` en `llama-server` | Claude Desktop envía bloques `tool_reference` (`ToolSearch` / herramientas diferidas) que la plantilla incrustada de `Qwen4` rechaza | Arrancar `llama-server` con `--chat-template-file` apuntando a [`Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja`](../../Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja) (ya incluido en `iniciar_llama_turbo.*`). |
+
+---
+
+> [!TIP]
+> Para instalar *skills* adicionales del catálogo [`skills/`](../../skills/README.md) en **Claude Code Desktop**, **Claude Code CLI**, **Antigravity** o **VS Code Copilot** en Windows 11, sigue la guía dedicada [Instalar *Skills* en Windows 11](instalar_skills.md).

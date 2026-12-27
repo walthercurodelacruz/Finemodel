@@ -1,10 +1,11 @@
 # ============================================================================
-#   PERFIL TURBO WINDOWS 11 (PowerShell) - Qwen4-35B-A3B
+#   PERFIL TURBO WINDOWS 11 (PowerShell) - Qwen4-35B-A3B (128K + 32 GB paginacion)
 #   Ejecucion: powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_llama_turbo.ps1
 # ============================================================================
 
 $ErrorActionPreference = "Stop"
-$BaseDir = Split-Path -Parent $MyInvocation.MyCommand.FullName
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.FullName
+$BaseDir = $ScriptDir
 if (-not (Test-Path (Join-Path $BaseDir "llama.cpp\build\bin\llama-server.exe"))) {
   $FallbackDir = "C:\Users\WALTHER\Aplicaciones\IA_Local"
   if (Test-Path (Join-Path $FallbackDir "llama.cpp\build\bin\llama-server.exe")) {
@@ -12,11 +13,20 @@ if (-not (Test-Path (Join-Path $BaseDir "llama.cpp\build\bin\llama-server.exe"))
   }
 }
 
-$BinDir    = Join-Path $BaseDir "llama.cpp\build\bin"
-$ModelDir  = Join-Path $BaseDir "Modelos"
-$ModelFile = Join-Path $ModelDir "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
-$Mmproj    = Join-Path $ModelDir "mmproj-F16.gguf"
-$CudaPath  = "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5"
+$BinDir       = Join-Path $BaseDir "llama.cpp\build\bin"
+$ModelDir     = Join-Path $BaseDir "Modelos"
+$ModelFile    = Join-Path $ModelDir "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf"
+$Mmproj       = Join-Path $ModelDir "mmproj-F16.gguf"
+$TemplateFile = Join-Path $ScriptDir "qwen4_tool_ref.jinja"
+if (-not (Test-Path $TemplateFile)) {
+  $ParentTemplate = Join-Path (Split-Path -Parent $ScriptDir) "qwen4_tool_ref.jinja"
+  if (Test-Path $ParentTemplate) {
+    $TemplateFile = $ParentTemplate
+  } else {
+    $TemplateFile = Join-Path $BaseDir "qwen4_tool_ref.jinja"
+  }
+}
+$CudaPath     = "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5"
 
 $env:PATH = "$BinDir;$CudaPath\bin;$CudaPath\bin\x64;C:\Program Files\LLVM\bin;$env:PATH"
 $env:LLAMA_MOE_CACHE_WARMUP = "0"
@@ -52,4 +62,5 @@ Set-Location $BinDir
   --spec-draft-n-ubatch 64 `
   --spec-draft-type-k q8_0 `
   --spec-draft-type-v q8_0 `
+  --chat-template-file $TemplateFile `
   --alias "claude-sonnet-4-5"
