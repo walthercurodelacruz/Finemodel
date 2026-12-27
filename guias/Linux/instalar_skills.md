@@ -27,22 +27,24 @@ Guía paso a paso para activar y distribuir las 18 *skills* de [`skills/`](../..
 El archivo [`.agents/skills.json`](../../.agents/skills.json) ya declara la ruta `skills`, por lo que al abrir la carpeta en Antigravity se cargan automáticamente.
 
 ### De forma global para cualquier proyecto en Linux
-Crea o actualiza `~/.gemini/config/skills.json` indicando la ruta absoluta donde clonaste `Finemodel`:
+Crea o actualiza `~/.gemini/config/skills.json` indicando la ruta absoluta donde clonaste `Finemodel` (por ejemplo `~/Escritorio/Git_Repos/Finemodel/skills` o `~/Finemodel/skills`):
 
 ```bash
+REPO_SKILLS="$HOME/Escritorio/Git_Repos/Finemodel/skills"  # Ajusta la ruta si clonaste en otro directorio
+
 mkdir -p ~/.gemini/config
-cat << 'EOF' > ~/.gemini/config/skills.json
+cat << EOF > ~/.gemini/config/skills.json
 {
   "entries": [
     {
-      "path": "/home/$USER/Finemodel/skills"
+      "path": "$REPO_SKILLS"
     }
   ]
 }
 EOF
 ```
 
-*(Si usas `cat << 'EOF'`, reemplaza `/home/$USER/Finemodel/skills` por la ruta real expandida, por ejemplo `/home/walther/Finemodel/skills`.)*
+*(Usando `EOF` sin comillas simples, `$REPO_SKILLS` se expande automáticamente a tu ruta real en el archivo JSON.)*
 
 ---
 
@@ -51,7 +53,7 @@ EOF
 Crea los directorios padre si no existen y enlaza simbólicamente la carpeta `skills` del repositorio:
 
 ```bash
-REPO_SKILLS="$HOME/Finemodel/skills"   # Ajusta la ruta si clonaste en otro directorio
+REPO_SKILLS="$HOME/Escritorio/Git_Repos/Finemodel/skills"   # Ajusta la ruta si clonaste en otro directorio
 
 mkdir -p ~/.claude ~/.copilot
 ln -sfn "$REPO_SKILLS" ~/.claude/skills
@@ -61,18 +63,24 @@ ln -sfn "$REPO_SKILLS" ~/.copilot/skills
 Verifica que los enlaces simbólicos resuelvan las 18 *skills*:
 
 ```bash
-ls -la ~/.claude/skills/
+find -L ~/.claude/skills -maxdepth 2 -name SKILL.md | sort
 ```
 
 ---
 
 ## 3. Claude Code Desktop en Linux (empaquetado `.skill` y subida manual)
 
-1. **Empaqueta la *skill* deseada** usando [`skills/skill-creator/scripts/package_skill.py`](../../skills/skill-creator/scripts/package_skill.py):
+1. **Instala la dependencia `PyYAML`** requerida por el validador de [`package_skill.py`](../../skills/skill-creator/scripts/package_skill.py) en Fedora 45:
+
+```bash
+sudo dnf install -y python3-pyyaml
+```
+
+2. **Empaqueta la *skill* deseada** ejecutando el script con `PYTHONPATH=./skills/skill-creator` desde la raíz del repositorio (necesario para resolver el import interno `scripts.quick_validate`):
 
 ```bash
 mkdir -p ./dist
-python3 ./skills/skill-creator/scripts/package_skill.py ./skills/games-puzle-wc ./dist
+PYTHONPATH=./skills/skill-creator python3 ./skills/skill-creator/scripts/package_skill.py ./skills/games-puzle-wc ./dist
 ```
 
    Si quieres empaquetar todo el catálogo de `skills/` en `./dist/`:
@@ -80,11 +88,11 @@ python3 ./skills/skill-creator/scripts/package_skill.py ./skills/games-puzle-wc 
 ```bash
 mkdir -p ./dist
 for dir in ./skills/*/; do
-  [ -f "${dir}SKILL.md" ] && python3 ./skills/skill-creator/scripts/package_skill.py "$dir" ./dist
+  [ -f "${dir}SKILL.md" ] && PYTHONPATH=./skills/skill-creator python3 ./skills/skill-creator/scripts/package_skill.py "$dir" ./dist
 done
 ```
 
-2. **Importa el archivo `.skill` en Claude Desktop**:
+3. **Importa el archivo `.skill` en Claude Desktop**:
    - Abre **Settings → Capabilities** (o **Skills**) en Claude Desktop (Fedora 45).
    - Selecciona **Upload skill** y elige el `.skill` generado en `./dist/`.
    - Configura el túnel LAN y `llama-server` según [Claude Code Desktop (Fedora 45)](claude_code_desktop_fedora_lan.md).
@@ -98,8 +106,12 @@ done
 
 La mayoría de *skills* solo requieren instrucciones Markdown (`SKILL.md`). Si vas a ejecutar scripts auxiliares de las *skills* de documentos o web en Linux:
 
-- **PDF / DOCX / PPTX / XLSX** (`pdf`, `docx`, `pptx`, `xlsx`): Python 3 + `pypdf`, `pdfplumber`, `python-docx`, `python-pptx`, `openpyxl` y `libreoffice` para conversión o inspección visual.
-- **Pruebas web y artefactos** (`webapp-testing`, `web-artifacts-builder`): Node.js / `npm` y `playwright` (o navegador Chromium instalado).
+- **PDF / DOCX / PPTX / XLSX** (`pdf`, `docx`, `pptx`, `xlsx`): Python 3 + `pypdf`, `pdfplumber`, `python-docx`, `python-pptx`, `openpyxl` y `libreoffice` para conversión o inspección visual. En Fedora 45:
+  ```bash
+  sudo dnf install -y python3-pyyaml python3-pip libreoffice
+  pip install --user pypdf pdfplumber python-docx python-pptx openpyxl
+  ```
+- **Pruebas web y artefactos** (`webapp-testing`, `web-artifacts-builder`): Node.js / `npm` y `playwright` (o navegador Chromium instalado). En Fedora 45: `sudo dnf install -y nodejs npm`.
 
 ---
 

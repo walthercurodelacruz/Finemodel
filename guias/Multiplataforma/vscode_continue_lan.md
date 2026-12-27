@@ -95,8 +95,15 @@ models:
 ## 4. Comprobación rápida de conectividad desde la PC cliente
 
 ```powershell
+# Windows (PowerShell)
 curl.exe http://10.10.10.106:8080/health
 curl.exe http://10.10.10.106:8080/v1/models
+```
+
+```bash
+# Linux / Fedora 45 / Ubuntu (bash)
+curl http://10.10.10.106:8080/health
+curl http://10.10.10.106:8080/v1/models
 ```
 
 Si compartes el mismo servidor con Claude Code Desktop (`--parallel 1`), recuerda no lanzar peticiones pesadas simultáneas desde ambos clientes para evitar esperas en cola sobre el único slot activo.

@@ -91,6 +91,7 @@ Claude Desktop en Windows gestiona las *skills* instaladas internamente (las ofi
 
 ```powershell
 mkdir .\dist -Force | Out-Null
+$env:PYTHONPATH = ".\skills\skill-creator"
 python .\skills\skill-creator\scripts\package_skill.py .\skills\games-puzle-wc .\dist
 ```
 

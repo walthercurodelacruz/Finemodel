@@ -103,7 +103,7 @@ Para que las 18 *skills* estén disponibles en **cualquier otro proyecto** leyen
    New-Item -ItemType Junction -Path "$env:USERPROFILE\.copilot\skills" -Target $repoSkills
    ```
 3. **Claude Code Desktop (Windows / Linux)** mediante archivo `.skill`:
-   Empaqueta cualquier carpeta de `skills/` con [`skill-creator/scripts/package_skill.py`](skill-creator/scripts/package_skill.py) (`python skills/skill-creator/scripts/package_skill.py skills/<nombre> ./dist`) e impórtalo en **Settings → Capabilities → Upload skill**.
+   Empaqueta cualquier carpeta de `skills/` con [`skill-creator/scripts/package_skill.py`](skill-creator/scripts/package_skill.py) (`PYTHONPATH=./skills/skill-creator python3 skills/skill-creator/scripts/package_skill.py skills/<nombre> ./dist`, requiere `pyyaml`) e impórtalo en **Settings → Capabilities → Upload skill**.
 
 Para ver las guías completas por sistema operativo (Antigravity, CLI, Copilot, Claude Desktop y dependencias opcionales), consulta:
 - **[Guía de instalación de *Skills* en Windows 11](../guias/Windows/instalar_skills.md)**
