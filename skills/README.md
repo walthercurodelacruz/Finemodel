@@ -89,7 +89,7 @@ Para que las 18 *skills* estén disponibles en **cualquier otro proyecto** leyen
    {
      "entries": [
        {
-         "path": "~/Desktop/Git_Repos/Finemodel/skills"
+         "path": "C:\\Users\\WALTHER\\Desktop\\Git_Repos\\Finemodel\\skills"
        }
      ]
    }
@@ -102,7 +102,7 @@ Para que las 18 *skills* estén disponibles en **cualquier otro proyecto** leyen
    New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills"  -Target $repoSkills
    New-Item -ItemType Junction -Path "$env:USERPROFILE\.copilot\skills" -Target $repoSkills
    ```
-3. **Claude Code Desktop (Windows / Linux)** mediante archivo `.skill`:
+3. **Claude Code Desktop (Windows / Ubuntu / Fedora)** mediante archivo `.skill`:
    Empaqueta cualquier carpeta de `skills/` con [`skill-creator/scripts/package_skill.py`](skill-creator/scripts/package_skill.py) (`PYTHONPATH=./skills/skill-creator python3 skills/skill-creator/scripts/package_skill.py skills/<nombre> ./dist`, requiere `pyyaml`) e impórtalo en **Settings → Capabilities → Upload skill**.
 
 Para ver las guías completas por sistema operativo (Antigravity, CLI, Copilot, Claude Desktop y dependencias opcionales), consulta:
@@ -111,10 +111,10 @@ Para ver las guías completas por sistema operativo (Antigravity, CLI, Copilot, 
 
 ### Linux / Ubuntu 26.04 LTS / Fedora 45 (`bash`)
 
-Ajusta `REPO_SKILLS` a la ruta donde tengas clonado `Finemodel`:
+Ajusta `REPO_SKILLS` a la ruta donde tengas clonado `Finemodel` (por ejemplo `$HOME/Escritorio/Git_Repos/Finemodel/skills` o `$HOME/Finemodel/skills`):
 
 ```bash
-REPO_SKILLS="$HOME/Git_Repos/Finemodel/skills"
+REPO_SKILLS="$HOME/Escritorio/Git_Repos/Finemodel/skills"
 
 # Antigravity global
 mkdir -p "$HOME/.gemini/config"

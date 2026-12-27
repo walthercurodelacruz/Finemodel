@@ -82,7 +82,7 @@ cd /home/wcuro/IA/Llama/build/bin
   --spec-draft-n-ubatch 64
 ```
 
-*(Si quieres superar **`5,17 GiB` libres** en `128K`, cambia `--moe-cache-mib 4096` por `3584`: mantiene **`54,05–56,88 t/s`** con `483 MiB` VRAM libres. Sin MTP ni caché MoE a `128K` `q8_0`, usando `--fit-target 512 --spec-type none --cache-ram 2048`, alcanza **`534,76 t/s`** de prompt y `33,39–33,71 t/s` de generación con **`10,22 GiB` libres**).*
+*(Para compartir este servidor simultáneamente con **Claude Code Desktop** — incluyendo *skills* y `ToolSearch` sin error `500` — y **VS Code + Continue**, añade `--chat-template-file "/ruta/a/Finemodel/Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja" --alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`. Si quieres superar **`5,17 GiB` libres** en `128K`, cambia `--moe-cache-mib 4096` por `3584`: mantiene **`54,05–56,88 t/s`** con `483 MiB` VRAM libres. Sin MTP ni caché MoE a `128K` `q8_0`, usando `--fit-target 512 --spec-type none --cache-ram 2048`, alcanza **`534,76 t/s`** de prompt y `33,39–33,71 t/s` de generación con **`10,22 GiB` libres**).*
 
 ## Registro comparativo de experimentos (`Ubuntu 26.04 LTS`, `performance`, `--threads 6`)
 

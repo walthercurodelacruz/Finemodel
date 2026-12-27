@@ -68,12 +68,18 @@ find -L ~/.claude/skills -maxdepth 2 -name SKILL.md | sort
 
 ---
 
-## 3. Claude Code Desktop en Linux (empaquetado `.skill` y subida manual)
+## 3. Claude Code Desktop en Linux — Ubuntu y Fedora (empaquetado `.skill` y subida manual)
 
-1. **Instala la dependencia `PyYAML`** requerida por el validador de [`package_skill.py`](../../skills/skill-creator/scripts/package_skill.py) en Fedora 45:
+El paquete `.skill` generado es **multiplataforma** (compatible con Claude Code Desktop en Ubuntu, Fedora y Windows 11).
+
+1. **Instala la dependencia `PyYAML`** requerida por el validador de [`package_skill.py`](../../skills/skill-creator/scripts/package_skill.py):
 
 ```bash
+# Fedora 45
 sudo dnf install -y python3-pyyaml
+
+# Ubuntu (26.04 LTS / Debian)
+sudo apt update && sudo apt install -y python3-yaml
 ```
 
 2. **Empaqueta la *skill* deseada** ejecutando el script con `PYTHONPATH=./skills/skill-creator` desde la raíz del repositorio (necesario para resolver el import interno `scripts.quick_validate`):
@@ -92,10 +98,11 @@ for dir in ./skills/*/; do
 done
 ```
 
-3. **Importa el archivo `.skill` en Claude Desktop**:
-   - Abre **Settings → Capabilities** (o **Skills**) en Claude Desktop (Fedora 45).
+3. **Importa el archivo `.skill` en Claude Desktop sin conflictos**:
+   - Abre **Settings → Capabilities** (o **Skills**) en Claude Desktop (Ubuntu o Fedora).
+   - Ten en cuenta que `docx`, `pdf`, `pptx` y `xlsx` ya vienen integradas de fábrica en Claude Desktop; sube primero las propias (`games-puzle-wc`) o las especializadas que necesites (`mcp-builder`, `frontend-design`, `webapp-testing`, etc.). Si ya existía una *skill* personalizada previa con el mismo nombre, elimínala o desactívala antes de cargar la actualización.
    - Selecciona **Upload skill** y elige el `.skill` generado en `./dist/`.
-   - Configura el túnel LAN y `llama-server` según [Claude Code Desktop (Fedora 45)](claude_code_desktop_fedora_lan.md).
+   - Configura el túnel LAN y `llama-server` según [Claude Code Desktop en Linux (Fedora / Ubuntu)](claude_code_desktop_fedora_lan.md).
 
 > [!TIP]
 > Asegúrate de que el servidor `llama-server` arranque con `--chat-template-file` apuntando a [`Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja`](../../Scripts/Qwen4-35B-A3B/qwen4_tool_ref.jinja) para evitar errores `500` con bloques `tool_reference` (`ToolSearch`) cuando Claude Desktop carga *skills* diferidas.
@@ -106,12 +113,19 @@ done
 
 La mayoría de *skills* solo requieren instrucciones Markdown (`SKILL.md`). Si vas a ejecutar scripts auxiliares de las *skills* de documentos o web en Linux:
 
-- **PDF / DOCX / PPTX / XLSX** (`pdf`, `docx`, `pptx`, `xlsx`): Python 3 + `pypdf`, `pdfplumber`, `python-docx`, `python-pptx`, `openpyxl` y `libreoffice` para conversión o inspección visual. En Fedora 45:
+- **PDF / DOCX / PPTX / XLSX** (`pdf`, `docx`, `pptx`, `xlsx`): Python 3 + `pypdf`, `pdfplumber`, `python-docx`, `python-pptx`, `openpyxl` y `libreoffice` para conversión o inspección visual:
   ```bash
+  # Fedora 45
   sudo dnf install -y python3-pyyaml python3-pip libreoffice
   pip install --user pypdf pdfplumber python-docx python-pptx openpyxl
+
+  # Ubuntu 26.04 LTS
+  sudo apt update && sudo apt install -y python3-yaml python3-pip libreoffice
+  pip install --user --break-system-packages pypdf pdfplumber python-docx python-pptx openpyxl
   ```
-- **Pruebas web y artefactos** (`webapp-testing`, `web-artifacts-builder`): Node.js / `npm` y `playwright` (o navegador Chromium instalado). En Fedora 45: `sudo dnf install -y nodejs npm`.
+- **Pruebas web y artefactos** (`webapp-testing`, `web-artifacts-builder`): Node.js / `npm` y `playwright` (o navegador Chromium instalado):
+  - **Fedora 45:** `sudo dnf install -y nodejs npm`
+  - **Ubuntu 26.04 LTS:** `sudo apt install -y nodejs npm`
 
 ---
 

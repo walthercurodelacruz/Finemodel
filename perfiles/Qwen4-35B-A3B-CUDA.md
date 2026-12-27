@@ -34,7 +34,7 @@
 > - **Modo Thinking (`enable_thinking: true`, `reasoning_effort: high/xhigh/low`):** `temperature = 1.0`, `top_p = 0.95`, `top_k = 20`, `min_p = 0.0`, `presence_penalty = 0.0`.
 > - **Modo Non-thinking (`enable_thinking: false` / `off`):** `temperature = 0.7`, `top_p = 0.80`, `top_k = 20`, `min_p = 0.0`, `presence_penalty = 1.5`.
 
-Los comandos escuchan en `--host 0.0.0.0:8080` (ver [acceso desde la LAN](#acceso-desde-la-lan)). El perfil `128K` Turbo usa `C:\Users\WALTHER\Aplicaciones\IA_Local\llama.cpp\build\bin\llama-server.exe` (compilación híbrida CUDA 13.5 + Clang 23 `znver3`). [Requisitos comunes](../README.md#antes-de-pegar-un-comando)
+Los comandos escuchan en `--host 0.0.0.0:8080` (ver [acceso desde la LAN](#acceso-desde-la-lan)). El perfil `128K` Turbo usa `C:\Users\WALTHER\Aplicaciones\IA_Local\llama.cpp\build\bin\llama-server.exe` (compilación híbrida CUDA 13.5 + Clang 23 `znver3`). [Requisitos comunes](../README.md#entorno-de-pruebas-y-requisitos)
 
 ## Comandos recomendados (`llama-server.exe` con LAN, Multimodal, Caché MoE y MTP)
 

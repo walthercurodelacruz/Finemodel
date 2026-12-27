@@ -58,7 +58,7 @@ set "KMP_AFFINITY="
 echo ============================================================================
 echo   INICIANDO LLAMA-SERVER TURBO (WINDOWS 11)
 echo   URL Web UI / API OpenAI: http://localhost:8080 (LAN: port 8080)
-echo   Alias /v1/models: claude-sonnet-4-5
+echo   Alias /v1/models: claude-sonnet-4-5, Qwen4-35B-A3B-UD-Q4_K_XL
 echo   Template Jinja: qwen4_tool_ref.jinja (soporte tool_reference)
 echo   GPU: RTX 3060 12GB (sm_86, --fit-target 768 WDDM safe, MoE Cache 4480 MiB)
 echo   CPU: Ryzen 5 5600XT (Clang 23 znver3 + LLVM OpenMP 8 hilos, Direct I/O)
@@ -97,7 +97,7 @@ cd /d "%BIN_DIR%"
   --spec-draft-type-k q8_0 ^
   --spec-draft-type-v q8_0 ^
   --chat-template-file "%TEMPLATE_FILE%" ^
-  --alias "claude-sonnet-4-5"
+  --alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"
 
 if errorlevel 1 (
     echo.

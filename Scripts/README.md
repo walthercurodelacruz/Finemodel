@@ -28,7 +28,7 @@ Scripts/
 | Archivo / Script | SO | Propósito | Notas clave |
 | --- | :---: | --- | --- |
 | **[`Qwen4-35B-A3B/qwen4_tool_ref.jinja`](Qwen4-35B-A3B/qwen4_tool_ref.jinja)** | Multi-OS | Plantilla Jinja parcheada de `Qwen4-35B-A3B` para soportar bloques `tool_reference` en `/v1/messages`. | Evita el error `500` (`Unexpected content part type tool_reference`) al usar `ToolSearch` / herramientas diferidas desde Claude Code Desktop sin ocultar herramientas ni *skills*. |
-| **[`Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat)** | Windows 11 | Lanzador CMD principal del perfil **`128K` Turbo** (`46–50 t/s` sostenidos, picos `55,6 t/s`). | Define `LLAMA_MOE_CACHE_WARMUP=0`, `KMP_BLOCKTIME=200`, `--load-mode dio`, `--moe-cache-mib 4480`, `draft-mtp n=3` KV `q8_0`, `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"`. |
+| **[`Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat)** | Windows 11 | Lanzador CMD principal del perfil **`128K` Turbo** (`46–50 t/s` sostenidos, picos `55,6 t/s`). | Define `LLAMA_MOE_CACHE_WARMUP=0`, `KMP_BLOCKTIME=200`, `--load-mode dio`, `--moe-cache-mib 4480`, `draft-mtp n=3` KV `q8_0`, `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"` (compatible simultáneamente con Claude Desktop y VS Code Continue). |
 | **[`Qwen4-35B-A3B/Windows/iniciar_llama_turbo.ps1`](Qwen4-35B-A3B/Windows/iniciar_llama_turbo.ps1)** | Windows 11 | Equivalente en PowerShell de `iniciar_llama_turbo.bat`. | Ejecución directa: `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_llama_turbo.ps1`. |
 
 ## Requisitos previos

@@ -57,13 +57,15 @@ cd /home/wcuro/IA/Llama/build/bin
   --alias claude-sonnet-4-5
 ```
 
-*(Si el servidor corre en **Windows 11**, usa directamente [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) — ya incluye `--ctx-size 128000`, `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"`, usando **32 GB de archivo de paginación en Windows** — y abre TCP `8080` con `netsh advfirewall firewall add rule name="LlamaCPP Server LAN" dir=in action=allow protocol=TCP localport=8080 profile=private,public remoteip=localsubnet`. En Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`.)*
+*(Si el servidor corre en **Windows 11**, usa directamente [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) — ya incluye `--ctx-size 128000`, `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"`, usando **32 GB de archivo de paginación en Windows** — y abre TCP `8080` con `netsh advfirewall firewall add rule name="LlamaCPP Server LAN" dir=in action=allow protocol=TCP localport=8080 profile=private,public remoteip=localsubnet`. En Ubuntu con `ufw`: `sudo ufw allow 8080/tcp`.)*
 
 ---
 
-## 3. Reenvío *loopback* en Windows 11 (`netsh portproxy`)
+## 3. Reenvío *loopback* en Windows 11 (`netsh portproxy`, solo si el servidor está en otra PC)
 
-En la PC cliente con Windows 11, abre **PowerShell como Administrador** y crea la regla para exponer `10.10.10.106:8080` como `127.0.0.1:8080`:
+Si ejecutas **Claude Code Desktop y `llama-server` en la misma PC con Windows 11**, `http://127.0.0.1:8080` ya funciona directo sin configurar `portproxy`.
+
+Si Claude Code Desktop corre en tu Windows 11 en LAN apuntando a otro equipo (por ejemplo `10.10.10.106:8080`), abre **PowerShell como Administrador** y crea la regla para exponerlo en `127.0.0.1:8080`:
 
 ```powershell
 netsh interface portproxy add v4tov4 listenaddress=127.0.0.1 listenport=8080 connectaddress=10.10.10.106 connectport=8080

@@ -1,9 +1,9 @@
 <img src="../../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../../README.md) · [Clientes y agentes](../clientes_agentes.md) · [Claude Desktop (Win11)](../Windows/claude_code_desktop_lan.md) · [Claude Desktop (Fedora 45)](../Linux/claude_code_desktop_fedora_lan.md) · [Perfil Linux Qwen4](../../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
-# <img src="../../assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> VS Code + Continue contra `llama-server` en LAN
+# <img src="../../assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> VS Code + Continue contra `llama-server` en LAN (Windows 11 / Ubuntu / Fedora)
 
 > [!NOTE]
-> <img src="../../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Configuración verificada en **VS Code + Continue** conectando desde Windows 11 en LAN hacia `llama-server` en **Ubuntu 26.04 LTS (`10.10.10.106:8080`)** con `Qwen4-35B-A3B-UD-Q4_K_XL` (`128K`). Continue queda reservado para **chat directo y edición/aplicación de código (`edit` / `apply`) sin *skills***.
+> <img src="../../assets/icons/exclamation-triangle-fill.svg" width="15" height="15" align="absmiddle" alt=""> Configuración multiplataforma verificada para **VS Code + Continue** en **Windows 11, Ubuntu y Fedora** conectando en local o LAN hacia `llama-server` (`10.10.10.106:8080`) con `Qwen4-35B-A3B-UD-Q4_K_XL` (`128K`). Continue queda reservado para **chat directo y edición/aplicación de código (`edit` / `apply`) sin *skills***; para usar *skills* dentro de VS Code, emplea **GitHub Copilot** o **Claude Code CLI** en el terminal integrado ([Windows](../../guias/Windows/instalar_skills.md) · [Linux](../../guias/Linux/instalar_skills.md)).
 
 ---
 
@@ -23,12 +23,12 @@ Cuando compartes **un mismo `llama-server` en `10.10.10.106:8080`** entre **Cont
 
 Tienes dos formas limpias de mantener ambos clientes alineados:
 
-* **Opción A (recomendada si compartes el servidor tal cual con Claude Desktop):** pasa ambos nombres en `--alias` al arrancar `llama-server` (**poniendo `claude-sonnet-4-5` siempre primero**, porque Claude Desktop solo inspecciona `data[0].id`):
+* **Opción A (recomendada, ya incluida en [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) y `.ps1`):** pasa ambos nombres en `--alias` al arrancar `llama-server` (**poniendo `claude-sonnet-4-5` siempre primero**, porque Claude Desktop solo inspecciona `data[0].id`):
   ```bash
   --alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"
   ```
   Así **Claude Code Desktop** descubre `claude-sonnet-4-5` y **Continue** conserva `model: Qwen4-35B-A3B-UD-Q4_K_XL` sin tocar tu `config.yaml`.
-* **Opción B (si `llama-server` usa solo `--alias claude-sonnet-4-5`, como [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat)):** cambia la línea `model:` de tu `config.yaml` a `model: claude-sonnet-4-5` para que coincida exactamente con `/v1/models`.
+* **Opción B (si arrancaste manualmente `llama-server` solo con `--alias claude-sonnet-4-5`):** cambia la línea `model:` de tu `config.yaml` a `model: claude-sonnet-4-5` para que coincida exactamente con `/v1/models`.
 
 *(Nota: si arrancas `llama-server` con un solo modelo, `/v1/chat/completions` suele atender igualmente la petición, pero alinear `model:` y `--alias` evita advertencias de validación en clientes o proxies.)*
 

@@ -10,8 +10,8 @@
 | Sistema operativo | Conectividad y clientes | Instalación de *Skills* |
 | --- | --- | --- |
 | **Windows 11** ([`guias/Windows/`](Windows/)) | [Claude Code Desktop (Windows 11)](Windows/claude_code_desktop_lan.md) | [Instalar *Skills* en Windows 11](Windows/instalar_skills.md) |
-| **Linux (Ubuntu / Fedora)** ([`guias/Linux/`](Linux/)) | [Claude Code Desktop (Fedora 45)](Linux/claude_code_desktop_fedora_lan.md) | [Instalar *Skills* en Linux](Linux/instalar_skills.md) |
-| **Multiplataforma** ([`guias/Multiplataforma/`](Multiplataforma/)) | [VS Code + Continue (LAN)](Multiplataforma/vscode_continue_lan.md) | No aplica (`Continue` no soporta `SKILL.md`) |
+| **Linux (Ubuntu / Fedora)** ([`guias/Linux/`](Linux/)) | [Claude Code Desktop (Fedora / Ubuntu)](Linux/claude_code_desktop_fedora_lan.md) | [Instalar *Skills* en Linux](Linux/instalar_skills.md) |
+| **Multiplataforma** ([`guias/Multiplataforma/`](Multiplataforma/)) | [VS Code + Continue (Win11 / Ubuntu / Fedora)](Multiplataforma/vscode_continue_lan.md) | En VS Code usa Copilot / Claude CLI ([Win11](Windows/instalar_skills.md) · [Linux](Linux/instalar_skills.md)) |
 
 ## Comparativa rápida de clientes
 
@@ -67,7 +67,7 @@ cd /home/wcuro/IA/Llama/build/bin
   --alias claude-sonnet-4-5
 ```
 
-*(En **Windows 11**, arranca con [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) que ya incluye `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5"` a `128K` con **32 GB de archivo de paginación en Windows**. Usar `qwen4_tool_ref.jinja` evita el error `500` `Unexpected content part type tool_reference` cuando Claude Code ejecuta `ToolSearch` o *skills* como `pptx`.)*
+*(En **Windows 11**, arranca con [`Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat`](../Scripts/Qwen4-35B-A3B/Windows/iniciar_llama_turbo.bat) que ya incluye `--chat-template-file qwen4_tool_ref.jinja` y `--alias "claude-sonnet-4-5,Qwen4-35B-A3B-UD-Q4_K_XL"` a `128K` con **32 GB de archivo de paginación en Windows**, funcionando a la vez con Claude Desktop y VS Code Continue. Usar `qwen4_tool_ref.jinja` evita el error `500` `Unexpected content part type tool_reference` cuando Claude Code ejecuta `ToolSearch` o *skills* como `pptx`.)*
 
 > [!TIP]
 > **Evitar cortes en pleno razonamiento con agentes:** si un agente envía prompts grandes (`10K+` tokens) y el modelo piensa demasiado antes de responder, puedes añadir `--reasoning-budget 4096` (o `6144`) o `--reasoning-effort low` al arranque de `./llama-server` para forzar el cierre de `</think>` y garantizar la respuesta final.
@@ -83,7 +83,7 @@ cd /home/wcuro/IA/Llama/build/bin
 **Claude Code Desktop ignora `~/.claude/settings.json` y `ANTHROPIC_BASE_URL`**, bloquea conexiones `http://` hacia IPs LAN y exige formato estándar de clave (`sk-ant-api03-...`) + esquema `x-api-key` + desactivar *Verificaciones del modo automático en el servidor* + timeout de `600` s.
 
 * **Windows 11** (`netsh interface portproxy` + pruebas con `Invoke-RestMethod`): **[`guias/Windows/claude_code_desktop_lan.md`](Windows/claude_code_desktop_lan.md)**.
-* **Fedora 45** (`socat` / `systemd-socket-proxyd` como servicio de usuario + `curl`): **[`guias/Linux/claude_code_desktop_fedora_lan.md`](Linux/claude_code_desktop_fedora_lan.md)**.
+* **Linux — Fedora 45 y Ubuntu 26.04 LTS** (`socat` / `systemd-socket-proxyd` o loopback directo en el host Ubuntu): **[`guias/Linux/claude_code_desktop_fedora_lan.md`](Linux/claude_code_desktop_fedora_lan.md)**.
 
 ### B. Claude Code CLI (configuración por JSON o terminal)
 

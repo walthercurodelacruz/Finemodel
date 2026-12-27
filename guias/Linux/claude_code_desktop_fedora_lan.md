@@ -1,9 +1,9 @@
 <img src="../../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../../README.md) · [Clientes y agentes](../clientes_agentes.md) · [Instalar Skills (Linux)](instalar_skills.md) · [Versión Windows 11](../Windows/claude_code_desktop_lan.md) · [VS Code + Continue](../Multiplataforma/vscode_continue_lan.md) · [Perfil Linux Qwen4](../../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
-# <img src="../../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Fedora 45) contra `llama-server` en LAN
+# <img src="../../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop en Linux (Fedora 45 / Ubuntu) contra `llama-server`
 
 > [!NOTE]
-> <img src="../../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Pruebas en curso en Fedora 45 (26 de diciembre de 2026):** ya se verificaron en esta estación la instalación (`claude-desktop-rpm`, build `20.3155.1` / `45.8.220.3155.1`), el modo desarrollador activo (`~/.config/Claude/developer_settings.json`), el túnel loopback en `127.0.0.1:8080` y las respuestas de `/health` (`200 OK`), `/v1/models` y `/v1/messages` (`52,95 t/s` con `21/29` tokens MTP aceptados). También se diagnosticó en `main.log` la regla exacta del orden de `--alias` para el descubrimiento automático en `[custom-3p]`.
+> <img src="../../assets/icons/check-circle-fill.svg" width="15" height="15" align="absmiddle" alt=""> **Verificado en Fedora 45 (`claude-desktop-rpm`, build `20.3155.1` / `45.8.220.3155.1`) y aplicable a Ubuntu 26.04 LTS:** en estación LAN (Fedora / Ubuntu cliente hacia `10.10.10.106:8080`) se usa un túnel loopback local (`socat` / `systemd-socket-proxyd`) en `127.0.0.1:8080`. **Si ejecutas Claude Code Desktop en el mismo equipo Ubuntu donde corre `llama-server`**, no necesitas túnel: usa directamente `http://127.0.0.1:8080`. En pruebas sobre `Qwen4-35B-A3B` (`128K`) se validaron `/health` (`200 OK`), `/v1/models` y `/v1/messages` (`52,95 t/s` con `21/29` tokens MTP aceptados).
 
 ---
 
@@ -67,13 +67,17 @@ cd /home/wcuro/IA/Llama/build/bin
 
 En Fedora 45 puedes crear el equivalente a `netsh interface portproxy` sin privilegios de `root` mediante un servicio `systemd --user`.
 
-### Opción A: Servicio `systemd --user` con `socat` (recomendada)
+### Opción A: Servicio `systemd --user` con `socat` (recomendada en cliente LAN)
 
-Funciona tanto si el servidor `10.10.10.106` corre en Ubuntu como en Windows 11.
+Funciona en **Fedora** y **Ubuntu** cuando Claude Desktop se conecta en LAN a `10.10.10.106` *(si corre en el mismo PC que `llama-server`, omite este paso porque `127.0.0.1:8080` ya responde en local)*.
 
 1. Instala `socat`:
    ```bash
+   # Fedora 45
    sudo dnf install -y socat
+
+   # Ubuntu 26.04 LTS / Debian
+   sudo apt update && sudo apt install -y socat
    ```
 
 2. *(Opcional — prueba rápida en primer plano antes de crear el servicio)*:

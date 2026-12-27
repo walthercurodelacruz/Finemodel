@@ -85,9 +85,15 @@ Get-ChildItem "$env:USERPROFILE\.claude\skills" -Directory | Select-Object Name
 
 ## 3. Claude Code Desktop (empaquetado `.skill` y subida manual)
 
-Claude Desktop en Windows gestiona las *skills* instaladas internamente (las oficiales integradas aparecen en `%LOCALAPPDATA%\Claude-3p\local-agent-mode-sessions\skills-plugin`, y las personalizadas se importan como archivo `.skill`).
+Claude Desktop en Windows gestiona las *skills* instaladas internamente (las oficiales integradas aparecen en `%LOCALAPPDATA%\Claude-3p\local-agent-mode-sessions\skills-plugin`, y las personalizadas o adicionales se importan como archivo `.skill`). El archivo `.skill` generado es **multiplataforma** (sirve también en Ubuntu y Fedora).
 
-1. **Empaqueta la *skill* que necesites** (por ejemplo `games-puzle-wc` o cualquiera de `skills/`) usando [`skills/skill-creator/scripts/package_skill.py`](../../skills/skill-creator/scripts/package_skill.py):
+1. **Asegura `PyYAML` instalado** (requerido por el validador de [`package_skill.py`](../../skills/skill-creator/scripts/package_skill.py)):
+
+```powershell
+python -m pip install --user pyyaml
+```
+
+2. **Empaqueta la *skill* que necesites** (por ejemplo `games-puzle-wc` o cualquiera de `skills/`):
 
 ```powershell
 mkdir .\dist -Force | Out-Null
@@ -95,10 +101,19 @@ $env:PYTHONPATH = ".\skills\skill-creator"
 python .\skills\skill-creator\scripts\package_skill.py .\skills\games-puzle-wc .\dist
 ```
 
-   Esto valida el frontmatter de `SKILL.md` y genera `.\dist\games-puzle-wc.skill`.
+   Para empaquetar **todo el catálogo** en `.\dist\` de una sola vez:
 
-2. **Importa el `.skill` en Claude Desktop**:
+```powershell
+mkdir .\dist -Force | Out-Null
+$env:PYTHONPATH = ".\skills\skill-creator"
+Get-ChildItem .\skills -Directory | Where-Object { Test-Path (Join-Path $_.FullName "SKILL.md") } | ForEach-Object {
+  python .\skills\skill-creator\scripts\package_skill.py $_.FullName .\dist
+}
+```
+
+3. **Importa el `.skill` en Claude Desktop sin conflictos**:
    - Abre **Settings → Capabilities** (o **Skills**) en Claude Desktop.
+   - Ten en cuenta que `docx`, `pdf`, `pptx` y `xlsx` ya vienen integradas de fábrica en Claude Desktop; sube primero las propias (`games-puzle-wc`) o las especializadas que necesites (`mcp-builder`, `frontend-design`, `webapp-testing`, etc.). Si ya tenías una copia manual con el mismo nombre, elimínala o desactívala antes de volver a subirla.
    - Selecciona **Upload skill** y elige el archivo `.skill` generado en `.\dist\`.
    - Verifica la configuración de red LAN descrita en [Claude Code Desktop (Windows 11)](claude_code_desktop_lan.md).
 
