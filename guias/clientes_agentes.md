@@ -1,4 +1,4 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Claude Code Desktop (LAN)](claude_code_desktop_lan.md) · [VS Code + Continue (LAN)](vscode_continue_lan.md) · [Guía Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md) · [Guía Windows Qwen4](../perfiles/Qwen4-35B-A3B-CUDA.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Claude Code Desktop (Windows 11)](claude_code_desktop_lan.md) · [Claude Code Desktop (Fedora 45)](claude_code_desktop_fedora_lan.md) · [VS Code + Continue (LAN)](vscode_continue_lan.md) · [Guía Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md) · [Guía Windows Qwen4](../perfiles/Qwen4-35B-A3B-CUDA.md)
 
 # <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Configuración de clientes y agentes sobre `llama-server` (LAN / Local)
 
@@ -9,7 +9,7 @@
 
 | Cliente | Endpoint | Cómo se configura | URL desde Windows en LAN | Soporte [*Skills*](../skills/README.md) | Guía dedicada |
 | --- | --- | --- | --- | :---: | --- |
-| **Claude Code Desktop** | `/v1/messages` | Panel gráfico **Developer → Configure Third-Party Inference** (ignora `settings.json`) | `http://127.0.0.1:8080` vía `netsh portproxy` (bloquea `http://` LAN directo) | Completo | [Claude Code Desktop LAN](claude_code_desktop_lan.md) |
+| **Claude Code Desktop** | `/v1/messages` | Panel gráfico **Developer → Configure Third-Party Inference** (ignora `settings.json`) | `http://127.0.0.1:8080` vía `netsh portproxy` (Windows) o `socat` / `systemd-socket-proxyd` (Fedora) | Completo | [Windows 11](claude_code_desktop_lan.md) · [Fedora 45](claude_code_desktop_fedora_lan.md) |
 | **Claude Code CLI** | `/v1/messages` | `~/.claude/settings.json` o variables de entorno (`100 %` offline) | `http://10.10.10.106:8080` directo | Completo | Sección 2 abajo |
 | **VS Code + Continue** | `/v1/chat/completions` | `~/.continue/config.yaml` (`provider: openai`) | `http://10.10.10.106:8080/v1` directo | No (solo chat/edit) | [VS Code + Continue LAN](vscode_continue_lan.md) |
 
@@ -70,11 +70,12 @@ Mismo arranque cambiando solo `--ctx-size 64000` y `--moe-cache-mib 5120`.
 
 `llama-server` implementa nativamente los endpoints de Anthropic `POST /v1/messages` y `POST /v1/messages/count_tokens`.
 
-### A. Claude Code Desktop (Windows 11 en LAN)
+### A. Claude Code Desktop (Windows 11 / Fedora 45 en LAN)
 
 **Claude Code Desktop ignora `~/.claude/settings.json` y `ANTHROPIC_BASE_URL`**, bloquea conexiones `http://` hacia IPs LAN y exige formato estándar de clave (`sk-ant-api03-...`) + esquema `x-api-key` + desactivar *Verificaciones del modo automático en el servidor* + timeout de `600` s.
 
-Sigue el procedimiento completo verificado (incluyendo `netsh interface portproxy` hacia `127.0.0.1:8080` y pruebas con `Invoke-RestMethod`) en **[`guias/claude_code_desktop_lan.md`](claude_code_desktop_lan.md)**.
+* **Windows 11** (`netsh interface portproxy` + pruebas con `Invoke-RestMethod`): **[`guias/claude_code_desktop_lan.md`](claude_code_desktop_lan.md)**.
+* **Fedora 45** (`socat` / `systemd-socket-proxyd` como servicio de usuario + `curl`): **[`guias/claude_code_desktop_fedora_lan.md`](claude_code_desktop_fedora_lan.md)**.
 
 ### B. Claude Code CLI (configuración por JSON o terminal)
 

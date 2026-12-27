@@ -1,4 +1,4 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [VS Code + Continue](vscode_continue_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [Versión Fedora 45](claude_code_desktop_fedora_lan.md) · [VS Code + Continue](vscode_continue_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
 # <img src="../assets/icons/router.svg" width="24" height="24" align="absmiddle" alt=""> Claude Code Desktop (Windows 11) contra `llama-server` en LAN
 

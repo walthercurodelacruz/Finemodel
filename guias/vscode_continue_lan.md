@@ -1,4 +1,4 @@
-<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [Claude Code Desktop](claude_code_desktop_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
+<img src="../assets/icons/arrow-left.svg" width="14" height="14" align="absmiddle" alt=""> [Volver al índice](../README.md) · [Clientes y agentes](clientes_agentes.md) · [Claude Desktop (Win11)](claude_code_desktop_lan.md) · [Claude Desktop (Fedora 45)](claude_code_desktop_fedora_lan.md) · [Perfil Linux Qwen4](../perfiles/Qwen4-35B-A3B-CUDA-Linux.md)
 
 # <img src="../assets/icons/journal-code.svg" width="24" height="24" align="absmiddle" alt=""> VS Code + Continue contra `llama-server` en LAN
 
